@@ -171,7 +171,7 @@ class StandingAmericanMilestoneManager:
             cfg["payout_routing"]["default_destination"] = "stripe"
         if "stripe_destination" not in cfg["payout_routing"]:
             cfg["payout_routing"]["stripe_destination"] = {
-                "account_id": "fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0",
+                "account_id": os.environ.get("STRIPE_TREASURY_FINANCIAL_ACCOUNT_ID", "fa_configured_in_env"),
                 "provider": "STRIPE_TREASURY",
                 "status": "ACTIVE_LINKED",
                 "disbursement_channel": "STRIPE_FINANCIAL_ACCOUNT"

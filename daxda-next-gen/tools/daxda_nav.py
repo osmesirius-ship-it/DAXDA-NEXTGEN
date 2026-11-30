@@ -5,7 +5,7 @@ DAXDA Next-Gen Unified Mission Navigator CLI
 A frictionless command-line interface for evaluators, researchers, cadets, and federal agencies.
 Unifies all 5 pillars of the DAXDA ecosystem:
   1. NASA Analog Mission Client (HERA 45d / CHAPEA 378d)
-  2. US Space Academy Point-Based Mastery Curriculum (USSA-101 .. USSA-403)
+  2. US Space Academy Point-Based Mastery Curriculum (USSA-100 .. USSA-403)
   3. Federal Acquisition & Defense Manifest (AMERICAN MILESTONE INC · CAGE: 214X7 · UEI: MXEFU6TQJUB9)
   4. Mathematical Verification & Quantum Invariants (DUVAST-01 80/80 RELEASED)
   5. Dual-Stream Financial Settlement Architecture (Commercial Stripe Ingress vs Treasury EFT)
@@ -119,7 +119,7 @@ def cmd_status(args):
     if curr_path.exists():
         print(f"\n  {BOLD}🎓  US Space Academy Point-Based Curriculum (EO 14423):{RESET} {GREEN}READY{RESET}")
         print(f"     • Degree Tracks: {CYAN}1,800 MP Bachelor of Science / 900 MP Master of Science{RESET}")
-        print(f"     • Core Modules: {CYAN}USSA-101 through USSA-403 (13 Master Courses with Hands-On Labs){RESET}")
+        print(f"     • Core Modules: {CYAN}USSA-100 through USSA-403 (14 Master Courses with Hands-On Labs){RESET}")
         print(f"     • Verification: {GREEN}TEVV Matrix & APST/APEP Staged Transition Pathways{RESET}")
 
     # 4. Mathematical Verification
@@ -135,7 +135,7 @@ def cmd_status(args):
         with open(payout_config, "r") as f:
             cfg = json.load(f)
             stripe_dest = cfg.get("payout_routing", {}).get("stripe_destination", {})
-            ingress = stripe_dest.get("account_id", "fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0")
+            ingress = stripe_dest.get("account_id", os.environ.get("STRIPE_TREASURY_FINANCIAL_ACCOUNT_ID", "[CONFIGURED_IN_ENV]"))
             status = stripe_dest.get("status", "ACTIVE_LINKED")
             print(f"\n  {BOLD}💳  Dual-Stream Settlement Architecture:{RESET} {GREEN}CONFIGURED{RESET}")
             print(f"     • Commercial Ingress (Stripe): {CYAN}{ingress}{RESET} ({status})")
@@ -188,6 +188,9 @@ def cmd_curriculum(args):
         return 1
 
     courses = [
+        {"code": "USSA-100", "year": 1, "mp": 100, "title": "Unified Theory of Space Travel & Communication (UTSTAC - Nicole Bess)",
+         "desc": "Theoretical foundation and origin of DAXDA.IA created by Nicole Bess. Relativistic deep-space latency (0–22 min), causal light-cone boundaries, observation-actuation decoupling, and 16-layer fail-closed containment.",
+         "lab": "Cadets simulate an interplanetary store-and-forward relay across relativistic time delays (Earth-Moon-Mars), implementing Bess UTSTAC invariant rules to maintain causal determinism and enforce fail-closed actuation lockout under signal degradation."},
         {"code": "USSA-101", "year": 1, "mp": 100, "title": "Ontological Grounding & Latent Removal (Hartman ISR)",
          "desc": "Anchoring operational telemetry to irreducible ground invariant SR0 = (s0, D, C). Strips floating signifiers and guarantees zero hallucinated telemetry.",
          "lab": "Cadets configure live telemetry ingestors and run daxda_guard/scanner.py against poisoned feeds to isolate ungrounded latent tokens."},

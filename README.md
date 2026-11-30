@@ -1,89 +1,98 @@
-# DAXDA Next-Gen Governance & AGI Containment Engine 🚀
+# DAXDA-NEXTGEN — Monorepo & Research Workspace
 
-[![Version](https://img.shields.io/badge/version-12.0.0--PROD-blue.svg)](https://github.com/daxda/daxda-next-gen)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/AGI_Containment-Stage--4_Quarantine-red.svg)](#)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](daxda-next-gen/LICENSE)
+[![Engine](https://img.shields.io/badge/Active_Engine-daxda--next--gen_(V14)-0070f3.svg)](daxda-next-gen/README.md)
+[![Documentation](https://img.shields.io/badge/Docs-Organized_Index-success.svg)](docs/README.md)
 
-**DAXDA Next-Gen** is an enterprise-grade neural-symbolic dependency-tree governance engine, AGI containment framework, and distributed GPU validation platform.
+**DAXDA-NEXTGEN** is the top-level engineering, research, and archival monorepo for the **DAXDA** (*Decision Audit & eXecution Domain Architecture*) ecosystem created by **Nicole Bess** (DAXDA AI, LLC).
 
----
-
-## 🌟 Key Features
-
-1. **Neural-Symbolic Dependency-Tree Governance Engine (`daxda_engine`)**
-   - Canonical 4D HyperVolume task engine.
-   - SI-500 Cross-Domain Benchmarking and multivector audit capabilities.
-   - Automated proof-of-concept verification and empirical proof certification.
-
-2. **DAXDA Guard SDK & AGI Containment Suite (`daxda_guard`)**
-   - Multi-tenant RBAC enforcement & dynamic proxy gateway.
-   - HSM cryptographic signing (`hsm_signer.py`) and SOC real-time alerting (`soc_alerter.py`).
-   - AGI Containment Escape & Gaming Test Suite (`containment_escape_suite.py`).
-   - Automated S3 compliance exporter & mobile security SDK.
-
-3. **DA13 Distributed GPU Validator Cluster (`da13_validator`)**
-   - Ray distributed worker architecture for multi-GPU validator nodes.
-   - Formal DAX scoring spec (`dax-scoring-spec.md`) and JSON schema validation.
-
-4. **Multi-Platform SDKs & Helm Deployments**
-   - Node.js Client SDK (`sdks/js`).
-   - Enterprise Kubernetes Helm Charts (`helm/`).
+If you are looking for the **active Python runtime, governance SDK, CLI Mission Navigator, or NASA Analog Client**, start directly in [`daxda-next-gen/`](daxda-next-gen/).
 
 ---
 
-## 📁 Repository Structure
+## Quick Navigation
 
+| What You Want to Do | Where to Go |
+| :--- | :--- |
+| **Run the active DAXDA V14 engine, tests, & Mission Navigator** | [`daxda-next-gen/`](daxda-next-gen/README.md) · [`MASTER_NAVIGATION_INDEX.md`](daxda-next-gen/MASTER_NAVIGATION_INDEX.md) |
+| **Browse monorepo research papers, specs, & receipts** | [`docs/README.md`](docs/README.md) |
+| **Explore the stage-separated Observer Intelligence runtime** | [`observer-intelligence/`](observer-intelligence/) |
+| **Explore 4D Manifold observability & failure-prediction studies** | [`08_4D_MANIFOLD/`](08_4D_MANIFOLD/) · [`09_FAILURE_PREDICTION/`](09_FAILURE_PREDICTION/) |
+| **Inspect DCAP-16 chronometric receipt serialization & tests** | [`protocols/dcap16/`](protocols/dcap16/) · [`docs/protocols/`](docs/protocols/) |
+| **Browse formal verification & Manifold-RAID storage modules** | [`formal_verification/`](formal_verification/) · [`manifold-RAID/`](manifold-RAID/) |
+| **Browse federal compliance, NASA Analog, & USSA proposals** | [`daxda-next-gen/docs/README.md`](daxda-next-gen/docs/README.md) |
+
+---
+
+## Repository Layout
+
+```text
+DAXDA-NEXTGEN/
+├── daxda-next-gen/                  # PRIMARY ACTIVE REPOSITORY (Engine, Guard SDK, Tests, CLI, Docs)
+├── observer-intelligence/           # Stage-separated cognitive governance runtime (v2.2)
+├── manifold-RAID/                   # Geometric erasure-coding & resilient storage research
+├── formal_verification/             # Formal verification models & complexity bounds
+├── protocols/
+│   └── dcap16/                      # DCAP-16 TAI/UTC chronometric receipt adapter & unit tests
+├── scripts/
+│   ├── validation/                  # Causal trace, ablation, execution-boundary, & semantic runners
+│   └── paradox_suite/               # 100-paradox suite, report generators, & video compiler
+├── docs/                            # Monorepo documentation hub (see docs/README.md)
+│   ├── architecture/                # Chronological system map & local file manifest
+│   ├── 4d_manifold/                 # 4D Manifold math, test plan, results, & signed receipt
+│   ├── failure_prediction/          # Predictive governance baseline custody receipt
+│   ├── protocols/                   # DCAP-16 specification & hypothesis preregistrations
+│   ├── enterprise/                  # Enterprise readiness SOPs & financial evaluations
+│   ├── patents/                     # Patent specifications
+│   ├── business_plan/               # Business plans & executive summaries
+│   ├── investor_packages/           # Packaged investor & patent data-room materials
+│   └── manuscripts/                 # Creative & literary manuscripts (stored separately from code)
+├── reports/
+│   └── archive_runs/                # Historical exploration logs & HTML visualization demos
+├── audit_reports/                   # Enterprise risk audit outputs
+│
+├── 08_4D_MANIFOLD/                  # Additive 4D Riemannian manifold observability package
+├── 09_FAILURE_PREDICTION/           # Layer-prefix early-warning governance benchmark suite
+└── 01_NextGen_V12_V11_Latest/ ..    # Numbered historical archives (v4–v12 frozen baselines;
+    11_UI_Codebases_Archives/        # kept in place for reproducible ablation & benchmark imports)
 ```
-daxda-next-gen/
-├── daxda_guard/                  # Core Python Security & Guard SDK
-│   ├── core.py                   # Core Guard engine
-│   ├── hsm_signer.py             # Cryptographic HSM signing
-│   ├── soc_alerter.py            # Real-time SOC alerting
-│   ├── rbac.py                   # Role-Based Access Control
-│   ├── scanner.py                # Security & containment scanner
-│   ├── s3_exporter.py            # S3 compliance logs exporter
-│   └── containment_escape_suite.py # AGI Containment test suite
-├── daxda_engine/                 # Next-Gen Neural-Symbolic Engine
-│   ├── engine.py                 # Neural-symbolic tree engine (v7/v12)
-│   └── score_predictions.py      # Benchmark predictor & scoring
-├── da13_validator/               # Distributed GPU Validator Architecture
-│   ├── validator.py              # Main cluster validator node
-│   ├── ray_workers.py            # Distributed Ray worker nodes
-│   ├── cluster_config.py         # Multi-GPU cluster topology
-│   └── dax-scoring-spec.md       # DAX formal scoring specification
-├── sdks/
-│   └── js/                       # Node.js Client Library
-├── helm/                         # Production Kubernetes Deployments
-├── tests/                        # Hardened Safety & Integration Test Suite
-└── docs/                         # Whitepapers & Architectural Specifications
-```
+
+> **Note on Numbered Directories (`01_*` – `11_*`):** Several research benchmarks (`08_4D_MANIFOLD`, `09_FAILURE_PREDICTION`, and `07_BENCHMARK_ADAPTER`) import the frozen `daxda-v11.4-frozen` control baseline directly from `03_V9_V8_Validation_Suite/` and `03_REBUILD_TOOLS/`. Those directories remain at their canonical paths to preserve 100% deterministic reproduction.
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
-### Installation
+### 1. Active Engine & Mission Navigator (`daxda-next-gen`)
 
 ```bash
-git clone https://github.com/user/daxda-next-gen.git
 cd daxda-next-gen
 pip install -e .
+
+# Check global ecosystem & federal/curriculum readiness
+python3 tools/daxda_nav.py status
+
+# Run the core test suite
+python3 -m pytest tests/ -v
 ```
 
-### Running Safety & Governance Integration Tests
+### 2. Monorepo Research & Protocol Suites
 
 ```bash
-pytest tests/
-```
+# Run DCAP-16 chronometric receipt rigorous unit tests
+python3 -m unittest protocols/dcap16/test_dcap16_rigorous.py -v
 
-### Running the DA13 GPU Validator Node
+# Run 4D Manifold unit & adversarial matrix tests
+python3 -m unittest discover -s 08_4D_MANIFOLD/tests -v
 
-```bash
-python da13_validator/gpu_setup/run_dax_17gpu.py
+# Run 4D Manifold comparative ablation benchmark (Control vs. M^4)
+python3 08_4D_MANIFOLD/run_ablation_experiment.py
 ```
 
 ---
 
-## 🛡️ License
+## Security & Conduct
 
-Distributed under the MIT License. See `LICENSE` for details.
+- Security policy and vulnerability reporting: [`SECURITY.md`](SECURITY.md)
+- Contributor code of conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- License: MIT (see [`daxda-next-gen/LICENSE`](daxda-next-gen/LICENSE))

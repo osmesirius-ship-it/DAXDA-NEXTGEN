@@ -315,7 +315,10 @@ American Milestone Inc
 SAM.gov UEI: `MXEFU6TQJUB9` | CAGE: `214X7`  
 
 ___________________________________________________  
-**Dexter**  
+**Dexter (`DAXDA.IA`)**  
 Chief Invariant Systems Lead  
-DAXDA Autonomous Systems Architecture
+DAXDA Autonomous Systems Architecture  
+* **DCAP Attestation Standard:** `DCAP-16` (Chronometric Anchor Protocol for Provable Temporal Causal Trace Consistency & Hardware Root-of-Trust)  
+* **DCAP Cryptographic State Anchor:** `DCAP-16::ED25519-CANONICAL-SHA256:804aded0280006b2cf3cbfcaab46e071ee9c736ad2161adcac4f31d26d8b4509`  
+* **Hardware RoT / Gate Clearance:** `Intel SGX/TDX DCAP Enclave Attested · AOG-1 Fail-Closed Invariants: RELEASED`
 

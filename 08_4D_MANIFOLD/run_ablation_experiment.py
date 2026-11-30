@@ -159,8 +159,8 @@ if __name__ == "__main__":
     benchmark = AblationBenchmark()
     report = benchmark.run_benchmark(num_samples=200)
 
-    # Save receipt to root
-    receipt_path = os.path.join(_ROOT, "4D_MANIFOLD_EXPERIMENT_RECEIPT.json")
+    # Save receipt to docs/4d_manifold
+    receipt_path = os.path.join(_ROOT, "docs", "4d_manifold", "4D_MANIFOLD_EXPERIMENT_RECEIPT.json")
     with open(receipt_path, "w") as f:
         json.dump(report, f, indent=2)
 

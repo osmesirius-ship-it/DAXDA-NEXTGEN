@@ -6,8 +6,7 @@ Architected for Nicole Bess (Principal Invariant Architect) under the Nicole Pro
 
 Features:
 1. Programmatic Virtual Burner Cards: Mints single-merchant, ephemeral virtual cards
-   tied to DAXDA's Stripe Treasury financial account:
-   `fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0`.
+   tied to DAXDA's Stripe Treasury financial account (configured via env).
 2. Hard Spending Limits: Strictly enforced at boundary (e.g. $2,300.00 max for Apple Store).
 3. Merchant Category Whitelisting: Locked to Apple Store (`apple.com`, MCC 5732).
 4. Non-Bypassable Fail-Closed Gate: Classified as HIGH_RISK, requiring explicit
@@ -111,7 +110,7 @@ class StripeIssuingCommerceAdapter:
     Authoritative Stripe Issuing Adapter enforcing Nicole Protocol commerce rules.
     """
 
-    DEFAULT_TREASURY_ACCOUNT = "fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0"
+    DEFAULT_TREASURY_ACCOUNT = os.environ.get("STRIPE_TREASURY_FINANCIAL_ACCOUNT_ID", "fa_default_treasury_account")
     DEFAULT_CARDHOLDER_NAME = "Nicole Bess"
     DEFAULT_APPLE_LIMIT_USD = 2300.00
     APPLE_MERCHANT_NAMES = ["Apple", "Apple Store", "apple.com", "Apple Retail"]

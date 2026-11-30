@@ -5,8 +5,7 @@ DAXDA Next-Gen — Stripe Payout & Docker Compute Settlement Bridge
 Synchronizes:
 1. Physical Xeon Docker worker output (Clifford ops telemetry)
 2. Verified Live Stripe Account Balance (strictly real API balances; zero simulated fallbacks)
-3. Direct Stripe Treasury payout routing to Nicole Bess's Financial Account:
-   fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0
+3. Direct Stripe Treasury payout routing (configured via env).
 """
 
 from __future__ import annotations
@@ -203,7 +202,7 @@ class DaxdaStripeDockerBridge:
                 "formatted_cash": f"${treasury_cash:,.2f} USD"
             },
             "stripe_treasury_payout": {
-                "financial_account_id": default_dest["account_identifier"] if default_dest else "fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0",
+                "financial_account_id": default_dest["account_identifier"] if default_dest else os.environ.get("STRIPE_TREASURY_FINANCIAL_ACCOUNT_ID", "fa_configured_in_env"),
                 "destination_type": default_dest["destination_type"] if default_dest else "STRIPE_FINANCIAL_ACCOUNT",
                 "settlement_currency": "USD",
                 "status": "LINKED_ACTIVE",

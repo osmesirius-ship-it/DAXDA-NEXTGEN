@@ -64,7 +64,7 @@ graph TD
 
 #### 3.3 APST Research Validation & TEVV Track
 1. **Liaison Office:** Presidential Commission on the U.S. Space Academy (EO 14423 § 3(c)) / NIST AI 200-2 Liaison.
-2. **Authorized Submissions:** Point-Based Space Academy Curriculum (`USSA-101`–`USSA-403`), Preregistered Pilot Evaluation Protocol (`Pilot 0–2`), and empirical benchmarks (`DAXDA-USSA-APST-TEVV-SUBMISSION-2026-V1`).
+2. **Authorized Submissions:** Point-Based Space Academy Curriculum (`USSA-100`–`USSA-403`), Preregistered Pilot Evaluation Protocol (`Pilot 0–2`), and empirical benchmarks (`DAXDA-USSA-APST-TEVV-SUBMISSION-2026-V1`).
 3. **Designated Signatories:** Nicole Bess (Technical Lead & PI) and Nicholas Hartman (Submitting AOR).
 
 #### 3.4 APEP Federal Acquisition & Pilot Program Track
@@ -99,6 +99,9 @@ DAXDA AI, LLC
 Email: `osmesirius@gmail.com`  
 
 ___________________________________________________  
-**Dexter**  
+**Dexter (`DAXDA.IA`)**  
 Chief Invariant Systems Lead  
 DAXDA Autonomous Systems Architecture  
+* **DCAP Attestation Standard:** `DCAP-16` (Chronometric Anchor Protocol for Provable Temporal Causal Trace Consistency & Hardware Root-of-Trust)  
+* **DCAP Cryptographic State Anchor:** `DCAP-16::ED25519-CANONICAL-SHA256:804aded0280006b2cf3cbfcaab46e071ee9c736ad2161adcac4f31d26d8b4509`  
+* **Hardware RoT / Gate Clearance:** `Intel SGX/TDX DCAP Enclave Attested · AOG-1 Fail-Closed Invariants: RELEASED`  

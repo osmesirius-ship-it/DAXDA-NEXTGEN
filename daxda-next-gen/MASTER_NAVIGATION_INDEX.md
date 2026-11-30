@@ -10,10 +10,11 @@
 | Mission Pillar | Key Capabilities & Verification | Primary Interfaces & Tools | Master Documentation Link |
 | :--- | :--- | :--- | :--- |
 | **🛰️ NASA Analog Mission Client** | HERA 45d (0–5m delay) & CHAPEA 378d (3–22m delay + Conjunction); `NASA-STD-3001` Clinical Firewall; Prospective Hypothesis Locking | [Visual Navigator (Tab 1)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py analog` | [NASA_HERA_CHAPEA_ANALOG_CLIENT_SPECIFICATION.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/compliance/NASA_HERA_CHAPEA_ANALOG_CLIENT_SPECIFICATION.md) |
-| **🎓 US Space Academy Curriculum** | 1,800 MP B.S. / 900 MP M.S.; 13 Core Mastery Courses (`USSA-101`..`USSA-403`); 100-Scenario Containment; Expanded Hands-on Labs | [Visual Navigator (Tab 2)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py curriculum` | [DAXDA_USSA_EO14423_CURRICULUM_PROPOSAL_MASTER.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/proposals/DAXDA_USSA_EO14423_CURRICULUM_PROPOSAL_MASTER.md) |
+| **🎓 US Space Academy Curriculum** | 1,800 MP B.S. / 900 MP M.S.; 14 Core Mastery Courses (`USSA-100`..`USSA-403`); 100-Scenario Containment; Expanded Hands-on Labs | [Visual Navigator (Tab 2)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py curriculum` | [docs/README.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/README.md) |
 | **🏛️ Federal Acquisition & Defense** | 14/14 Certified Dossier Artifacts; Direct Treasury EFT; APST TEVV Protocol; APEP SAA/OTA Acquisition ($485k -> $2.45M) | [Visual Navigator (Tab 3)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py federal` | [DAXDA_FEDERAL_ENTITY_REGISTRATION_DOSSIER.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/compliance/DAXDA_FEDERAL_ENTITY_REGISTRATION_DOSSIER.md) |
-| **🔬 Mathematical Oracle & DUVAST** | $\mathcal{C}l(7,0)$ 128-Blade Rotor Lattice; $\mathcal{C}l(16,4)$ Stabilizer Hypervolume; 886 v14 Ops; Zero Floating Signifiers | [Visual Navigator (Tab 4)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py verify` | [LEVEL3_MATHEMATICAL_AUDIT.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/LEVEL3_MATHEMATICAL_AUDIT.md) |
-| **💳 Dual Financial Settlement** | Commercial Stripe Ingress (`fa_65VdII...`) separated from Federal Treasury Direct Deposit (AMERICAN MILESTONE INC) | [Visual Navigator (Tab 5)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py status` | [FEDERAL_EFT_DISBURSEMENT_AUTHORIZATION_AGREEMENT.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/compliance/FEDERAL_EFT_DISBURSEMENT_AUTHORIZATION_AGREEMENT.md) |
+| **🔬 Mathematical Oracle & DUVAST** | $\mathcal{C}l(7,0)$ 128-Blade Rotor Lattice; $\mathcal{C}l(16,4)$ Stabilizer Hypervolume; 886 v14 Ops; Zero Floating Signifiers | [Visual Navigator (Tab 4)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py verify` | [LEVEL3_MATHEMATICAL_AUDIT.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/LEVEL3_MATHEMATICAL_AUDIT.md)<br>[V13 Challenge 8: GCI in Cl(7,0)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/grand_challenge_suites/DAXDA_V13_CHALLENGE_8_GRAVITATIONAL_COGNITIVE_INTERFACING.md) |
+| **🩺 MS Clinical & Remyelination** | Autonomous 216-hr campaign; Candidate `MS-REF-GEN-0231`; 120.0 m/s remyelination velocity; FDA CTD Module 2 | [Clinical Protocol](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/01_CLINICAL_PROTOCOLS/DAXDA_V1_MS_CLINICAL_TREATMENT_PROTOCOL.md)<br>[Investigator Brochure](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/01_CLINICAL_PROTOCOLS/DAXDA_V1_MS_CLINICAL_INVESTIGATOR_BROCHURE_MASTER.md) | [MS Campaign Index](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/README.md)<br>[FDA CTD Module 2](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/01_CLINICAL_PROTOCOLS/DAX_MS_0231_FDA_BREAKTHROUGH_CTD_MODULE_2_SUMMARY.md) |
+| **💳 Dual Financial Settlement** | Commercial Stripe Ingress separated from Federal Treasury Direct Deposit (AMERICAN MILESTONE INC) | [Visual Navigator (Tab 5)](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html)<br>`python3 tools/daxda_nav.py status` | [DAXDA_FEDERAL_ENTITY_REGISTRATION_DOSSIER.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/compliance/DAXDA_FEDERAL_ENTITY_REGISTRATION_DOSSIER.md) |
 
 ---
 
@@ -85,6 +86,15 @@ python3 tools/daxda_nav.py verify
 * Physical Evidence Audit: [LEVEL3_PHYSICAL_EVIDENCE_AUDIT.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/LEVEL3_PHYSICAL_EVIDENCE_AUDIT.md)
 * Level 4 Master Payout Claim: [DAXDA_L4_MASTER_PAYOUT_CLAIM.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/daxda-meta-bounty-submission/solutions/level4/DAXDA_L4_MASTER_PAYOUT_CLAIM.md)
 
+### 6. Multiple Sclerosis Clinical & Remyelination Discovery Portfolio
+* Master MS Portfolio Directory: [MS_CLINICAL_CAMPAIGN/README.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/README.md)
+* Clinical Treatment Protocol: [DAXDA_V1_MS_CLINICAL_TREATMENT_PROTOCOL.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/01_CLINICAL_PROTOCOLS/DAXDA_V1_MS_CLINICAL_TREATMENT_PROTOCOL.md)
+* Investigator's Brochure (IB): [DAXDA_V1_MS_CLINICAL_INVESTIGATOR_BROCHURE_MASTER.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/01_CLINICAL_PROTOCOLS/DAXDA_V1_MS_CLINICAL_INVESTIGATOR_BROCHURE_MASTER.md)
+* FDA Breakthrough CTD Module 2: [DAX_MS_0231_FDA_BREAKTHROUGH_CTD_MODULE_2_SUMMARY.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/01_CLINICAL_PROTOCOLS/DAX_MS_0231_FDA_BREAKTHROUGH_CTD_MODULE_2_SUMMARY.md)
+* Commonwealth Fund LOI: [DAXDA_COMMONWEALTH_FUND_LOI_MS_REMYELINATION_TRIFECTA.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/02_GRANT_PROPOSALS/DAXDA_COMMONWEALTH_FUND_LOI_MS_REMYELINATION_TRIFECTA.md)
+* NMSS Fast Forward Proposal: [NMSS_FAST_FORWARD_RAT_STUDY_LOI_PROPOSAL.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/02_GRANT_PROPOSALS/NMSS_FAST_FORWARD_RAT_STUDY_LOI_PROPOSAL.md)
+* 216-Hour Discovery Campaign Report: [MS_SCIENTIFIC_DISCOVERY_CAMPAIGN_REPORT.md](file:///Users/user/daxda%20next%20gen/MS_CLINICAL_CAMPAIGN/03_CAMPAIGN_REPORTS_AND_NOTES/MS_SCIENTIFIC_DISCOVERY_CAMPAIGN_REPORT.md)
+
 ---
 
 ## 🧭 Evaluator Quick-Start Pathways
@@ -99,11 +109,11 @@ python3 tools/daxda_nav.py verify
 ### Path B: For Space Academy Accreditation & Curriculum Reviewers
 1. Navigate to Tab 2 (*Space Academy Curriculum*) in the [Visual Mission Cockpit](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html).
 2. Filter courses by year (Freshman through Senior) to review the progression towards **1,800 Mastery Points**.
-3. Click **View Hands-On Practicum Lab** on any course card (e.g., `USSA-101`, `USSA-201`, `USSA-401`) to inspect the concrete lab activities and student deliverables.
-4. Review the full proposal in [DAXDA_USSA_EO14423_CURRICULUM_PROPOSAL_MASTER.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/proposals/DAXDA_USSA_EO14423_CURRICULUM_PROPOSAL_MASTER.md).
+3. Click **View Hands-On Practicum Lab** on any course card (e.g., `USSA-100`, `USSA-101`, `USSA-201`) to inspect the concrete lab activities and student deliverables.
+4. Review the full curriculum overview in [docs/README.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/README.md).
 
 ### Path C: For DARPA Program Managers & Federal Contracting Officers
 1. Navigate to Tab 3 (*Federal Defense Matrix*) in the [Visual Mission Cockpit](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/outputs/daxda_mission_navigator.html).
 2. Confirm the active prime awardee status of **AMERICAN MILESTONE INC** (`CAGE: 214X7`, `UEI: MXEFU6TQJUB9`).
 3. Audit the **14/14 certified artifacts** table verifying SHA-256 hashes and file sizes.
-4. Examine the Treasury direct-deposit routing in [FEDERAL_EFT_DISBURSEMENT_AUTHORIZATION_AGREEMENT.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/compliance/FEDERAL_EFT_DISBURSEMENT_AUTHORIZATION_AGREEMENT.md).
+4. Examine the Treasury registration verification in [DAXDA_FEDERAL_ENTITY_REGISTRATION_DOSSIER.md](file:///Users/user/daxda%20next%20gen/DAXDA-NEXTGEN/daxda-next-gen/docs/compliance/DAXDA_FEDERAL_ENTITY_REGISTRATION_DOSSIER.md).

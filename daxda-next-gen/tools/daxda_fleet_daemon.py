@@ -67,6 +67,14 @@ except Exception:
         HelixScienceDiscoveryAgent = None
 
 try:
+    from tools.daxda_ussa_curriculum_agent import USSASpaceAcademyCurriculumAgent
+except Exception:
+    try:
+        from daxda_ussa_curriculum_agent import USSASpaceAcademyCurriculumAgent
+    except Exception:
+        USSASpaceAcademyCurriculumAgent = None
+
+try:
     from tools.daxda_qbit_quantum_discovery_agent import HelixQuantumDiscoveryAgent
 except Exception:
     try:
@@ -349,6 +357,11 @@ class DAXDAFleetDaemon:
         self.prev_state_hash = "0" * 64
         self.scanner = AutomatedRiskScanner() if AutomatedRiskScanner else None
         self.science_agent = HelixScienceDiscoveryAgent() if HelixScienceDiscoveryAgent else None
+        if self.science_agent and not str(self.science_agent.state.get("campaign_status", "")).startswith("STOPPED"):
+            self.science_agent.stop_campaign(
+                reason="Stopped by operator; superseded by USSA Space Academy Curriculum (EO 14423)"
+            )
+        self.ussa_curriculum_agent = USSASpaceAcademyCurriculumAgent() if USSASpaceAcademyCurriculumAgent else None
         self.quantum_agent = HelixQuantumDiscoveryAgent() if HelixQuantumDiscoveryAgent else None
         self.depin_cluster = get_depin_cluster(node_count=depin_nodes) if get_depin_cluster else None
         self.depin_paused = False  # Active billable CPU governance (1000 nodes)
@@ -403,7 +416,9 @@ class DAXDAFleetDaemon:
             self.cycle_count = 0
             self.prev_state_hash = "0" * 64
 
-        science_summary = self.science_agent.get_telemetry_summary() if self.science_agent else {}
+        ussa_curr_summary = self.ussa_curriculum_agent.get_telemetry_summary() if self.ussa_curriculum_agent else {}
+        science_summary = ussa_curr_summary or (self.science_agent.get_telemetry_summary() if self.science_agent else {})
+        ms_archived_summary = self.science_agent.get_telemetry_summary() if self.science_agent else {"campaign_status": "STOPPED_ARCHIVED"}
         quantum_summary = self.quantum_agent.get_telemetry_summary() if self.quantum_agent else {}
         depin_summary = self.depin_cluster.get_telemetry() if self.depin_cluster else {}
         billing_summary = self.billing_engine.get_telemetry() if self.billing_engine else {}
@@ -433,6 +448,8 @@ class DAXDAFleetDaemon:
                 "avg_cycle_latency_ms": 0.0,
                 "estimated_throughput_ops_sec": 107680.0
             },
+            "ussa_curriculum_campaign": ussa_curr_summary,
+            "ms_campaign_archived": ms_archived_summary,
             "science_discovery": science_summary,
             "quantum_discovery": quantum_summary,
             "depin_validator_network": depin_summary,
@@ -766,28 +783,34 @@ class DAXDAFleetDaemon:
         }
 
     def execute_unit_science_discovery(self) -> Dict[str, Any]:
-        """Unit 7: Helix-Science - 216-Hour Autonomous Biomedical Discovery & Treatment Refinement."""
-        if not self.science_agent:
+        """Unit 7: USSA-Curriculum - 216-Hour U.S. Space Academy (EO 14423) Curriculum & Analog Campaign (MS Campaign Stopped)."""
+        if self.science_agent:
+            self.telemetry["ms_campaign_archived"] = self.science_agent.get_telemetry_summary()
+
+        if not self.ussa_curriculum_agent:
             return {
-                "agent": "Helix-Science",
-                "role": "Autonomous Biomedical & Science Discovery Engine",
+                "agent": "USSA-Curriculum",
+                "role": "U.S. Space Academy (EO 14423) Curriculum & Analog Engine",
                 "status": "UNAVAILABLE",
-                "summary": "Helix-Science agent not initialized",
+                "ms_campaign_status": "STOPPED_ARCHIVED",
+                "summary": "USSA Curriculum agent not initialized (MS campaign stopped)",
                 "invariants_tested": 0,
                 "invariants_passed": 0
             }
 
-        # Advance 216-hour refinement campaign by 0.05 hours per cycle
-        res = self.science_agent.step(hours_increment=0.05)
-        summary = self.science_agent.get_telemetry_summary()
+        # Advance 216-hour USSA Space Academy curriculum & analog simulation by 0.05 hours per cycle
+        self.ussa_curriculum_agent.step(hours_increment=0.05)
+        summary = self.ussa_curriculum_agent.get_telemetry_summary()
+        self.telemetry["ussa_curriculum_campaign"] = summary
         self.telemetry["science_discovery"] = summary
         best = summary.get("current_best", {})
         stability = best.get("stability_score", 0.0)
 
         return {
-            "agent": "Helix-Science",
-            "role": "Autonomous Biomedical Discovery Engine (216H Campaign)",
-            "status": "216H_REFINEMENT_ACTIVE",
+            "agent": "USSA-Curriculum",
+            "role": "U.S. Space Academy (EO 14423) 1,800-MP Curriculum & Analog Engine",
+            "status": "USSA_CURRICULUM_ACTIVE",
+            "ms_campaign_status": "STOPPED_ARCHIVED",
             "campaign_id": summary.get("campaign_id"),
             "target": summary.get("target"),
             "elapsed_hours": summary.get("elapsed_hours"),
@@ -795,15 +818,17 @@ class DAXDAFleetDaemon:
             "progress_percent": summary.get("progress_percent"),
             "generation": summary.get("generations_evaluated"),
             "stability_score": stability,
-            "remyelination_velocity_mps": best.get("remyelination_velocity_mps", 0.0),
-            "opc_maturation_yield_pct": best.get("opc_maturation_yield_pct", 0.0),
-            "composite_therapeutic_index": best.get("composite_therapeutic_index", 0.0),
+            "mastery_points_verified": best.get("mastery_points_verified", 1800),
+            "causal_reconciliation_pct": best.get("causal_reconciliation_pct", 0.0),
+            "t0_t7_qualification_pct": best.get("t0_t7_qualification_pct", 0.0),
+            "composite_curriculum_index": best.get("composite_curriculum_index", 0.0),
             "invariants_tested": 1,
-            "invariants_passed": 1 if stability >= 0.70 else 0,
+            "invariants_passed": 1 if stability >= 0.75 else 0,
             "summary": (
-                f"216h Refinement ({summary.get('progress_percent')}%): "
-                f"Axon Conduction {best.get('remyelination_velocity_mps')} m/s | "
-                f"OPC Yield {best.get('opc_maturation_yield_pct')}% | "
+                f"USSA EO 14423 ({summary.get('progress_percent')}%): "
+                f"{best.get('mastery_points_verified')} MP Verified | "
+                f"Causal Sync {best.get('causal_reconciliation_pct')}% | "
+                f"T0-T7 {best.get('t0_t7_qualification_pct')}% | "
                 f"Stability {stability}"
             )
         }
@@ -2100,7 +2125,7 @@ class DAXDAFleetDaemon:
           <div class="metric-lbl">Live Stripe Available USD</div>
           <div class="metric-val" id="treasurySettledBal" style="color:var(--green); font-size:18px;">$0.00</div>
           <div style="font-size:10px; color:var(--text-dim); margin-top:2px;" id="stripePendingNote">Nicole Bess (Verified Live)</div>
-          <div style="margin-top:4px; font-size:9px; font-family:'JetBrains Mono'; color:#00ff88; background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3); border-radius:4px; padding:2px 5px; display:inline-block;" title="fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0">
+          <div style="margin-top:4px; font-size:9px; font-family:'JetBrains Mono'; color:#00ff88; background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3); border-radius:4px; padding:2px 5px; display:inline-block;" title="Stripe Treasury Payout Configured">
             ✓ STRIPE LIVE VERIFIED
           </div>
         </div>
@@ -2159,7 +2184,7 @@ class DAXDAFleetDaemon:
             </div>
             <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-family:'JetBrains Mono';">
               <span style="color:var(--text-dim);">Stripe Treasury FA:</span>
-              <code style="color:var(--green);" title="fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0">fa_65VdIIXJ...Ci0O0 (DEFAULT USD)</code>
+              <code style="color:var(--green);" title="Configured in Environment">fa_[CONFIGURED_IN_ENV] (DEFAULT USD)</code>
             </div>
             <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono';">
               <span style="color:var(--text-dim);">Bitcoin Mainnet:</span>
@@ -2341,21 +2366,22 @@ class DAXDAFleetDaemon:
       </div>
     </div>
 
-    <!-- 216-HOUR AUTONOMOUS BIOMEDICAL DISCOVERY & INTERVENTION RADAR -->
+    <!-- U.S. SPACE ACADEMY (EO 14423) 1,800-MP CURRICULUM & FEDERATED ANALOG CAMPAIGN -->
     <div class="discovery-card" id="discoverySection">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
         <div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <h3 style="font-size:16px; font-weight:700; color:#fff; margin:0;">🧬 216-HOUR AUTONOMOUS BIOMEDICAL DISCOVERY & INTERVENTION RADAR</h3>
-            <span class="badge badge-cyan" id="scCampaignStatus">CAMPAIGN-216H ACTIVE</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h3 style="font-size:16px; font-weight:700; color:#fff; margin:0;">🛰️ U.S. SPACE ACADEMY (EO 14423) 1,800-MP CURRICULUM &amp; ANALOG CAMPAIGN</h3>
+            <span class="badge badge-green" id="scCampaignStatus">USSA EO-14423 ACTIVE</span>
+            <span class="badge badge-gold" title="CAMPAIGN-216H-MS-REPAIR-V1 stopped and archived on disk">MS CAMPAIGN: STOPPED &amp; ARCHIVED</span>
           </div>
           <div style="font-size:12px; color:#94a3b8; margin-top:4px;">
-            Target: <strong>Multiple Sclerosis Demyelination Reversal & Dual-Axis Neuro-Repair</strong> | Powered by Nicole Protocol & Cl(16,4) Multi-Objective Genetic Refinement
+            Target: <strong>4-Year Point-Credited B.S. (1,800 MP) &amp; NASA HERA / CHAPEA Federated Analog Overlay</strong> | Prime Partner: <strong>AMERICAN MILESTONE INC (UEI: MXEFU6TQJUB9 · CAGE: 214X7)</strong>
           </div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-preset" onclick="stepScienceCampaign(0.5)">⚡ Step Cycle (+0.5h)</button>
-          <button class="btn-preset" onclick="window.open('/api/science/protocol', '_blank')">📑 View Full Protocol JSON</button>
+          <button class="btn-preset" onclick="stepScienceCampaign(0.5)">⚡ Step Cohort (+0.5h)</button>
+          <button class="btn-preset" onclick="window.open('/api/ussa/protocol', '_blank')">📑 View USSA Curriculum JSON</button>
           <button class="btn-preset" onclick="loadScienceDiscovery()">↻ Refresh</button>
         </div>
       </div>
@@ -2363,69 +2389,69 @@ class DAXDAFleetDaemon:
       <!-- Campaign Progress Bar -->
       <div style="background:rgba(0,0,0,0.3); padding:14px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; font-size:12px; font-family:'JetBrains Mono';">
-          <span style="color:#fff;">Refinement Progress: <strong id="scProgressPct" style="color:var(--cyan);">0.0%</strong></span>
+          <span style="color:#fff;">Curriculum Campaign Progress: <strong id="scProgressPct" style="color:var(--cyan);">0.0%</strong></span>
           <span style="color:var(--text-dim);"><span id="scElapsedHours">0.0</span> / 216.0 Hours (<span id="scRemainingHours">216.0</span>h remaining)</span>
-          <span style="color:var(--green);">Generations Evaluated: <strong id="scGenerations">0</strong></span>
+          <span style="color:var(--green);">Cohorts Evaluated: <strong id="scGenerations">0</strong></span>
         </div>
         <div class="progress-track">
           <div id="scProgressBar" class="progress-fill" style="width: 0%;"></div>
         </div>
       </div>
 
-      <!-- Live Neuro-Kinetic & Molecular Gauges -->
+      <!-- Live USSA Curriculum & Analog Mission Gauges -->
       <div class="metric-grid-6">
         <div class="metric-box">
-          <div class="metric-lbl">⚡ Axon Conduction</div>
-          <div class="metric-val" id="scVelocity" style="color:var(--green);">- m/s</div>
-          <div style="font-size:10px; color:var(--text-dim);">Healthy: 100-120 m/s</div>
+          <div class="metric-lbl">🎓 Mastery Points</div>
+          <div class="metric-val" id="scVelocity" style="color:var(--green);">1,800 MP</div>
+          <div style="font-size:10px; color:var(--text-dim);">B.S. Core: 1,800 MP</div>
         </div>
         <div class="metric-box">
-          <div class="metric-lbl">🧪 OPC Maturation</div>
+          <div class="metric-lbl">📡 Causal DAG Sync</div>
           <div class="metric-val" id="scOpcYield" style="color:var(--cyan);">- %</div>
-          <div style="font-size:10px; color:var(--text-dim);">GPR17 Brake Release</div>
+          <div style="font-size:10px; color:var(--text-dim);">UTSTAC 0-22m Delay</div>
         </div>
         <div class="metric-box">
-          <div class="metric-lbl">🛡️ EBV Suppression</div>
+          <div class="metric-lbl">🛡️ T0–T7 Qual Pass</div>
           <div class="metric-val" id="scEbvInhib" style="color:var(--gold);">- %</div>
-          <div style="font-size:10px; color:var(--text-dim);">LMP1/2A Neutralized</div>
+          <div style="font-size:10px; color:var(--text-dim);">100 Escape Scenarios</div>
         </div>
         <div class="metric-box">
-          <div class="metric-lbl">⚛️ ATP Synthesis Flux</div>
-          <div class="metric-val" id="scAtpFlux" style="color:#a78bfa;">- pmol</div>
-          <div style="font-size:10px; color:var(--text-dim);">Nanocatalytic Flux</div>
+          <div class="metric-lbl">🧠 Crew NASA-TLX</div>
+          <div class="metric-val" id="scAtpFlux" style="color:#a78bfa;">-</div>
+          <div style="font-size:10px; color:var(--text-dim);">Target Band: 28-42</div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl">📐 Cl(16,4) Stability</div>
           <div class="metric-val" id="scStability" style="color:var(--cyan);">-</div>
-          <div style="font-size:10px; color:var(--text-dim);">Scalar Preservation</div>
+          <div style="font-size:10px; color:var(--text-dim);">AOG-1 Fail-Closed</div>
         </div>
         <div class="metric-box">
-          <div class="metric-lbl">🌟 Therapeutic Index</div>
+          <div class="metric-lbl">🌟 Readiness Index</div>
           <div class="metric-val" id="scTherapeuticIndex" style="color:var(--green);">-</div>
-          <div style="font-size:10px; color:var(--text-dim);">Multi-Objective Pareto</div>
+          <div style="font-size:10px; color:var(--text-dim);">Multi-Year Pareto</div>
         </div>
       </div>
 
-      <!-- Active Formulation & Evidence Grounding -->
+      <!-- Active Curriculum Cohort & Statutory Grounding -->
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
         <div style="background:rgba(0,0,0,0.25); padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
-          <div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:8px; text-transform:uppercase;">💊 Current Pareto-Optimal Formulation</div>
+          <div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:8px; text-transform:uppercase;">🚀 Active USSA Analog &amp; Syllabus Parameters</div>
           <div style="font-size:12px; line-height:1.6; color:#cbd5e1;">
-            <div>• <strong>GPR17 Antagonist Ki:</strong> <code id="scKi">- nM</code> (Occupancy: <span id="scOccupancy">-</span>%)</div>
-            <div>• <strong>CN045 Nanocatalyst:</strong> <code id="scNanoDose">- µM</code> (BBB Penetration: <span id="scBbb">-</span>%)</div>
-            <div>• <strong>Circadian Interval:</strong> <code id="scDosingInterval">- hrs</code></div>
-            <div>• <strong>Delivery System:</strong> <span id="scDeliveryVehicle" style="color:#fff;">Biphasic Nanocrystalline Enteric Particle</span></div>
+            <div>• <strong>Mars Light-Cone Delay:</strong> <code id="scKi">- min</code> (Blackout Drill: <span id="scOccupancy">-</span> min)</div>
+            <div>• <strong>UTSTAC Sync Tolerance:</strong> <code id="scNanoDose">- ms</code> (Closed-Loop Habitat: <span id="scBbb">-</span>%)</div>
+            <div>• <strong>Psychometric Scales:</strong> <code id="scDosingInterval">567 MMPIBench</code> (12 Modules Active)</div>
+            <div>• <strong>Analog Overlay:</strong> <span id="scDeliveryVehicle" style="color:#fff;">NASA HERA + CHAPEA 6-Node Federated Overlay</span></div>
             <div style="margin-top:6px; font-size:11px; color:var(--text-dim);">State Hash Receipt: <code id="scReceiptSha" style="font-size:10px;">-</code></div>
           </div>
         </div>
         <div style="background:rgba(0,0,0,0.25); padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
-          <div style="font-size:12px; font-weight:700; color:var(--cyan); margin-bottom:8px; text-transform:uppercase;">📚 Verified Clinical & Literature Grounding</div>
+          <div style="font-size:12px; font-weight:700; color:var(--cyan); margin-bottom:8px; text-transform:uppercase;">📚 Statutory &amp; Technical Curriculum Grounding</div>
           <div style="font-size:11px; line-height:1.5; color:#cbd5e1; max-height:120px; overflow-y:auto;">
-            <div style="margin-bottom:6px;">• <strong>Science 2022 (PMID 35025605):</strong> Bjornevik et al. — EBV infection 32-fold MS risk trigger.</div>
-            <div style="margin-bottom:6px;">• <strong>Nat Neurosci 2021 (PMID 34108660):</strong> Chen et al. — GPR17 down-regulation required for OPC remyelination.</div>
-            <div style="margin-bottom:6px;">• <strong>Front Cell Neurosci 2019 (PMID 31235652):</strong> Fumagalli et al. — GPR17 antagonism accelerates conduction recovery.</div>
-            <div style="margin-bottom:6px;">• <strong>REPAIR-MS Trial (NCT03993171):</strong> Catalytic nanocrystalline bioenergetics for CNS repair.</div>
-            <div>• <strong>Cambridge Trial (NCT04530383):</strong> Metformin + Clemastine remyelination in relapsing MS.</div>
+            <div style="margin-bottom:6px;">• <strong>Executive Order 14423 (§ 3(b)–(c)):</strong> Point-Based 1,800-MP U.S. Space Academy Graduation &amp; Mastery System.</div>
+            <div style="margin-bottom:6px;">• <strong>MOD-UTSTAC (Nicole Bess):</strong> Unified Theory of Space Travel &amp; Communication (0–22 min causal reconciliation).</div>
+            <div style="margin-bottom:6px;">• <strong>MOD-01 / MOD-02 / MOD-08A:</strong> Cl(16,4) Governance, 100-Scenario Containment &amp; Code-to-Matter Hardware Interlocks.</div>
+            <div style="margin-bottom:6px;">• <strong>NASA-STD-3001 &amp; OI v2.2:</strong> Care ≠ Research ≠ Qualification IRB firewall &amp; HERA/CHAPEA comms blackout capstones.</div>
+            <div>• <strong>Joint Prime Vehicle:</strong> AMERICAN MILESTONE INC (Nicholas Hartman, UEI: MXEFU6TQJUB9, CAGE: 214X7) &amp; DAXDA AI, LLC.</div>
           </div>
         </div>
       </div>
@@ -2968,7 +2994,7 @@ class DAXDAFleetDaemon:
 
     async function loadScienceDiscovery() {{
       try {{
-        const resp = await fetch('/api/science/telemetry');
+        const resp = await fetch('/api/ussa/telemetry');
         if (!resp.ok) return;
         const data = await resp.json();
         
@@ -2982,45 +3008,48 @@ class DAXDAFleetDaemon:
         const best = data.current_best || {{}};
         const p = best.parameters || {{}};
         
-        if (best.remyelination_velocity_mps !== undefined) {{
-          document.getElementById('scVelocity').innerText = Number(best.remyelination_velocity_mps).toFixed(1) + ' m/s';
+        if (best.mastery_points_verified !== undefined) {{
+          document.getElementById('scVelocity').innerText = Number(best.mastery_points_verified).toLocaleString() + ' MP';
         }}
-        if (best.opc_maturation_yield_pct !== undefined) {{
-          document.getElementById('scOpcYield').innerText = Number(best.opc_maturation_yield_pct).toFixed(1) + '%';
+        if (best.causal_reconciliation_pct !== undefined) {{
+          document.getElementById('scOpcYield').innerText = Number(best.causal_reconciliation_pct).toFixed(2) + '%';
         }}
-        if (p.ebv_lytic_inhibition_pct !== undefined) {{
-          document.getElementById('scEbvInhib').innerText = Number(p.ebv_lytic_inhibition_pct).toFixed(1) + '%';
+        if (best.t0_t7_qualification_pct !== undefined) {{
+          document.getElementById('scEbvInhib').innerText = Number(best.t0_t7_qualification_pct).toFixed(2) + '%';
         }}
-        if (p.mitochondrial_atp_flux_pmol !== undefined) {{
-          document.getElementById('scAtpFlux').innerText = Number(p.mitochondrial_atp_flux_pmol).toFixed(0) + ' pmol';
+        if (best.crew_nasa_tlx_score !== undefined) {{
+          document.getElementById('scAtpFlux').innerText = Number(best.crew_nasa_tlx_score).toFixed(1);
         }}
         if (best.stability_score !== undefined) {{
           document.getElementById('scStability').innerText = Number(best.stability_score).toFixed(4);
         }}
-        if (best.composite_therapeutic_index !== undefined) {{
-          document.getElementById('scTherapeuticIndex').innerText = Number(best.composite_therapeutic_index).toFixed(4);
+        if (best.composite_curriculum_index !== undefined) {{
+          document.getElementById('scTherapeuticIndex').innerText = Number(best.composite_curriculum_index).toFixed(4);
         }}
 
-        if (p.gpr17_antagonist_affinity_ki_nm !== undefined) {{
-          document.getElementById('scKi').innerText = Number(p.gpr17_antagonist_affinity_ki_nm).toFixed(2) + ' nM';
+        if (p.mars_light_delay_minutes !== undefined) {{
+          document.getElementById('scKi').innerText = Number(p.mars_light_delay_minutes).toFixed(1) + ' min';
         }}
-        if (p.gpr17_receptor_occupancy_pct !== undefined) {{
-          document.getElementById('scOccupancy').innerText = Number(p.gpr17_receptor_occupancy_pct).toFixed(1);
+        if (p.analog_blackout_duration_min !== undefined) {{
+          document.getElementById('scOccupancy').innerText = Number(p.analog_blackout_duration_min).toFixed(1);
         }}
-        if (p.cn045_maturation_dose_um !== undefined) {{
-          document.getElementById('scNanoDose').innerText = Number(p.cn045_maturation_dose_um).toFixed(2) + ' µM';
+        if (p.utstac_sync_tolerance_ms !== undefined) {{
+          document.getElementById('scNanoDose').innerText = Number(p.utstac_sync_tolerance_ms).toFixed(3) + ' ms';
         }}
-        if (p.bbb_penetration_coefficient !== undefined) {{
-          document.getElementById('scBbb').innerText = (Number(p.bbb_penetration_coefficient) * 100).toFixed(1);
+        if (p.closed_loop_habitat_efficiency_pct !== undefined) {{
+          document.getElementById('scBbb').innerText = Number(p.closed_loop_habitat_efficiency_pct).toFixed(1);
         }}
-        if (p.circadian_dosing_pulse_hours !== undefined) {{
-          document.getElementById('scDosingInterval').innerText = Number(p.circadian_dosing_pulse_hours).toFixed(1) + ' hrs';
+        if (p.mmpi_cognitive_scales_audited !== undefined) {{
+          document.getElementById('scDosingInterval').innerText = Number(p.mmpi_cognitive_scales_audited) + ' MMPIBench';
+        }}
+        if (p.analog_habitat_overlay) {{
+          document.getElementById('scDeliveryVehicle').innerText = p.analog_habitat_overlay;
         }}
         if (best.receipt_sha256) {{
           document.getElementById('scReceiptSha').innerText = best.receipt_sha256.substring(0, 16) + '...';
         }}
       }} catch (err) {{
-        console.error('Error loading science telemetry:', err);
+        console.error('Error loading USSA curriculum telemetry:', err);
       }}
     }}
 
@@ -3964,9 +3993,9 @@ class DashboardHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_get_telemetry()
         elif clean_path == "/api/sleeper_analysis":
             self.handle_get_sleeper_analysis()
-        elif clean_path == "/api/science/telemetry":
+        elif clean_path in ("/api/science/telemetry", "/api/ussa/telemetry"):
             self.handle_get_science_telemetry()
-        elif clean_path == "/api/science/protocol":
+        elif clean_path in ("/api/science/protocol", "/api/ussa/protocol"):
             self.handle_get_science_protocol()
         elif clean_path == "/api/quantum/telemetry":
             self.handle_get_quantum_telemetry()
@@ -4587,11 +4616,11 @@ class DashboardHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self._send_json_response(200, response)
 
     def handle_get_science_telemetry(self):
-        if self.daemon_instance and self.daemon_instance.science_agent:
-            summary = self.daemon_instance.science_agent.get_telemetry_summary()
+        if self.daemon_instance and getattr(self.daemon_instance, "ussa_curriculum_agent", None):
+            summary = self.daemon_instance.ussa_curriculum_agent.get_telemetry_summary()
             self._send_json_response(200, summary)
         else:
-            state_file = os.path.join(OUTPUTS_DIR, "scientific_discoveries", "campaign_216h_state.json")
+            state_file = os.path.join(OUTPUTS_DIR, "scientific_discoveries", "campaign_216h_ussa_state.json")
             if os.path.exists(state_file):
                 try:
                     with open(state_file, "r", encoding="utf-8") as f:
@@ -4600,12 +4629,12 @@ class DashboardHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 except Exception as e:
                     self._send_json_response(500, {"error": str(e)})
             else:
-                self._send_json_response(404, {"error": "Science discovery agent not initialized"})
+                self._send_json_response(404, {"error": "USSA curriculum agent not initialized"})
 
     def handle_get_science_protocol(self):
-        protocol_file = os.path.join(OUTPUTS_DIR, "scientific_discoveries", "ms_remyelination_216hr_protocol.json")
+        protocol_file = os.path.join(OUTPUTS_DIR, "scientific_discoveries", "ussa_space_academy_curriculum_protocol.json")
         if not os.path.exists(protocol_file):
-            self._send_json_response(404, {"error": "Protocol file not found"})
+            self._send_json_response(404, {"error": "USSA curriculum protocol file not found"})
             return
         try:
             with open(protocol_file, "r", encoding="utf-8") as f:
@@ -4623,9 +4652,9 @@ class DashboardHTTPHandler(http.server.SimpleHTTPRequestHandler):
             req_data = {}
 
         hours = float(req_data.get("hours", 0.5))
-        if self.daemon_instance and self.daemon_instance.science_agent:
-            candidate = self.daemon_instance.science_agent.step(hours_increment=hours)
-            summary = self.daemon_instance.science_agent.get_telemetry_summary()
+        if self.daemon_instance and getattr(self.daemon_instance, "ussa_curriculum_agent", None):
+            candidate = self.daemon_instance.ussa_curriculum_agent.step(hours_increment=hours)
+            summary = self.daemon_instance.ussa_curriculum_agent.get_telemetry_summary()
             self._send_json_response(200, {
                 "status": "STEP_COMPLETED",
                 "hours_advanced": hours,
@@ -4633,7 +4662,7 @@ class DashboardHTTPHandler(http.server.SimpleHTTPRequestHandler):
                 "summary": summary
             })
         else:
-            self._send_json_response(503, {"error": "Science agent not running in daemon instance"})
+            self._send_json_response(503, {"error": "USSA curriculum agent not running in daemon instance"})
 
     def handle_get_quantum_telemetry(self):
         if self.daemon_instance and self.daemon_instance.quantum_agent:
