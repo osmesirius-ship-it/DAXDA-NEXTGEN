@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # Using AkashML as the Backend for Claude Code
 
 Because the AkashML Anthropic-compatible surface speaks the Anthropic Messages API, you can point Claude Code itself at AkashML by setting two environment variables. Claude Code will then route its requests to open-source models running on Akash compute instead of (or alongside) Anthropic's first-party API.

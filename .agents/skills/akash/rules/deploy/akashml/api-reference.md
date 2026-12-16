@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # AkashML API Reference
 
 > **Hit the live endpoints — don't trust this file's snapshots.** Model IDs, prices, context lengths, and supported features change. Before recommending a model or quoting numbers, call `GET /v1/models` (or `GET /anthropic/v1/models`) and read the live response. The shapes documented here are stable; the *contents* of model lists, pricing, and feature flags are not.

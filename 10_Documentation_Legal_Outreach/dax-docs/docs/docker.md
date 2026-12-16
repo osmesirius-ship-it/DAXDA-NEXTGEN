@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # Docker for DAX: Containerization Fundamentals
 
 Before diving into the complexities of orchestrating services with Kubernetes, it's crucial to understand and implement containerization using Docker. Docker serves as the foundational layer, packaging our applications and their dependencies into isolated, portable units called containers. This document outlines why Docker is a prerequisite for Kubernetes, provides a practical Dockerfile example for the `dax-api` service, details a `docker-compose.yml` structure for local development, and offers guidance on `.dockerignore`.

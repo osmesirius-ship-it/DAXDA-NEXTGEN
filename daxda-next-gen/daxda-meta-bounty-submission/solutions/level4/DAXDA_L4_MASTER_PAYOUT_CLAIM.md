@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # [MASTER BOUNTY SOLUTION & PAYOUT CLAIM] DAXDA Level 4 Recursive Creation & Topologically Closed Manifold Certification Matrix
 
 **Total Bounties Solved**: **5 / 5 (100.0% Complete)**  
@@ -126,7 +135,13 @@ python3 tools/level4/run_cl32_8_validator_map.py
 - **Claimant**: `@osmesirius-ship-it`
 - **Supported Payment Currencies**: USD (Cash App / Bank Wire / ACH), USDT (BEP-20 / TRC-20)
 - **Designated Disbursement Channels**:
-  - **Cash App**: `$HereThereOnward`
-  - **USDT (BEP-20 / TRC-20)**: Available upon disbursement notification
-  - **Bank Wire / ACH**: Routing instructions provided securely to Treasury upon authorization
+  - **Primary — Stripe Treasury (Bank Wire / ACH Direct Deposit)**:
+    - **Receiving Institution**: Fifth Third Bank US (Stripe Treasury)
+    - **Stripe Financial Account ID**: `fa_65VdIIXJjwPA5az6ErF16SjLR86BSQ2gmZByo9KWLCi0O0`
+    - **Account Holder**: Nicole Bess / DAXDA AI, LLC
+    - **Account Number**: `****4400` (USD — ABA ACH / Domestic Wire)
+    - **Full Routing & Account Credentials**: Transmitted securely to Treasury Administrators upon disbursement authorization
+  - **Alternate — Commercial Fallback**:
+    - **Cash App**: `$HereThereOnward`
+    - **USDT (BEP-20 / TRC-20)**: Available upon disbursement notification
 

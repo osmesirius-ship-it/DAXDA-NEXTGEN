@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+# Copyright 2024-2026 Nicole Bess
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+#
+# Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+# OR a separately executed formal Commercial License Contract with Nicole Bess.
+# See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+
 """
 DAXDA Next-Gen — Metered API Billing & Stripe Credit Gateway
 ============================================================
@@ -32,7 +39,9 @@ os.makedirs(OUTPUTS_DIR, exist_ok=True)
 logger = logging.getLogger("daxda.billing")
 
 # Base commercial tariff
-PRICE_PER_INFERENCE_CALL_USD = 0.0008  # $0.80 per 1,000 calls; 1.25M calls = $1,000/day
+PRICE_PER_INFERENCE_CALL_USD = 0.0008  # 1 credit ($0.80 per 1,000 standard/gate calls)
+DEEP_REASONING_CREDITS = 25            # 25 credits per deep-reasoning LLM turn
+PRICE_PER_DEEP_REASONING_CALL_USD = round(PRICE_PER_INFERENCE_CALL_USD * DEEP_REASONING_CREDITS, 6)  # $0.0200 / turn
 DEFAULT_FREE_TIER_CREDIT_USD = 10.00   # 12,500 initial complimentary calls for new accounts
 
 

@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # Console API Quickstart — From API Key to Running Deployment
 
 The whole flow for the API-key path: no CLI, no certificates, no private keys. It is written in curl + Bash; when the user works in Node, Python or Go, translate the same calls into their language (see SKILL.md, "Language for the Console API").

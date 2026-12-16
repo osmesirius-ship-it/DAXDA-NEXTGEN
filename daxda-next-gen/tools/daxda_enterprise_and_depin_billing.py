@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+# Copyright 2024-2026 Nicole Bess
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+#
+# Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+# OR a separately executed formal Commercial License Contract with Nicole Bess.
+# See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+
 """
 DAXDA Next-Gen — Enterprise Client Invoicing & DePIN Epoch Sweep Engine
 ========================================================================
@@ -37,9 +44,13 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-import stripe
+try:
+    import stripe
+except ImportError:
+    stripe = None
 from daxda_guard.metered_billing import get_billing_engine, PRICE_PER_INFERENCE_CALL_USD
 from tools.daxda_stripe_payout_sync import DaxdaStripeDockerBridge
+from tools.daxda_treasury_custodian import IndependentTreasuryCustodian
 
 logger = logging.getLogger("daxda.enterprise_depin")
 logging.basicConfig(level=logging.INFO, format="[%(asctime)s] [%(levelname)s] %(message)s")
@@ -60,6 +71,7 @@ class EnterpriseAndDePINBillingEngine:
         self.db_path = db_path
         self.billing_engine = get_billing_engine()
         self.stripe_bridge = DaxdaStripeDockerBridge()
+        self.custodian = IndependentTreasuryCustodian()
         env_file = os.path.join(PROJECT_ROOT, ".env")
         if os.path.exists(env_file):
             with open(env_file, "r", encoding="utf-8") as f:
@@ -71,7 +83,7 @@ class EnterpriseAndDePINBillingEngine:
                             os.environ[k.strip()] = v.strip().strip("'\"")
 
         self.api_key = os.environ.get("STRIPE_SECRET_KEY", "")
-        if self.api_key:
+        if self.api_key and stripe is not None:
             stripe.api_key = self.api_key
         self._init_extended_tables()
 
@@ -122,6 +134,59 @@ class EnterpriseAndDePINBillingEngine:
                 timestamp_utc TEXT NOT NULL
             );
             """)
+
+            conn.execute("""
+            CREATE TABLE IF NOT EXISTS depin_rollover_policy (
+                policy_id TEXT PRIMARY KEY,
+                target_tenant_id TEXT NOT NULL,
+                destination_label TEXT NOT NULL,
+                remaining_batches INTEGER NOT NULL DEFAULT 0,
+                updated_at_utc TEXT NOT NULL
+            );
+            """)
+
+            now_iso = datetime.now(timezone.utc).isoformat()
+            conn.execute("""
+                INSERT OR IGNORE INTO tenants (
+                    tenant_id, customer_name, customer_email, company_name, credit_balance_usd,
+                    total_billed_usd, total_calls_metered, tier, status,
+                    created_at_utc, updated_at_utc
+                ) VALUES (
+                    'tenant-hardware-expansion-pool',
+                    'Nicole Bess',
+                    'nicole@daxda.ia',
+                    'DAXDA Hardware Expansion Pool (DePIN CapEx)',
+                    0.0, 0.0, 0, 'HARDWARE_EXPANSION_POOL', 'ACTIVE',
+                    ?, ?
+                );
+            """, (now_iso, now_iso))
+
+    def set_rollover_policy(
+        self,
+        target_tenant_id: str = "tenant-hardware-expansion-pool",
+        destination_label: str = "tenant-hardware-expansion-pool (Hardware Expansion Pool)",
+        batches: int = 1,
+    ) -> Dict[str, Any]:
+        """Arms rollover routing so the next N settled DePIN broker batches route into the target pool."""
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with self._get_connection() as conn:
+            conn.execute("""
+                INSERT INTO depin_rollover_policy (
+                    policy_id, target_tenant_id, destination_label, remaining_batches, updated_at_utc
+                ) VALUES ('active', ?, ?, ?, ?)
+                ON CONFLICT(policy_id) DO UPDATE SET
+                    target_tenant_id = excluded.target_tenant_id,
+                    destination_label = excluded.destination_label,
+                    remaining_batches = excluded.remaining_batches,
+                    updated_at_utc = excluded.updated_at_utc;
+            """, (target_tenant_id, destination_label, int(batches), now_iso))
+        return {
+            "status": "ROLLOVER_ARMED" if batches > 0 else "ROLLOVER_CLEARED",
+            "target_tenant_id": target_tenant_id,
+            "destination_label": destination_label,
+            "remaining_batches": int(batches),
+            "updated_at_utc": now_iso,
+        }
 
     # =========================================================================
     # DEPIN BROKER PROFILES (io.net, Bittensor, Render Network, Akash Network)
@@ -430,7 +495,9 @@ class EnterpriseAndDePINBillingEngine:
         self,
         broker_network: str = "ALL_BROKERS (io.net + Bittensor + Render + Akash)",
         max_blocks: Optional[int] = None,
-        sweep_to_stripe_fa: bool = True
+        sweep_to_stripe_fa: bool = True,
+        rollover_to_hardware_pool: bool = False,
+        operator_proposal_only: bool = True,
     ) -> Dict[str, Any]:
         """
         Gathers un-swept sealed Merkle blocks from the physical Docker Xeon worker,
@@ -475,10 +542,41 @@ class EnterpriseAndDePINBillingEngine:
             epoch_hasher.update(r.get("signature_digest", "").encode("utf-8"))
         epoch_merkle_root = epoch_hasher.hexdigest()
 
-        # Compute theoretical block valuation, then strictly verify real external Stripe settlement
+        # Compute theoretical block valuation
         rate_per_block_usd = 0.0125
         epoch_gross_reward_usd = round(blocks_count * rate_per_block_usd, 2)
 
+        # Separation of Authority: in proposal-only mode (default), the AI operator
+        # CANNOT credit treasury balances or dispatch payouts directly. It emits a
+        # Merkle-sealed proposal to the Independent Treasury Custodian queue.
+        if operator_proposal_only:
+            target_account_id = "tenant-daxda-treasury"
+            with self._get_connection() as conn:
+                policy = conn.execute(
+                    "SELECT * FROM depin_rollover_policy WHERE policy_id = 'active' AND remaining_batches > 0;"
+                ).fetchone()
+            if rollover_to_hardware_pool:
+                target_account_id = "tenant-hardware-expansion-pool"
+            elif policy:
+                target_account_id = policy["target_tenant_id"]
+
+            return self.custodian.submit_proposal(
+                submitted_by_operator="Dexter (DAXDA AI Operator)",
+                proposal_type="DEPIN_EPOCH_SWEEP_SETTLEMENT",
+                target_account_id=target_account_id,
+                proposed_amount_usd=epoch_gross_reward_usd,
+                merkle_proof_root=epoch_merkle_root,
+                metadata={
+                    "epoch_number": epoch_num,
+                    "broker_network": broker_network,
+                    "start_block_index": start_index,
+                    "end_block_index": end_index,
+                    "blocks_swept": blocks_count,
+                    "physical_ops_executed": total_ops,
+                },
+            )
+
+        # Direct settlement path (explicitly opted out of proposal-only mode)
         live_stripe = self.stripe_bridge.query_live_stripe_balance(max_age_sec=0.0)
         if not live_stripe.get("verified") or live_stripe.get("available_usd", 0.0) < epoch_gross_reward_usd:
             return {
@@ -495,8 +593,29 @@ class EnterpriseAndDePINBillingEngine:
         now_iso = datetime.now(timezone.utc).isoformat()
         sweep_id = f"sweep_ep_{epoch_num}_{int(time.time())}"
 
-        # Register sweep in ledger
+        # Determine destination: Hardware Expansion Pool rollover vs Founder Treasury
+        target_tenant_id = "tenant-daxda-treasury"
+        payout_dest = DEFAULT_TREASURY_FA
+        payout_dest_display = f"{DEFAULT_TREASURY_FA} (Stripe Treasury)"
+        consumed_policy = False
+
         with self._get_connection() as conn:
+            policy = conn.execute(
+                "SELECT * FROM depin_rollover_policy WHERE policy_id = 'active' AND remaining_batches > 0;"
+            ).fetchone()
+            if rollover_to_hardware_pool:
+                target_tenant_id = "tenant-hardware-expansion-pool"
+                payout_dest = "tenant-hardware-expansion-pool"
+                payout_dest_display = "tenant-hardware-expansion-pool (Hardware Expansion Pool)"
+                sweep_to_stripe_fa = False
+            elif policy:
+                target_tenant_id = policy["target_tenant_id"]
+                payout_dest = policy["target_tenant_id"]
+                payout_dest_display = policy["destination_label"]
+                sweep_to_stripe_fa = False
+                consumed_policy = True
+
+            # Register sweep in ledger
             conn.execute("""
                 INSERT INTO depin_epoch_sweeps (
                     sweep_id, epoch_number, broker_network, start_block_index,
@@ -507,23 +626,30 @@ class EnterpriseAndDePINBillingEngine:
             """, (
                 sweep_id, epoch_num, broker_network, start_index,
                 end_index, blocks_count, total_ops, epoch_merkle_root,
-                epoch_gross_reward_usd, DEFAULT_TREASURY_FA, now_iso
+                epoch_gross_reward_usd, payout_dest, now_iso
             ))
 
-            # Credit founder treasury
+            # Credit target ledger account (Hardware Expansion Pool or Founder Treasury)
             dep_id = f"dep-sweep-{secrets.token_hex(6)}"
             conn.execute("""
                 UPDATE tenants
                 SET credit_balance_usd = credit_balance_usd + ?, updated_at_utc = ?
-                WHERE tenant_id = 'tenant-daxda-treasury';
-            """, (epoch_gross_reward_usd, now_iso))
+                WHERE tenant_id = ?;
+            """, (epoch_gross_reward_usd, now_iso, target_tenant_id))
 
             conn.execute("""
                 INSERT INTO deposits (deposit_id, tenant_id, amount_usd, payment_provider, provider_ref, status, timestamp_utc)
-                VALUES (?, 'tenant-daxda-treasury', ?, 'DEPIN_BROKER_SETTLEMENT', ?, 'CONFIRMED', ?);
-            """, (dep_id, epoch_gross_reward_usd, f"EPOCH_{epoch_num}_{broker_network[:18]}", now_iso))
+                VALUES (?, ?, ?, 'DEPIN_BROKER_SETTLEMENT', ?, 'CONFIRMED', ?);
+            """, (dep_id, target_tenant_id, epoch_gross_reward_usd, f"EPOCH_{epoch_num}_{broker_network[:18]}", now_iso))
 
-        # Auto-dispatch to Stripe FA if requested
+            if consumed_policy:
+                conn.execute("""
+                    UPDATE depin_rollover_policy
+                    SET remaining_batches = MAX(0, remaining_batches - 1), updated_at_utc = ?
+                    WHERE policy_id = 'active';
+                """, (now_iso,))
+
+        # Auto-dispatch to Stripe FA if requested and not rolled over to Hardware Expansion Pool
         payout_res = None
         if sweep_to_stripe_fa and epoch_gross_reward_usd > 0:
             payout_res = self.stripe_bridge.execute_payout(epoch_gross_reward_usd)
@@ -541,7 +667,8 @@ class EnterpriseAndDePINBillingEngine:
             "epoch_merkle_root": epoch_merkle_root,
             "gross_reward_usd": epoch_gross_reward_usd,
             "settlement_currency": "USD",
-            "payout_destination": f"{DEFAULT_TREASURY_FA} (Stripe Treasury)",
+            "target_tenant_id": target_tenant_id,
+            "payout_destination": payout_dest_display,
             "payout_dispatch": payout_res,
             "timestamp_utc": now_iso
         }
@@ -562,6 +689,8 @@ class EnterpriseAndDePINBillingEngine:
             invoices = conn.execute("SELECT * FROM enterprise_invoices ORDER BY created_at_utc DESC LIMIT 5;").fetchall()
             sweeps = conn.execute("SELECT * FROM depin_epoch_sweeps ORDER BY timestamp_utc DESC LIMIT 5;").fetchall()
             treasury = conn.execute("SELECT * FROM tenants WHERE tenant_id = 'tenant-daxda-treasury';").fetchone()
+            hw_pool = conn.execute("SELECT * FROM tenants WHERE tenant_id = 'tenant-hardware-expansion-pool';").fetchone()
+            rollover_policy = conn.execute("SELECT * FROM depin_rollover_policy WHERE policy_id = 'active';").fetchone()
 
         # Unswept blocks count
         last_block = 0
@@ -577,6 +706,8 @@ class EnterpriseAndDePINBillingEngine:
         return {
             "founder": "Nicole Bess",
             "treasury_balance_usd": treasury["credit_balance_usd"] if treasury else 0.0,
+            "hardware_expansion_pool_balance_usd": hw_pool["credit_balance_usd"] if hw_pool else 0.0,
+            "active_rollover_policy": dict(rollover_policy) if rollover_policy else None,
             "total_blocks_produced": total_blocks,
             "last_swept_block_index": last_block,
             "unswept_blocks_available": unswept,
@@ -601,6 +732,8 @@ def main():
     parser.add_argument("--sweep-epoch", action="store_true", help="Submit DePIN Broker Epoch Sweep for all un-swept worker blocks")
     parser.add_argument("--max-blocks", type=int, default=None, help="Max blocks to sweep in this epoch")
     parser.add_argument("--no-payout", action="store_true", help="Do not automatically dispatch sweep to Stripe FA")
+    parser.add_argument("--rollover-hardware-pool", action="store_true", help="Arm rollover of the next settled DePIN broker batch into the Hardware Expansion Pool")
+    parser.add_argument("--rollover-batches", type=int, default=1, help="Number of upcoming settled batches to roll over (default: 1)")
 
     args = parser.parse_args()
     engine = EnterpriseAndDePINBillingEngine()
@@ -700,10 +833,16 @@ def main():
         print(json.dumps(res, indent=2))
         return
 
+    if args.rollover_hardware_pool and not args.sweep_epoch:
+        res = engine.set_rollover_policy(batches=args.rollover_batches)
+        print(json.dumps(res, indent=2))
+        return
+
     if args.sweep_epoch:
         res = engine.submit_depin_epoch_sweep(
             max_blocks=args.max_blocks,
-            sweep_to_stripe_fa=(not args.no_payout)
+            sweep_to_stripe_fa=(not args.no_payout),
+            rollover_to_hardware_pool=args.rollover_hardware_pool,
         )
         print(json.dumps(res, indent=2))
         return

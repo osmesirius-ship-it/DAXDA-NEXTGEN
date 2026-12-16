@@ -1,0 +1,327 @@
+{
+  "depin_status": "DEPIN_P2P_MESH_ACTIVE",
+  "protocol_version": "DAXDA-DePIN-L3-v1.0",
+  "timestamp_utc": "2026-12-06T00:04:01Z",
+  "current_block_height": 0,
+  "total_blocks_sealed": 0,
+  "total_transactions_verified": 0,
+  "active_validator_nodes": 60,
+  "jailed_validator_nodes": 0,
+  "slashed_validator_nodes": 0,
+  "total_network_nodes": 60,
+  "total_network_stake_dax": 307477.3,
+  "slashing_events_count": 0,
+  "average_gossip_fanout": 6,
+  "max_gossip_ttl_hops": 7,
+  "gossip_network_diameter": 3,
+  "theoretical_capacity_nodes": 100000,
+  "latest_merkle_root": "NONE",
+  "recent_validators": [
+    {
+      "validator_id": "depin-node-us-east-va-001",
+      "region": "us-east-va",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5117.75,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 22.2
+    },
+    {
+      "validator_id": "depin-node-us-west-or-002",
+      "region": "us-west-or",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 4865.85,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 23.55
+    },
+    {
+      "validator_id": "depin-node-eu-central-de-003",
+      "region": "eu-central-de",
+      "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
+      "staked_tokens": 4665.69,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 29.69
+    },
+    {
+      "validator_id": "depin-node-eu-west-ie-004",
+      "region": "eu-west-ie",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 4883.7,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 28.79
+    },
+    {
+      "validator_id": "depin-node-ap-southeast-sg-005",
+      "region": "ap-southeast-sg",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5421.73,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 16.41
+    },
+    {
+      "validator_id": "depin-node-ap-northeast-jp-006",
+      "region": "ap-northeast-jp",
+      "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
+      "staked_tokens": 5492.25,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 13.77
+    },
+    {
+      "validator_id": "depin-node-sa-east-br-007",
+      "region": "sa-east-br",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5156.28,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 31.95
+    },
+    {
+      "validator_id": "depin-node-af-south-za-008",
+      "region": "af-south-za",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 4609.29,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 29.59
+    },
+    {
+      "validator_id": "depin-node-us-east-va-009",
+      "region": "us-east-va",
+      "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
+      "staked_tokens": 4898.74,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 10.18
+    },
+    {
+      "validator_id": "depin-node-us-west-or-010",
+      "region": "us-west-or",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5199.21,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 17.45
+    },
+    {
+      "validator_id": "depin-node-eu-central-de-011",
+      "region": "eu-central-de",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 4903.59,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 29.1
+    },
+    {
+      "validator_id": "depin-node-eu-west-ie-012",
+      "region": "eu-west-ie",
+      "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
+      "staked_tokens": 5300.07,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 25.56
+    },
+    {
+      "validator_id": "depin-node-ap-southeast-sg-013",
+      "region": "ap-southeast-sg",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5332.51,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 23.78
+    },
+    {
+      "validator_id": "depin-node-ap-northeast-jp-014",
+      "region": "ap-northeast-jp",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 4960.93,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 33.11
+    },
+    {
+      "validator_id": "depin-node-sa-east-br-015",
+      "region": "sa-east-br",
+      "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
+      "staked_tokens": 5295.72,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 16.56
+    },
+    {
+      "validator_id": "depin-node-eu-central-de-0016",
+      "region": "eu-central-de",
+      "hardware": "Enterprise GPU (NVIDIA H100)",
+      "staked_tokens": 12000.0,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 10.79
+    },
+    {
+      "validator_id": "depin-node-us-east-va-0017",
+      "region": "us-east-va",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 4731.35,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 28.2
+    },
+    {
+      "validator_id": "depin-node-us-west-or-0018",
+      "region": "us-west-or",
+      "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
+      "staked_tokens": 5455.97,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 12.31
+    },
+    {
+      "validator_id": "depin-node-eu-central-de-0019",
+      "region": "eu-central-de",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5038.69,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 31.99
+    },
+    {
+      "validator_id": "depin-node-eu-west-ie-0020",
+      "region": "eu-west-ie",
+      "hardware": "Consumer Edge (RTX 3090)",
+      "staked_tokens": 5083.4,
+      "reputation_score": 1.0,
+      "is_jailed": false,
+      "is_slashed": false,
+      "latency_ms": 9.94
+    }
+  ],
+  "recent_slashing_history": [],
+  "compute_broker": {
+    "broker_bridge_status": "COMPUTE_BROKER_MARKET_CONNECTED",
+    "revenue_verification_mode": "STRICT_VERIFIED_EXTERNAL_ONLY",
+    "is_paused": false,
+    "connected_brokers": [
+      {
+        "name": "io.net GPU Marketplace",
+        "status": "AUTHENTICATED_STANDBY",
+        "registered_workers": 60,
+        "tier": "TIER_1_CLUSTER",
+        "active_contracts": 0,
+        "api_authenticated": true,
+        "auth_protocol": "IO Intelligence & Cloud IO v2 JWT",
+        "owner_id": "6ba06439-3094-443b-b96c-7705ce69183a"
+      },
+      {
+        "name": "Bittensor Subnet 19 & 44 Bridge",
+        "status": "STANDBY_NO_EXTERNAL_MINER",
+        "registered_workers": 60,
+        "emission_yield_token": "TAO_INCENTIVE_POOL",
+        "active_contracts": 0
+      },
+      {
+        "name": "Render & Akash Compute Daemon",
+        "status": "STANDBY_NO_ACTIVE_LEASE",
+        "registered_workers": 60,
+        "container_spec": "daxda/cl16_4-worker:latest",
+        "active_contracts": 0
+      }
+    ],
+    "total_registered_nodes": 60,
+    "active_rented_nodes": 0,
+    "idle_nodes_available": 60,
+    "cluster_fill_rate_pct": 0.0,
+    "total_jobs_completed": 0,
+    "gross_revenue_earned_today_usd": 0.0,
+    "current_hourly_run_rate_usd": 0.0,
+    "projected_daily_revenue_usd": 0.0,
+    "max_take_limit_usd": 100000.0,
+    "target_revenue_limit_usd": 100000.0,
+    "progress_to_take_limit_pct": 0.0,
+    "target_scale_1000_usd_day_progress_pct": 0.0,
+    "max_cluster_daily_capacity_usd": 1918.08,
+    "recent_job_receipts": [],
+    "physical_worker": {
+      "total_blocks_sealed": 1091456,
+      "total_ops_computed": 2182912000,
+      "formatted_ops": "2182.91M Ops",
+      "formatted_blocks": "1,091,456 Xeon Merkle Blocks",
+      "computational_work_value_usd": 1746329.6,
+      "formatted_computational_value": "$1,746,329.60 USD",
+      "tariff_rate_usd": 0.0008
+    },
+    "akash_provider": {
+      "source": "PROVIDER_OFFLINE_UNVERIFIED",
+      "provider_address": "akash1daxda778xxh100providercluster99alpha",
+      "provider_domain": "provider.daxda.ai",
+      "status": "OFFLINE",
+      "kubernetes": {
+        "distribution": "UNVERIFIED",
+        "control_planes": 0,
+        "workers": 0,
+        "total_nodes": 0
+      },
+      "components": {
+        "akash_node": "OFFLINE",
+        "akash_provider": "OFFLINE",
+        "nvidia_gpu_operator": "UNAVAILABLE",
+        "rook_ceph_storage": "UNAVAILABLE"
+      },
+      "hardware_capacity": {
+        "cpu_cores_total": 0,
+        "cpu_cores_allocated": 0,
+        "memory_total_gb": 0,
+        "memory_allocated_gb": 0,
+        "memory_available_gb": 0,
+        "gpus": {
+          "model": "NONE_DETECTED",
+          "total_count": 0,
+          "allocated_count": 0,
+          "available_count": 0
+        }
+      },
+      "market_operations": {
+        "active_leases": 0,
+        "won_bids_24h": 0,
+        "total_orders_processed": 0,
+        "earned_akt_24h": 0.0,
+        "earned_usd_equivalent_24h": 0.0,
+        "akt_token_balance": 0.0,
+        "escrow_locked_akt": 0.0,
+        "bid_engine_active": false,
+        "cl16_4_worker_contract": "daxda/cl16_4-worker:latest"
+      },
+      "updated_at": "2026-11-25T06:15:13.488496+00:00",
+      "console_account": {
+        "raw_uact_balance": 0,
+        "balance_usd": 0.0,
+        "escrow_deployments_usd": 0.0,
+        "total_credits_usd": 0.0,
+        "formatted": "$0.00 USD (0 uact)",
+        "status": "AUTHENTICATED_ONLINE"
+      }
+    }
+  }
+}

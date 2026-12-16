@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # 08_4D_MANIFOLD: DAXDA 4D Manifold Research Layer
 
 An additive, mathematically explicit, differentiable 4-manifold ($M^4$) research layer operating beneath and alongside DAXDA's frozen $Cl(7,0)$ Clifford representation.

@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # Journal Submission Manuscript: Real-Time Systems Audit of the Completed 6-Week Monetization Sprint ($500,000 USD Cash Revenue Achieved)
 **Target Journal:** Journal of High-Growth Technology Commercialization & Financial Systems Audit
 **Engine Architecture:** `DAXDA Next-Gen Version 12.0.1-GOVERNED` ($Cl(7,0)$ Multivector Core)

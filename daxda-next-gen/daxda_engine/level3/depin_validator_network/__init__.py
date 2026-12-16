@@ -1,3 +1,10 @@
+# Copyright 2024-2026 Nicole Bess
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+#
+# Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+# OR a separately executed formal Commercial License Contract with Nicole Bess.
+# See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+
 r"""
 DAXDA Level 3: DePIN Validator Network Engine.
 Implements token staking, automated smart contract slashing for double-signing,
@@ -18,6 +25,9 @@ from .receipt_verifier import (
     StateValidationReceipt,
     DePINReceiptVerifier,
 )
+from .depin_cluster_manager import (
+    DePINClusterManager,
+)
 
 __all__ = [
     "SlashingInfraction",
@@ -28,4 +38,5 @@ __all__ = [
     "P2PGossipNetwork",
     "StateValidationReceipt",
     "DePINReceiptVerifier",
+    "DePINClusterManager",
 ]

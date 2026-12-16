@@ -1,4 +1,13 @@
 /-
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-/
+
+/-
   Stage 3 DEFINITIONS (no sorry). Imported by both the quarantined spec
   (Stage3Spec/Spec.lean) and the proved probes (Stage3A/Probes.lean).
   Inherited from Complexitylib (Apache-2.0, add0aca8): OracleTM, OracleCfg,

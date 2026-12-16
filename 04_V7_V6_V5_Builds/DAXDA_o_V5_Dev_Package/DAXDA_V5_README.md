@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # DAXDA-o V5 P0 — Transparent Development Regression & Relational Architecture Baseline
 
 This package (`/Users/user/Downloads/DAXDA_o_V5_Dev_Package`) represents the formal transition of the DAXDA-o governance engine from lexical bag-of-words lookup (`V4 P0`) to **relational dependency and semantic-role parsing (`V5`)**.

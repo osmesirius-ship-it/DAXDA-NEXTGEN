@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # DAXDA-NEXTGEN — Monorepo & Research Workspace
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](daxda-next-gen/LICENSE)
@@ -16,7 +25,9 @@ If you are looking for the **active Python runtime, governance SDK, CLI Mission 
 | :--- | :--- |
 | **Run the active DAXDA V14 engine, tests, & Mission Navigator** | [`daxda-next-gen/`](daxda-next-gen/README.md) · [`MASTER_NAVIGATION_INDEX.md`](daxda-next-gen/MASTER_NAVIGATION_INDEX.md) |
 | **Browse monorepo research papers, specs, & receipts** | [`docs/README.md`](docs/README.md) |
-| **Explore the stage-separated Observer Intelligence runtime** | [`observer-intelligence/`](observer-intelligence/) |
+| **Explore the stage-separated Observer Intelligence runtime** | [`observer-intelligence/`](observer-intelligence/) *(always downstream of DAXDA Guard)* |
+
+> **Canonical Execution Order Invariant:** **DAXDA Guard ALWAYS executes first, ahead of Observer Intelligence (OI) / Aetheris.** Every input passes through DAXDA Guard's sub-millisecond `NicoleProtocolGate` (`Cl(16,4)` manifold + `SHA3-512` seal) before OI/Aetheris hybrid post-quantum authority (`HYBRID_ED25519_ML_DSA_65_V2` via `daxda_guard/oi_bridge.py`) is ever invoked. Adversarial payloads are dissipated immediately without entering OI or consuming OI nonces.
 | **Explore 4D Manifold observability & failure-prediction studies** | [`08_4D_MANIFOLD/`](08_4D_MANIFOLD/) · [`09_FAILURE_PREDICTION/`](09_FAILURE_PREDICTION/) |
 | **Inspect DCAP-16 chronometric receipt serialization & tests** | [`protocols/dcap16/`](protocols/dcap16/) · [`docs/protocols/`](docs/protocols/) |
 | **Browse formal verification & Manifold-RAID storage modules** | [`formal_verification/`](formal_verification/) · [`manifold-RAID/`](manifold-RAID/) |

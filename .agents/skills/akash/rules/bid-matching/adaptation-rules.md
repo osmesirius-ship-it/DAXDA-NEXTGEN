@@ -1,3 +1,12 @@
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
+
 # Bid-Matching Adaptation Rules
 
 When adapting an SDL to widen the bid pool, follow this priority order. The order encodes a real lesson: GPU model swaps are tempting because they multiply bidder count fast, but they silently break workloads when the new GPU can't fit the model — bids land, the lease starts ticking, and the container OOMs at startup. Count reductions preserve workload behavior; model swaps don't.
