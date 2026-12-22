@@ -7,10 +7,18 @@ OR a separately executed formal Commercial License Contract with Nicole Bess.
 See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 -->
 
-# DAXDA Cl(16,4) Governed Specification: Cellular Regeneration Chamber
+# [RETIRED — T0 GENERATED CONCEPT NOTE ONLY] DAXDA Cl(16,4) Governed Specification: Cellular Regeneration Chamber
+
+<!-- CAT-21-METADATA: {"max_empirical_tier": "T0", "status": "RETIRED_AS_EVIDENCE", "superseded_by": ["CL16_4_MEDICAL_DISCOVERIES_AUDIT/outputs/DAXDA_CRC_CELLULAR_REGEN_REPORT.md"]} -->
+
+> [!WARNING]
+> **RETIRED AS EVIDENCE — TIER `T0` GENERATED CONCEPT NOTE ONLY (`EVIDENCE_STATUS_REGISTER.md` §2.4)**
+> - **Do not use as an engineering specification or empirical result.** Zero experimental data exist for the "Elysium Bed" concept.
+> - **Physical Obstructions Recorded:** 670 nm light has a ~2.3 mm `1/e` penetration depth (~0.02% at 2 cm), and active RF transmission saturates/quenches SQUID magnetometers by 6–10 orders of magnitude.
+> - Superseded by `CL16_4_MEDICAL_DISCOVERIES_AUDIT/outputs/DAXDA_CRC_CELLULAR_REGEN_REPORT.md` (`T1`) and `ROBOTIC_MEDICAL_DISCOVERY_LABS/03_CELLULAR_REGEN_PBM_BIOELECTRIC_LAB_DESIGN.md` (`Plan`).
 
 > [!CAUTION]
-> **EPISTEMIC UNBOUNDING & Cl(16,4) GOVERNANCE PROTOCOL ACTIVE**
+> **EPISTEMIC UNBOUNDING & Cl(16,4) GOVERNANCE PROTOCOL ACTIVE (ARCHIVAL T0 TEXT BELOW)**
 > Evaluated under 1,048,576 blade dimensions with applied recursive guidelines:
 > - **lyapunov_stability_metric**: {'status': 'APPLIED', 'weight': 0.8875, 'stability_margin': 0.92}
 > - **ewc_gradient_consolidation**: {'status': 'APPLIED', 'ewc_coefficient': 0.82, 'gradient_preservation': True}

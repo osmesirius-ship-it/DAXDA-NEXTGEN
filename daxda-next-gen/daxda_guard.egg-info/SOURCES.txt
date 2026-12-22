@@ -1,4 +1,5 @@
 LICENSE
+LICENSE-AGPL-3.0.txt
 README.md
 pyproject.toml
 setup.py
@@ -32,6 +33,7 @@ da13_validator/workers/gpu_worker.py
 da13_validator/workers/result_aggregator.py
 da13_validator/workers/task_queue.py
 daxda_engine/__init__.py
+daxda_engine/capability_test_gate.py
 daxda_engine/cl70_gravitational_cognitive_interfacing.py
 daxda_engine/engine.py
 daxda_engine/engine_v11_4_baseline.py
@@ -62,6 +64,7 @@ daxda_engine/chrono/validation/coherence_checker.py
 daxda_engine/chrono/validation/paradox_detector.py
 daxda_engine/chrono/validation/temporal_validator.py
 daxda_engine/cl16_4/__init__.py
+daxda_engine/cl16_4/cirl_empowerment.py
 daxda_engine/cl16_4/recursive_self_improvement.py
 daxda_engine/cl16_4/combinatorics/__init__.py
 daxda_engine/cl16_4/combinatorics/cl_space.py
@@ -247,7 +250,9 @@ tests/test_ai_horde_art_bridge.py
 tests/test_audit_generator.py
 tests/test_authoritative_actuator_boundary.py
 tests/test_bio_remote_simulation.py
+tests/test_capability_test_gate.py
 tests/test_chat_billing_lambda.py
+tests/test_cirl_cl16_4_empowerment.py
 tests/test_cl16_4_epistemic_horizon.py
 tests/test_cl70_gravitational_cognitive_interfacing.py
 tests/test_commercial_revenue.py
@@ -278,5 +283,6 @@ tests/test_safety_critical.py
 tests/test_science_discovery_agent.py
 tests/test_standing_american_milestone_payments.py
 tests/test_stripe_issuing_adapter.py
+tests/test_stripe_payout_sync_guards.py
 tests/test_ussa_curriculum_agent.py
 tests/test_waveform_dsp.py

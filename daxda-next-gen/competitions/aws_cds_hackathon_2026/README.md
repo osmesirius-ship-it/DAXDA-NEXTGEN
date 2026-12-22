@@ -13,7 +13,7 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 > *Autonomous Cross-Channel Conversational Network powered by AWS End User Messaging (SMS, RCS, WhatsApp), Amazon SES, and Amazon Bedrock AgentCore.*
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Tests: Pytest Passing](https://img.shields.io/badge/Tests-13%2F13%20Passing-brightgreen.svg)](tests/test_omnichannel_cds.py)
+[![Tests: Pytest Passing](https://img.shields.io/badge/Tests-18%2F18%20Passing-brightgreen.svg)](tests/)
 [![AWS CDS](https://img.shields.io/badge/AWS%20CDS-EUM%20%7C%20RCS%20%7C%20WhatsApp%20%7C%20SES-orange.svg)](https://aws.amazon.com/messaging/)
 [![Amazon Bedrock](https://img.shields.io/badge/Amazon%20Bedrock-AgentCore%20%7C%20Claude%203.5%20Sonnet-blueviolet.svg)](https://aws.amazon.com/bedrock/)
 
@@ -85,7 +85,7 @@ flowchart TD
 
 ## 🧪 Automated Test Suite Validation
 
-The test suite in [`tests/test_omnichannel_cds.py`](tests/test_omnichannel_cds.py) runs across all 4 channels:
+The output below shows the 13 original omnichannel CDS cases. The complete `tests/` suite adds five chat API cases (18 total):
 
 ```bash
 platform darwin -- Python 3.11.15, pytest-9.1.1
@@ -108,6 +108,8 @@ tests/test_omnichannel_cds.py::TestOmnichannelFlow::test_full_cross_channel_jour
 ============================== 13 passed in 0.07s ==============================
 ```
 
+Run the complete suite with `python3 -m pytest -q tests/`.
+
 ---
 
 ## 🖥️ Running the Interactive Simulator
@@ -124,6 +126,25 @@ Then open:
 
 * **Click "Run Full Omnichannel Journey"** to watch the automated handoff flow in real time across SMS, RCS, WhatsApp, and SES.
 * **Interact in WhatsApp:** Type questions (e.g. *"Can I drink wine with Metformin?"*) to see Bedrock AgentCore execute Action Groups and DAXDA Sentinel redact sensitive health data.
+
+## DAXDA Chat API on AWS
+
+The Amplify app is a static site; the metered chat API runs separately as a Lambda Function URL. The SAM stack in [`aws_deploy/template.yaml`](aws_deploy/template.yaml) creates the Lambda API and an on-demand DynamoDB API-key ledger. Chat requests require a valid `Bearer dax_live_...` key; CORS only controls browser access and is not authentication. The table is retained when the stack is deleted.
+
+To deploy the API, use an AWS account/Region with Amazon Bedrock access for Nova Lite and Nova Pro and AWS SAM CLI installed. For Stripe key fulfillment, first store the Stripe webhook signing secret in AWS Secrets Manager; the stack accepts its ARN as `StripeWebhookSecretArn`. Then build and deploy from `aws_deploy/`:
+
+```bash
+sam build --template-file template.yaml
+sam deploy --guided
+```
+
+Set `AllowedOrigins` to the comma-separated exact Amplify site origins. The stack output `ChatEndpoint` ends in `/chat`. To preconfigure that public endpoint in a Gen 3 Amplify environment, set `DAXDA_CHAT_API_URL` to the output and redeploy:
+
+```bash
+aws amplifygen3 var set DAXDA_CHAT_API_URL <ChatEndpoint> -e <environment>
+```
+
+The URL is public configuration, not a credential. Users still enter their own API key under **API Key & Endpoint**; do not put API keys in Amplify variables or the static build. Without `DAXDA_CHAT_API_URL`, the app continues to support manual endpoint entry and preview mode.
 
 ---
 

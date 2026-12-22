@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 import hashlib
 import json
 from datetime import datetime, timezone
+import numpy as np
 
 from ..combinatorics.cl_space import ClSpace, ClConfig
 from ..combinatorics.constraints import ConstraintSystem, ConstraintResult
@@ -169,19 +170,13 @@ class HyperValidator:
         Returns:
             Mapped ClConfig or None if invalid
         """
-        if len(vector) != 16:
+        try:
+            values = np.asarray(vector, dtype=np.float64)
+        except (TypeError, ValueError, OverflowError):
             return None
-        
-        # Normalize vector to [0, 1] range
-        min_val = min(vector)
-        max_val = max(vector)
-        if max_val - min_val == 0:
-            normalized = [0.5] * 16
-        else:
-            normalized = [(v - min_val) / (max_val - min_val) for v in vector]
-        
-        # Map to configuration
-        return self.space.map_to_config(normalized)
+        if values.shape != (16,) or not np.all(np.isfinite(values)):
+            return None
+        return self.space.map_to_config(values.tolist())
     
     def get_stats(self) -> Dict:
         """Get validation statistics."""

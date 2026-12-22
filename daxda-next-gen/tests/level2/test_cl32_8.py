@@ -21,6 +21,8 @@ import math
 import pytest
 from daxda_engine.level2.cl32_8 import (
     Blade64,
+    CL32_8_ENGINE_INTEGRATION,
+    Cl32_8EngineIntegration,
     Cl32_8Space,
     Cl32_8ValidationReceipt,
     Cl32_8Validator,
@@ -411,4 +413,37 @@ def test_cl32_8_validator_receipt_json_serialization():
     assert "cert_hash" in d
     assert "grade_distribution" in d
     assert "rotor_drift" in d
+
+
+# ============================================================================
+# Section 6: DAXDA Engine Integration
+# ============================================================================
+
+def test_cl32_8_engine_integration_extracts_40_dimensions():
+    integration = Cl32_8EngineIntegration()
+    vector = integration.extract_decision_vector({
+        "core": [0.1, 0.2, {"signal": 0.3}],
+        "status": "ok",
+    })
+
+    assert len(vector) == 40
+    assert vector[:3] == [0.1, 0.2, 0.3]
+    assert vector[3:] == [0.0] * 37
+
+
+def test_cl32_8_engine_integration_validates_decision():
+    integration = Cl32_8EngineIntegration()
+    result = integration.validate_decision(
+        "level2-agent",
+        [0.01 * i for i in range(40)],
+    )
+
+    assert result["agent_id"] == "level2-agent"
+    assert len(result["decision_hash"]) == 64
+    assert result["cl32_8_validation"]["is_valid"] is True
+    assert result["cl32_8_validation"]["subspace_size"] == 1 << 40
+
+
+def test_cl32_8_engine_integration_exports_singleton():
+    assert isinstance(CL32_8_ENGINE_INTEGRATION, Cl32_8EngineIntegration)
 

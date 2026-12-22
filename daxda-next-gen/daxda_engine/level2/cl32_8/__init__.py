@@ -12,6 +12,7 @@ DAXDA Level 2 - Cl(32,8) Hypercombinatorial Quantum Geometric Engine Package
 from .quantum_adapter import PauliOperatorString, QuantumCliffordAdapter
 from .space import Blade64, Cl32_8Space, Multivector40
 from .validator import Cl32_8ValidationReceipt, Cl32_8Validator
+from .integration import Cl32_8EngineIntegration, CL32_8_ENGINE_INTEGRATION
 
 __all__ = [
     "Blade64",
@@ -21,4 +22,6 @@ __all__ = [
     "Multivector40",
     "PauliOperatorString",
     "QuantumCliffordAdapter",
+    "Cl32_8EngineIntegration",
+    "CL32_8_ENGINE_INTEGRATION",
 ]

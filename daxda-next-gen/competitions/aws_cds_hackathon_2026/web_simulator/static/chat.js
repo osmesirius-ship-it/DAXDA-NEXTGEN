@@ -12,6 +12,7 @@
   const STORAGE_KEY_CHATS = "daxda_chats_v1";
   const STORAGE_KEY_DEMO = "daxda_demo_used_v1";
   const STORAGE_KEY_API = "daxda_api_config_v1";
+  const DEFAULT_API_ENDPOINT = window.DAXDA_CHAT_API_URL || "";
 
   const STRIPE_LINKS = {
     starter: "https://buy.stripe.com/aFacN6ckFgrb5SVbWP5wI00",
@@ -22,7 +23,11 @@
   let chats = loadJson(STORAGE_KEY_CHATS, []);
   let activeChatId = chats[0]?.id || null;
   let demoUsed = Number(localStorage.getItem(STORAGE_KEY_DEMO) || "0");
-  let apiConfig = loadJson(STORAGE_KEY_API, { endpoint: "", apiKey: "" });
+  const savedApiConfig = loadJson(STORAGE_KEY_API, null);
+  let apiConfig = {
+    endpoint: savedApiConfig ? savedApiConfig.endpoint || "" : DEFAULT_API_ENDPOINT,
+    apiKey: savedApiConfig?.apiKey || "",
+  };
 
   const el = {
     sidebar: document.getElementById("sidebar"),

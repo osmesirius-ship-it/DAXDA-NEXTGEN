@@ -436,6 +436,16 @@ class DAXDAEngineV7:
     def __init__(self):
         self.parser = GrammaticalDependencyTreeParserV7()
 
+    def validate_cl32_8(self, agent_id: str, decision: Any) -> Dict[str, Any]:
+        """Validate an agent decision through the Level 2 Cl(32,8) integration."""
+        from .level2.cl32_8.integration import Cl32_8EngineIntegration
+        return Cl32_8EngineIntegration().validate_decision(agent_id, decision)
+
+    def create_philosophical_protocol(self, subject: str):
+        """Create a source-constrained philosophical reconstruction protocol."""
+        from .philosophy.architecture_protocol import PhilosophicalArchitectureProtocol
+        return PhilosophicalArchitectureProtocol(subject)
+
     def evaluate(self, prompt_text: str) -> Dict[str, Any]:
         """
         Executes the complete V7 governance evaluation pipeline.

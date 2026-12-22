@@ -21,6 +21,35 @@ from .validation.validator import HyperValidator
 from .validation.parallel import ParallelValidator
 from .validation.adaptive import AdaptiveConstraintManager
 from .recursive_self_improvement import run_recursive_self_improvement, RecursiveSelfImprovementEngine
+from .cirl_empowerment import (
+    CIRLBeliefPosterior,
+    CIRLCl16_4EvaluationResult,
+    CandidateActionModel,
+    ConstrainedCIRLEmpowermentEngine,
+    HumanUtilityParameter,
+    build_human_channel_kernel,
+    compute_empowerment_blahut_arimoto,
+    compute_kl_impact_penalty,
+    get_cl16_4_blade_accounting,
+    infer_action_model_from_description,
+)
 
-__version__ = "1.0.0"
-__all__ = ["ClSpace", "HyperValidator", "ParallelValidator", "AdaptiveConstraintManager", "run_recursive_self_improvement", "RecursiveSelfImprovementEngine"]
+__version__ = "1.1.0"
+__all__ = [
+    "ClSpace",
+    "HyperValidator",
+    "ParallelValidator",
+    "AdaptiveConstraintManager",
+    "run_recursive_self_improvement",
+    "RecursiveSelfImprovementEngine",
+    "CIRLBeliefPosterior",
+    "CIRLCl16_4EvaluationResult",
+    "CandidateActionModel",
+    "ConstrainedCIRLEmpowermentEngine",
+    "HumanUtilityParameter",
+    "build_human_channel_kernel",
+    "compute_empowerment_blahut_arimoto",
+    "compute_kl_impact_penalty",
+    "get_cl16_4_blade_accounting",
+    "infer_action_model_from_description",
+]

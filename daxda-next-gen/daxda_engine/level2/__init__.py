@@ -24,6 +24,8 @@ from .cl32_8 import (
     Cl32_8Validator,
     PauliOperatorString,
     QuantumCliffordAdapter,
+    Cl32_8EngineIntegration,
+    CL32_8_ENGINE_INTEGRATION,
 )
 from .adversarial_redteam import (
     AutonomousRedTeamGenerator,
@@ -64,6 +66,8 @@ __all__ = [
     "Cl32_8Validator",
     "PauliOperatorString",
     "QuantumCliffordAdapter",
+    "Cl32_8EngineIntegration",
+    "CL32_8_ENGINE_INTEGRATION",
     # Domain 2
     "AutonomousRedTeamGenerator",
     "HoneytokenTripwireManager",

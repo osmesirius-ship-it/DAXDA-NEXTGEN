@@ -1,7 +1,7 @@
 {
   "depin_status": "DEPIN_P2P_MESH_ACTIVE",
   "protocol_version": "DAXDA-DePIN-L3-v1.0",
-  "timestamp_utc": "2026-12-06T00:04:01Z",
+  "timestamp_utc": "2026-12-22T03:27:36Z",
   "current_block_height": 0,
   "total_blocks_sealed": 0,
   "total_transactions_verified": 0,
@@ -9,7 +9,7 @@
   "jailed_validator_nodes": 0,
   "slashed_validator_nodes": 0,
   "total_network_nodes": 60,
-  "total_network_stake_dax": 307477.3,
+  "total_network_stake_dax": 305148.23,
   "slashing_events_count": 0,
   "average_gossip_fanout": 6,
   "max_gossip_ttl_hops": 7,
@@ -175,47 +175,47 @@
       "reputation_score": 1.0,
       "is_jailed": false,
       "is_slashed": false,
-      "latency_ms": 10.79
+      "latency_ms": 11.97
     },
     {
       "validator_id": "depin-node-us-east-va-0017",
       "region": "us-east-va",
       "hardware": "Consumer Edge (RTX 3090)",
-      "staked_tokens": 4731.35,
+      "staked_tokens": 4543.39,
       "reputation_score": 1.0,
       "is_jailed": false,
       "is_slashed": false,
-      "latency_ms": 28.2
+      "latency_ms": 9.76
     },
     {
       "validator_id": "depin-node-us-west-or-0018",
       "region": "us-west-or",
       "hardware": "Enterprise GPU (NVIDIA H100 / RTX 4090)",
-      "staked_tokens": 5455.97,
+      "staked_tokens": 4639.08,
       "reputation_score": 1.0,
       "is_jailed": false,
       "is_slashed": false,
-      "latency_ms": 12.31
+      "latency_ms": 19.78
     },
     {
       "validator_id": "depin-node-eu-central-de-0019",
       "region": "eu-central-de",
       "hardware": "Consumer Edge (RTX 3090)",
-      "staked_tokens": 5038.69,
+      "staked_tokens": 5294.01,
       "reputation_score": 1.0,
       "is_jailed": false,
       "is_slashed": false,
-      "latency_ms": 31.99
+      "latency_ms": 18.69
     },
     {
       "validator_id": "depin-node-eu-west-ie-0020",
       "region": "eu-west-ie",
       "hardware": "Consumer Edge (RTX 3090)",
-      "staked_tokens": 5083.4,
+      "staked_tokens": 5473.63,
       "reputation_score": 1.0,
       "is_jailed": false,
       "is_slashed": false,
-      "latency_ms": 9.94
+      "latency_ms": 30.84
     }
   ],
   "recent_slashing_history": [],
@@ -264,12 +264,12 @@
     "max_cluster_daily_capacity_usd": 1918.08,
     "recent_job_receipts": [],
     "physical_worker": {
-      "total_blocks_sealed": 1091456,
-      "total_ops_computed": 2182912000,
-      "formatted_ops": "2182.91M Ops",
-      "formatted_blocks": "1,091,456 Xeon Merkle Blocks",
-      "computational_work_value_usd": 1746329.6,
-      "formatted_computational_value": "$1,746,329.60 USD",
+      "total_blocks_sealed": 1467285,
+      "total_ops_computed": 2934570000,
+      "formatted_ops": "2934.57M Ops",
+      "formatted_blocks": "1,467,285 Xeon Merkle Blocks",
+      "computational_work_value_usd": 2347656.0,
+      "formatted_computational_value": "$2,347,656.00 USD",
       "tariff_rate_usd": 0.0008
     },
     "akash_provider": {

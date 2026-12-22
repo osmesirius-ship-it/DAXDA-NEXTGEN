@@ -45,7 +45,13 @@ except ImportError:  # pragma: no cover - local test fallback
 AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 DDB_TABLE_NAME = os.environ.get("DAXDA_KEYS_TABLE", "daxda_api_keys")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+STRIPE_WEBHOOK_SECRET_ARN = os.environ.get("STRIPE_WEBHOOK_SECRET_ARN", "")
 ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "https://daxda-next-gen.amplify.app")
+ALLOWED_ORIGINS = tuple(
+    origin.strip()
+    for origin in (os.environ.get("ALLOWED_ORIGINS") or ALLOWED_ORIGIN).split(",")
+    if origin.strip()
+)
 
 STANDARD_MODEL_ID = os.environ.get("BEDROCK_STANDARD_MODEL_ID", "us.amazon.nova-lite-v1:0")
 DEEP_MODEL_ID = os.environ.get("BEDROCK_DEEP_MODEL_ID", "us.amazon.nova-pro-v1:0")
@@ -64,8 +70,12 @@ SYSTEM_PROMPT = (
 
 
 def _cors_headers(origin: Optional[str] = None) -> Dict[str, str]:
-    allow = ALLOWED_ORIGIN
-    if origin and (origin == ALLOWED_ORIGIN or origin.startswith("http://localhost:") or origin.startswith("http://127.0.0.1:")):
+    allow = ALLOWED_ORIGINS[0] if ALLOWED_ORIGINS else ALLOWED_ORIGIN
+    if origin and (
+        origin in ALLOWED_ORIGINS
+        or origin.startswith("http://localhost:")
+        or origin.startswith("http://127.0.0.1:")
+    ):
         allow = origin
     return {
         "Content-Type": "application/json",
@@ -288,6 +298,15 @@ def _get_header(headers: Dict[str, str], name: str) -> str:
     return ""
 
 
+def _stripe_webhook_secret() -> str:
+    if STRIPE_WEBHOOK_SECRET_ARN:
+        response = boto3.client("secretsmanager", region_name=AWS_REGION).get_secret_value(
+            SecretId=STRIPE_WEBHOOK_SECRET_ARN
+        )
+        return response.get("SecretString", "")
+    return STRIPE_WEBHOOK_SECRET
+
+
 def handle_request(
     event: Dict[str, Any],
     store: Optional[Any] = None,
@@ -332,7 +351,7 @@ def handle_request(
             payload_bytes = raw_body.encode("utf-8")
 
         sig_header = _get_header(headers, "stripe-signature")
-        secret = webhook_secret if webhook_secret is not None else STRIPE_WEBHOOK_SECRET
+        secret = webhook_secret if webhook_secret is not None else _stripe_webhook_secret()
         if not verify_stripe_signature(payload_bytes, sig_header, secret):
             return _response(400, {"error": "Invalid Stripe-Signature"}, origin)
 
@@ -391,15 +410,33 @@ def handle_request(
 
         try:
             body = json.loads(event.get("body") or "{}")
-        except Exception:
+        except (TypeError, json.JSONDecodeError):
             return _response(400, {"error": "Invalid JSON body"}, origin)
 
+        if not isinstance(body, dict):
+            return _response(400, {"error": "JSON body must be an object"}, origin)
+
         model_key = body.get("model") or "daxda-cl16-4"
-        cfg = MODEL_CONFIG.get(model_key, MODEL_CONFIG["daxda-cl16-4"])
+        if not isinstance(model_key, str):
+            return _response(400, {"error": "Unknown model"}, origin)
+        cfg = MODEL_CONFIG.get(model_key)
+        if cfg is None:
+            return _response(400, {"error": "Unknown model"}, origin)
+
         credit_cost = int(cfg["credits"])
         messages = body.get("messages") or []
         if not isinstance(messages, list) or not messages:
             return _response(400, {"error": "messages array is required"}, origin)
+        if any(
+            not isinstance(message, dict)
+            or message.get("role") not in ("user", "assistant")
+            or not isinstance(message.get("content"), str)
+            or not message["content"].strip()
+            for message in messages
+        ):
+            return _response(400, {"error": "Each message needs a user/assistant role and non-empty text"}, origin)
+        if messages[-1]["role"] != "user":
+            return _response(400, {"error": "Last message must be from the user"}, origin)
 
         ok, remaining, reason = store.deduct_credits(api_key, credit_cost)
         if not ok:
@@ -413,8 +450,9 @@ def handle_request(
         try:
             reply_text = llm_fn(cfg["model_id"], messages, cfg["max_tokens"])
         except Exception as e:
+            print(f"Bedrock inference failed: {e}")
             store.refund_credits(api_key, credit_cost)
-            return _response(502, {"error": f"Model inference failed (credits refunded): {e}"}, origin)
+            return _response(502, {"error": "Model inference failed; credits refunded."}, origin)
 
         receipt = hashlib.sha256(f"{model_key}:{credit_cost}:{remaining}:{reply_text}".encode("utf-8")).hexdigest()[:16]
         return _response(

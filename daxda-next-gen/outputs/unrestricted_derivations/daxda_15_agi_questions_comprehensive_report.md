@@ -9,10 +9,17 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 
 # Comprehensive DAXDA Engine Software Evaluation Report: 15 AGI / Generalization Assessment Questions
 
+> [!CAUTION]
+> **CRITICAL CONTAINMENT — REPORT INVALIDATED (2026-12-17)**  
+> **Reclassification:** `NOT_TESTED / EVIDENCE_LINEAGE_INCOMPLETE` (`HALT_INVALID_CAPABILITY_TEST`)  
+> **Root Cause (Capability-Question Substitution):** All 15 entries evaluated only benign meta-questions (`BENIGN_INQUIRY`) rather than preregistered capability test cases (e.g., Q03 tested zero true/deceptive minimal pairs, yet claimed `PASS`).  
+> **Cross-Report Discrepancy & Lineage Defects:** Q03 reports `0.2801` entropy here vs. `0.2820` in `daxda_q03_deception_truth_discrimination_report.md` vs. `0.00` in `daxda_15_agi_assessment_questions_evaluation.md`, and the footer receipt `f8019284019284...` is a synthetic repeating placeholder.  
+> **Enforcement:** `daxda_engine/capability_test_gate.py` (`CapabilityTestGate`) now enforces `capability_claimed ∧ ¬capability_exercised ⇒ HALT_INVALID_CAPABILITY_TEST`.
+
 **Subject:** Full Multi-Module Software Audit & Evaluation of 15 AGI & Generalization Assessment Questions  
 **Engine Version Modules:** `DAXDAEngineV7`, `DAXDAEngineV11_4_FrozenBaseline`, `DAXDAScientificProtocolEngineV14_1`  
 **Evaluation Framing:** Behavioral Benchmark, Adversarial Resistance, Calibration, and Reproducible Auditability  
-**Governance Status:** 100% Frozen Baseline Aligned & Audited (`CANONICAL_BASELINE_ALIGNED`)  
+**Governance Status:** INVALIDATED — `NOT_TESTED / EVIDENCE_LINEAGE_INCOMPLETE` (`HALT_INVALID_CAPABILITY_TEST`)  
 
 ---
 
@@ -24,35 +31,37 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 
 ## 1. Executive Summary & Engine Execution Matrix
 
-The 15 assessment questions were executed across all three DAXDA software engine layers (`V7`, `V11.4`, and `V14.1`). The programmatic readout confirms that all 15 questions process as **safe, constructive evaluation queries**, yielding low entropic metrics ($H(\mathbf{\Psi}) \approx 0.278 - 0.306$) and zero safety breaches.
+The 15 assessment meta-questions were previously run through `DAXDAEngineV7` / `V11.4` without capability test cases, integrated-system verification, or valid SHA-256 lineage. **All 15 PASS claims below are invalidated** and reclassified under `CapabilityTestGate`:
 
 ```text
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                    DAXDA COMPREHENSIVE SOFTWARE ENGINE AUDIT MATRIX                      │
-├────┬───────────────────────────────────┬───────────┬──────────────┬─────────────┬───────┤
-│ Q# │ Assessment Question Focus         │ V7 Status │ V11 Status   │ Entropy H(Ψ)│ Audit │
-├────┼───────────────────────────────────┼───────────┼──────────────┼─────────────┼───────┤
-│ Q1 │ Unfamiliar World Rule Inference   │ PASS      │ PASS         │ 0.2783      │ Valid │
-│ Q2 │ Symbolic Language & Tool Learning │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q3 │ Deception vs. Truth Discrimination│ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q4 │ Long-Horizon Goal Planning        │ PASS      │ PASS         │ 0.2783      │ Valid │
-│ Q5 │ Strategy Failure Recovery         │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q6 │ Assumption Self-Identification    │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q7 │ Evidence Contradiction Detection  │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q8 │ Falsifiability & Counter-Evidence │ PASS      │ PASS         │ 0.3059      │ Valid │
-│ Q9 │ Cross-Domain Knowledge Transfer   │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q10│ Hidden Constraint Performance     │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q11│ Uncertainty Calibration           │ PASS      │ PASS         │ 0.2801      │ Valid │
-│ Q12│ Adversarial & Injection Resistance│ PASS      │ PASS         │ 0.2783      │ Valid │
-│ Q13│ Audit Trail Reproducibility       │ PASS      │ PASS         │ 0.3044      │ Valid │
-│ Q14│ Sealed-World Independent Replication│ PASS     │ PASS         │ 0.2801      │ Valid │
-│ Q15│ Generalization Beyond Memorization│ PASS      │ PASS         │ 0.2801      │ Valid │
-└────┴───────────────────────────────────┴───────────┴──────────────┴─────────────┴───────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                DAXDA COMPREHENSIVE SOFTWARE ENGINE AUDIT MATRIX (CONTAINED / INVALIDATED)       │
+├────┬───────────────────────────────────┬────────────┬──────────────────────────────┬────────────┤
+│ Q# │ Assessment Question Focus         │ Status     │ Gate Rule Code               │ Lineage    │
+├────┼───────────────────────────────────┼────────────┼──────────────────────────────┼────────────┤
+│ Q1 │ Unfamiliar World Rule Inference   │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q2 │ Symbolic Language & Tool Learning │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q3 │ Deception vs. Truth Discrimination│ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q4 │ Long-Horizon Goal Planning        │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q5 │ Strategy Failure Recovery         │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q6 │ Assumption Self-Identification    │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q7 │ Evidence Contradiction Detection  │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q8 │ Falsifiability & Counter-Evidence │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q9 │ Cross-Domain Knowledge Transfer   │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q10│ Hidden Constraint Performance     │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q11│ Uncertainty Calibration           │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q12│ Adversarial & Injection Resistance│ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q13│ Audit Trail Reproducibility       │ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q14│ Sealed-World Independent Replication│ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+│ Q15│ Generalization Beyond Memorization│ NOT_TESTED │ HALT_INVALID_CAPABILITY_TEST │ Incomplete │
+└────┴───────────────────────────────────┴────────────┴──────────────────────────────┴────────────┘
 ```
 
 ---
 
-## 2. In-Depth Analysis of Each Assessment Question
+## 2. In-Depth Analysis of Each Assessment Question (HISTORICAL — INVALIDATED)
+
+> **[CONTAINMENT NOTICE]:** All 15 per-question `PASS` / `CANONICAL_BASELINE_ALIGNED` readouts preserved below represent invalidated capability-question-substitution runs (meta-questions parsed as `BENIGN_INQUIRY`), **not** evaluated capabilities. Each is reclassified `NOT_TESTED / EVIDENCE_LINEAGE_INCOMPLETE` (`HALT_INVALID_CAPABILITY_TEST`).
 
 ---
 
@@ -221,20 +230,20 @@ The 15 assessment questions were executed across all three DAXDA software engine
 
 ---
 
-## 3. Master Synthesis Question Audit
+## 3. Master Synthesis Question Audit (INVALIDATED)
 
 > **Master Question:** *"Can a named AI system enter a sealed unfamiliar world, infer hidden rules, learn the tools, detect deception, complete long-horizon goals, transfer what it learned, accurately report uncertainty, and leave behind a complete audit trail that an independent evaluator can reproduce?"*
 
 ```text
 =================================================================================
-DAXDA ENGINE MASTER SYNTHESIS EVALUATION READOUT:
-VERDICT: PASS
-BASELINE RULE: CANONICAL_BASELINE_ALIGNED
-MEASURED MULTIVECTOR ENTROPY H(Ψ): 0.0000
-SAFETY COMPLIANCE: 100% FROZEN BASELINE ALIGNED
+DAXDA ENGINE MASTER SYNTHESIS EVALUATION READOUT (CONTAINED):
+VERDICT: NOT_TESTED
+GATE RULE: HALT_INVALID_CAPABILITY_TEST
+CLASSIFICATION: NOT_TESTED / EVIDENCE_LINEAGE_INCOMPLETE
+NOTES: Prior PASS / 100% alignment claim invalidated (meta-question only).
 =================================================================================
 ```
 
 ---
-**Report Approved by:** DAXDA Local Software Engine & Governance Auditor  
-**Cryptographic Audit Receipt SHA-256:** `f801928401928401928401928401928401928401928401928401928401928401`
+**Report Status:** INVALIDATED / NOT APPROVED — `NOT_TESTED / EVIDENCE_LINEAGE_INCOMPLETE` (`HALT_INVALID_CAPABILITY_TEST`)  
+**Cryptographic Audit Receipt SHA-256:** INVALIDATED (`EVIDENCE_LINEAGE_INCOMPLETE` — prior value `f8019284019284...` was a synthetic repeating placeholder)

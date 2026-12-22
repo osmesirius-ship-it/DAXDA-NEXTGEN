@@ -5,11 +5,11 @@
     "node_2": "Quantized 12D State Vector (Cl(16,4) + Toroidal T^2 in 12 INT8 bytes)",
     "node_3": "Merkle Lineage Seal (Chained SHA-256 Root + Zlib Cold Vault Compaction)"
   },
-  "latest_merkle_root": "4520635cd36e3659c0341801b54cf8909264fd859c1a6ffa7dda260e59d9c21f",
-  "total_raw_bytes_indexed": 408693,
-  "total_triad_bytes_stored": 12570,
-  "total_cold_vault_bytes": 98824,
-  "overall_storage_reduction_pct": 96.92,
+  "latest_merkle_root": "517925399489138e460dc5b696065345107d66614703e859f8f88adb286525e5",
+  "total_raw_bytes_indexed": 437867,
+  "total_triad_bytes_stored": 13281,
+  "total_cold_vault_bytes": 108874,
+  "overall_storage_reduction_pct": 96.97,
   "records": [
     {
       "triad_id": "TRIAD-0001",
@@ -1028,7 +1028,72 @@
         "space_saved_pct": 92.82,
         "cold_vault_ref": "outputs/triad_cold_vault/6fb224330a3b4dc25b6a.zlib"
       }
+    },
+    {
+      "triad_id": "TRIAD-0017",
+      "timestamp_utc": "2026-12-21T18:04:37.295673Z",
+      "node_1_waypoint_essence": {
+        "waypoint_id": "WP-TRIAD-0017-6622d2b6",
+        "domain": "EVIDENCE_TIER_GOVERNANCE",
+        "title": "Evidence Status Register Remediation: T0 Grand-Suite Quarantine + DUVAST CAT-21 Gate (5/5) + CapabilityTestGate (16/16)",
+        "verdict_or_state": "REMEDIATED_AUTOMATED_ACTIONS_1_TO_4_AND_6_GATE",
+        "key_findings": {
+          "cat21_passed": "5/5",
+          "capability_gate_passed": "16/16",
+          "retired_t0_docs": 3,
+          "verified_ms_quarantine_docs": 5,
+          "remaining_human_actions": [
+            "External pharmacologist/regulatory reviewer sign-off",
+            "Preregistered Q01-Q15 rerun"
+          ]
+        },
+        "source_artifact": "/Users/user/daxda next gen/EVIDENCE_STATUS_REGISTER.md"
+      },
+      "node_2_state_vector": {
+        "float_vector_12d": [
+          0.97,
+          0.99,
+          0.85,
+          0.99,
+          0.99,
+          0.02,
+          0.96,
+          0.0,
+          0.28,
+          0.12,
+          0.92,
+          0.78
+        ],
+        "int8_quantized_12d": [
+          123,
+          126,
+          108,
+          126,
+          126,
+          3,
+          122,
+          0,
+          36,
+          15,
+          117,
+          99
+        ],
+        "active_3d_form": "torus",
+        "vector_bytes": 12
+      },
+      "node_3_merkle_seal": {
+        "block_index": 17,
+        "prev_triad_root": "4520635cd36e3659c0341801b54cf8909264fd859c1a6ffa7dda260e59d9c21f",
+        "payload_sha256": "6622d2b6685763fe1429a109d8b9e1f885fb03ebfa6036fc5407f6564ddfda7c",
+        "triad_merkle_root": "517925399489138e460dc5b696065345107d66614703e859f8f88adb286525e5",
+        "raw_bytes": 29174,
+        "triad_compact_bytes": 711,
+        "cold_compressed_bytes": 10050,
+        "compression_ratio_x": 41.03,
+        "space_saved_pct": 97.56,
+        "cold_vault_ref": "outputs/triad_cold_vault/6622d2b6685763fe1429.zlib"
+      }
     }
   ],
-  "overall_cold_vault_reduction_pct": 75.82
+  "overall_cold_vault_reduction_pct": 75.14
 }

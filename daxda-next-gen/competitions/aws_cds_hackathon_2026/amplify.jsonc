@@ -3,7 +3,7 @@
   "name": "daxda-next-gen",
   "deploy": {
     "install": "true",
-    "build": "mkdir -p dist && cp -r web_simulator/static/* dist/",
+    "build": "node build_amplify.mjs",
     "output_directory": "dist"
   }
 }

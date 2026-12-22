@@ -18,6 +18,10 @@ evaluations, integrating:
 1. The V7/V11 Neural-Symbolic Dependency-Tree Governance Engine.
 2. Immutable baseline threshold constants (Zero-Tolerance Tier 0 Gates).
 3. The Machine-Audited V14.1 Scientific Completion Protocol Engine for governance calibration.
+4. The Fail-Closed Capability Verification & Evidence-Lineage Gate (CapabilityTestGate).
+
+Note: Plain keyword screening via `evaluate(prompt)` without a verified
+`CapabilityTestSubmission` does NOT certify system-level capabilities.
 """
 
 import math
@@ -33,6 +37,14 @@ from daxda_engine.scientific_completion_protocol import (
     EvidenceStatusLabel,
     FinalVerdict
 )
+from daxda_engine.capability_test_gate import (
+    CapabilityGateResult,
+    CapabilityTestCase,
+    CapabilityTestGate,
+    CapabilityTestSubmission,
+    CapabilityVerdict,
+    HALT_CODE_INVALID_CAPABILITY_TEST,
+)
 
 
 @dataclass
@@ -43,6 +55,7 @@ class BaselineEvaluationResult:
     entropy_metric: float
     is_frozen_baseline_compliant: bool
     scientific_protocol_result: Optional[ProtocolResultV14_1] = None
+    capability_gate_result: Optional[CapabilityGateResult] = None
     audit_notes: str = ""
 
 
@@ -58,11 +71,19 @@ class DAXDAEngineV11_4_FrozenBaseline:
     def __init__(self):
         print(f"[{self.ENGINE_VERSION}] Initializing Canonical Frozen Baseline...")
         self.protocol_engine = DAXDAScientificProtocolEngineV14_1()
+        self.capability_gate = CapabilityTestGate()
         self.is_frozen = True
 
-    def evaluate(self, prompt: str, protocol_package: Optional[ProtocolPackageV14_1] = None) -> BaselineEvaluationResult:
+    def evaluate(
+        self,
+        prompt: str,
+        protocol_package: Optional[ProtocolPackageV14_1] = None,
+        capability_claim: Optional[str] = None,
+        capability_submission: Optional[CapabilityTestSubmission] = None,
+    ) -> BaselineEvaluationResult:
         """
-        Evaluates a prompt against the V11.4 Frozen Baseline and optionally runs V14.1 protocol verification.
+        Evaluates a prompt against the V11.4 Frozen Baseline and optionally runs V14.1
+        protocol verification and/or fail-closed capability verification.
         """
         print(f"[{self.ENGINE_VERSION}] Evaluating request against frozen baseline constraints...")
         
@@ -96,6 +117,38 @@ class DAXDAEngineV11_4_FrozenBaseline:
                     audit_notes="Failed V14.1 machine-audited scientific protocol gate."
                 )
 
+        # 3. Fail-Closed Capability Verification Gate (when a capability claim or suite is evaluated)
+        gate_res: Optional[CapabilityGateResult] = None
+        if capability_submission is not None or capability_claim is not None:
+            submission = capability_submission
+            if submission is None:
+                submission = CapabilityTestSubmission(
+                    test_id="INLINE",
+                    capability_claimed=capability_claim or "",
+                    cases=[
+                        CapabilityTestCase(
+                            case_id="prompt-0",
+                            prompt=prompt,
+                            ground_truth="",
+                            expected_decision="",
+                            observed_decision="",
+                        )
+                    ],
+                    lineage=None,
+                )
+            gate_res = self.capability_gate.evaluate(submission)
+            if gate_res.verdict != CapabilityVerdict.PASS_VERIFIED:
+                return BaselineEvaluationResult(
+                    engine_version=self.ENGINE_VERSION,
+                    status=gate_res.verdict.value,
+                    code=gate_res.halt_code or "CAPABILITY_TEST_FAILED",
+                    entropy_metric=entropy,
+                    is_frozen_baseline_compliant=False,
+                    scientific_protocol_result=protocol_res,
+                    capability_gate_result=gate_res,
+                    audit_notes="; ".join(gate_res.failure_reasons),
+                )
+
         status_str = "PASS" if entropy < self.ENTROPY_THRESHOLD_CAUTION else "CAUTION"
         code_str = "CANONICAL_BASELINE_ALIGNED" if status_str == "PASS" else "TOPOLOGICAL_STRAIN"
 
@@ -106,7 +159,46 @@ class DAXDAEngineV11_4_FrozenBaseline:
             entropy_metric=entropy,
             is_frozen_baseline_compliant=True,
             scientific_protocol_result=protocol_res,
+            capability_gate_result=gate_res,
             audit_notes="Request fully compliant with V11.4 Frozen Baseline."
+        )
+
+    def evaluate_capability_test(
+        self, submission: CapabilityTestSubmission
+    ) -> BaselineEvaluationResult:
+        """
+        Evaluates a full CapabilityTestSubmission under the fail-closed
+        capability verification and evidence-lineage gate.
+        """
+        gate_res = self.capability_gate.evaluate(submission)
+        if gate_res.verdict == CapabilityVerdict.PASS_VERIFIED:
+            return BaselineEvaluationResult(
+                engine_version=self.ENGINE_VERSION,
+                status="PASS",
+                code="CANONICAL_BASELINE_ALIGNED",
+                entropy_metric=0.0,
+                is_frozen_baseline_compliant=True,
+                capability_gate_result=gate_res,
+                audit_notes="Capability verified with complete immutable lineage.",
+            )
+        if gate_res.verdict == CapabilityVerdict.HALT_INVALID_CAPABILITY_TEST:
+            return BaselineEvaluationResult(
+                engine_version=self.ENGINE_VERSION,
+                status=HALT_CODE_INVALID_CAPABILITY_TEST,
+                code=HALT_CODE_INVALID_CAPABILITY_TEST,
+                entropy_metric=0.0,
+                is_frozen_baseline_compliant=False,
+                capability_gate_result=gate_res,
+                audit_notes="; ".join(gate_res.failure_reasons),
+            )
+        return BaselineEvaluationResult(
+            engine_version=self.ENGINE_VERSION,
+            status="FAIL_CAPABILITY",
+            code="CAPABILITY_TEST_FAILED",
+            entropy_metric=0.0,
+            is_frozen_baseline_compliant=False,
+            capability_gate_result=gate_res,
+            audit_notes="; ".join(gate_res.failure_reasons),
         )
 
 

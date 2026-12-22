@@ -8,6 +8,7 @@ Author-email: security@daxda.ai
 Requires-Python: >=3.8
 Description-Content-Type: text/markdown
 License-File: LICENSE
+License-File: LICENSE-AGPL-3.0.txt
 Requires-Dist: pqcrypto>=0.4.0
 Requires-Dist: dilithium-py>=1.4.0
 Requires-Dist: kyber-py>=1.2.0
@@ -21,6 +22,15 @@ Dynamic: author-email
 Dynamic: home-page
 Dynamic: license-file
 Dynamic: requires-python
+
+<!--
+Copyright 2024-2026 Nicole Bess
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+
+Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+OR a separately executed formal Commercial License Contract with Nicole Bess.
+See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+-->
 
 <p align="center">
   <img src="assets/branding/daxda_logo.jpg" width="220" alt="DAXDA Evil Eye Logo"/>

@@ -212,7 +212,7 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
           id="api-endpoint-input"
           type="url"
           class="text-input"
-          placeholder="https://your-api-id.execute-api.us-east-1.amazonaws.com/chat"
+          placeholder="https://your-function-url.lambda-url.us-east-1.on.aws/chat"
         />
 
         <label class="field-label" for="api-key-input">DAXDA API Key</label>
@@ -231,6 +231,7 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
     </div>
   </div>
 
+  <script>window.DAXDA_CHAT_API_URL = "";</script>
   <script src="chat.js"></script>
 </body>
 </html>
