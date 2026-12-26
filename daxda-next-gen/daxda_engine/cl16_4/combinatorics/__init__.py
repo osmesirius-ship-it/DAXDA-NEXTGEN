@@ -5,9 +5,39 @@
 # OR a separately executed formal Commercial License Contract with Nicole Bess.
 # See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 
-"""Combinatorial framework for Cl(16,4) space."""
+"""Combinatorial framework for Cl(16,4) and high-dimensional Cl(n,k) spaces."""
+from typing import Any
 from .cl_space import ClSpace
 from .state_repr import ClState
 from .constraints import ConstraintSystem
 
-__all__ = ["ClSpace", "ClState", "ConstraintSystem"]
+_HIGH_DIM_EXPORTS = {
+    "SparseClConfig",
+    "SparseClSpace",
+    "GeneralizedConstraintSystem",
+    "CL32_8",
+}
+
+__all__ = [
+    "ClSpace",
+    "ClState",
+    "ConstraintSystem",
+    "SparseClConfig",
+    "SparseClSpace",
+    "GeneralizedConstraintSystem",
+    "CL32_8",
+]
+
+
+def __getattr__(name: str) -> Any:
+    if name in _HIGH_DIM_EXPORTS:
+        from . import high_dim_space
+
+        value = getattr(high_dim_space, name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals().keys()) | set(__all__))

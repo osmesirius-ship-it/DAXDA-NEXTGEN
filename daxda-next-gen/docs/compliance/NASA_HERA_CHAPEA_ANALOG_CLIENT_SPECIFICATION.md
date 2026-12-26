@@ -10,7 +10,7 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 # NASA HERA & CHAPEA CLIENT INTEGRATION SPECIFICATION
 ## Runtime Architecture, Deep-Space Delay Buffers, and NASA-STD-3001 Clinical Firewall
 ### Technical Implementation Specification for Federated Terrestrial Analog Missions
-**Document Identification:** `DAXDA-NASA-ANALOG-CLIENT-SPEC-2026-V1`  
+**Document Identification:** `DAXDA-NASA-ANALOG-CLIENT-SPEC-2026-V2` *(Aligned to `USSA-MASTER-V6`)*  
 **Applicable Mission Profiles:** NASA HERA (45-Day Isolation) & NASA CHAPEA (378-Day Mars Dune Alpha)  
 **Prime Contracting Vehicle:** American Milestone Inc (SAM.gov UEI: `MXEFU6TQJUB9` · DLA CAGE: `214X7`)  
 **Core Technology Entity:** DAXDA AI, LLC (Ohio Small Business Doc `#202628904766` / Filing `#F700972`)  
@@ -83,16 +83,24 @@ Every message transmitted across the analog link is wrapped in an `AnalogMessage
 
 ---
 
-### 3. NASA-STD-3001 Clinical Medical Firewall
+### 3. NASA-STD-3001 Clinical Firewall & Four-Enclave Honest-Broker Data Governance
 
-#### 3.1 Statutory Axiom: Care $\neq$ Research $\neq$ Qualification
-In strict adherence to `NASA-STD-3001` (*NASA Space Flight Human-System Standard*, Vols. 1–2), `14 C.F.R. Part 1230` (*Common Rule for the Protection of Human Subjects*), and `32 C.F.R. Part 219`:
+#### 3.1 Statutory Axiom: Care $\neq$ Research $\neq$ Qualification (`4-Enclave Architecture`)
+In strict adherence to `NASA-STD-3001` (*NASA Space Flight Human-System Standard*, Vols. 1–2), `14 C.F.R. Part 1230` / `45 C.F.R. Part 46` (*Common Rule*), `32 C.F.R. Part 219`, `FERPA` (`20 U.S.C. § 1232g`), `Privacy Act` (`5 U.S.C. § 552a`), `GINA`, and `NIST SP 800-171` (`CUI`), the client runtime enforces four cryptographically segregated data enclaves:
 
-1. **Role-Based Quarantining:**
-   * Raw clinical data (`CLINICAL_RESTRICTED`), including electrocardiograms, salivary cortisol levels, continuous glucose telemetry, and psychological mood/fatigue scores, is accessible **exclusively** to the Medical Officer station and the NASA Flight Surgeon console.
-   * Inspection attempts by the Commander, Systems Engineer, Science Officer, or external grading algorithms result in an immediate **`DENIED_FIREWALL_BREACH`** exception.
-2. **Operational Sanitization Engine:**
-   * Non-medical mission planners receive only scrubbed operational readiness indicators (e.g., `FIT_FOR_DUTY` or `DUTY_RESTRICTED`), completely stripped of raw biological or psychological telemetry.
+1. **`ENCLAVE_CARE` (Clinical Medical Quarantining — `CLINICAL_RESTRICTED`):**
+   * Raw clinical data, including electrocardiograms, salivary cortisol levels, continuous glucose telemetry, counseling notes, and acute psychological mood/fatigue scores, is accessible **exclusively** to the Medical Officer station and the NASA Flight Surgeon / CMO console.
+   * Inspection attempts by the Commander, Systems Engineer, Science Officer, Honest Broker, or Qualification/Grading Board result in an immediate **`DENIED_FIREWALL_BREACH` (`403`)** exception.
+   * Non-medical mission planners receive only scrubbed binary readiness indicators (`FIT_FOR_DUTY` or `DUTY_RESTRICTED`), completely stripped of raw biological or psychological telemetry.
+2. **`ENCLAVE_QUAL` (Academic & Operational Mastery Ledger — `QUALIFICATION_RECORD`):**
+   * Stores objective `USSA` Mastery Point (`MP`) receipts, `Form A/B/C` lab verifications, and the 4-component operational vector $\mathbf{A}_{\text{vec}} = (M_{\text{mp}}, \Delta_{\text{transfer}}, \tau_{\text{recovery}}, C_{\text{brier}})$ (prohibiting unvalidated scalar composite adaptability gates).
+   * Structurally barred from querying `ENCLAVE_CARE` or querying whether a participant opted into, declined, or withdrew from `ENCLAVE_RES`.
+3. **`ENCLAVE_RES` (Voluntary IRB Research Vault via Independent Honest Broker — `RESEARCH_PSEUDONYMOUS`):**
+   * Voluntary human-subject research streams are ingested exclusively through an **Independent Honest Broker** outside the chain of command, mapping cadet identities to rotating pseudonymous tokens (`RES-TOKEN-XXXXXXXX`).
+   * Withdrawal revokes active collection immediately without generating any event, flag, or metadata visible to `ENCLAVE_QUAL` or command stations (technically guaranteeing zero career penalty).
+   * Enforces a **90-day raw waveform minimization/purge window** post-cohort and **small-cohort cell suppression ($k \ge 5$)** on exported summaries so participants in $N = 32$ cohorts cannot be re-identified.
+4. **`ENCLAVE_SEC` (Contested-Domain & Crew Vulnerability Compartment — `CUI_SECURITY_RESTRICTED`):**
+   * Isolates aggregate crew failure-mode vectors, `MOD-02` escape/red-team traces, and adversarial stress-response thresholds to cleared TEVV / Security Liaison roles under `NIST SP 800-171`, preventing dual-use OPSEC harvesting.
 
 ---
 
@@ -124,7 +132,7 @@ Habitat actuators (oxygen scrubbers, airlock outer hatches, main power buses, ra
 
 The client session generates automated, cryptographically sealed JSON audit packages containing:
 * Complete mission configuration (delay parameters, compression ratio, conjunction logs).
-* Immutable transcript of all delivered and in-transit messages with timestamp provenance.
+* Immutable transcript of all delivered and in-transit messages  with timestamp provenance.
 * Deliberation incident registries with locked hypotheses and preserved dissents.
 * Complete actuator command history and fail-closed PEP gate verdicts.
 * SHA-256 package signature for verification by NASA Human Research Program (HRP) principal investigators and the Space Academy Advisory Triad.

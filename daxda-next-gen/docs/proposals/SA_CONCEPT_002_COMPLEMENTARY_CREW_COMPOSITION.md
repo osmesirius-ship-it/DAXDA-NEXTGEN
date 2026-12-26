@@ -9,14 +9,15 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 
 # SA-CONCEPT-002 — Complementary Crew Composition, Faculty & Human Performance Framework
 
-**Document Identifier:** `USSA-ARCH-SA-CONCEPT-002-V1`  
+**Document Identifier:** `USSA-ARCH-SA-CONCEPT-002-V2` *(Aligned to `DAXDA-USSA-EO14423-CURRICULUM-MASTER-V6`)*  
 **Governing Authority:** United States Space Academy (*Executive Order 14423*, August 28, 2026)  
 **Prime Federal Awardee & Contracting Vehicle:** AMERICAN MILESTONE INC (SAM.gov UEI: `MXEFU6TQJUB9` | DLA CAGE: `214X7`; Authorized Representative: Nicholas Hartman)  
 **Originating Technology Entity:** `DAXDA AI, LLC` (DBA `DAXDA.IA / DAXDA-NEXTGEN`)  
 **Lead Invariant Architect & Principal Investigator:** Nicole Bess (`nicole@daxda.ai`)  
-**Operational, Biomedical Logistics & Observer Intelligence Seat:** Position Hire Pending (Principal Advisor, Operational Readiness, Biomedical Logistics & Applied Intelligence)  
+**Operational Readiness & Observer Intelligence Co-Lead:** Kara Faith Sypen (`OI v2.2` Primary Architect)  
+**Chief Medical Officer & DSMB Chair:** Dr. Alexander Tsutskiridze (Tsutsidze), MD (`NASA-STD-3001` Clinical Oversight)  
 **Autonomous Systems Architecture:** Dexter  
-**Status:** Supporting Research Architecture for SA-CONCEPT-002  
+**Status:** Supporting Research Architecture for SA-CONCEPT-002 (`V2` — Harmonized with `V6` 4-Vector Scoring, 4-Enclave Governance & Hierarchical `SAP`)  
 **Epistemic Notice:** This document defines testable program-design hypotheses; it is not an established selection doctrine, demographic ranking system, or claim of participation by any named agency.
 
 ---
@@ -98,7 +99,7 @@ The Academy explicitly rejects superficial personality categorizations (e.g., My
 * **Deliberative vs. Rapid Decision Tendencies:** Knowing when to execute instantaneous safety heuristics versus when to pause for formal trade-space optimization.
 * **Specialist vs. Generalist Reasoning:** Integrating granular technical depth with holistic systems awareness.
 
-> **Operational Invariant:** Cognitive and behavioral attributes are treated as *context-dependent, trainable states*, never as static, deterministic identities.
+> **Operational & Taxonomy Consolidation Invariant (`V6`):** To prevent psychometric overload, (1) the 14 composition dimensions in Section 1 operate strictly as a **crew-level `N+1` capability-coverage checklist**, (2) the 8 domains in `SA-CONCEPT-001` organize **individual cadet curriculum tracks**, (3) the 14 behavioral tendencies above are treated strictly as **context-dependent, non-punitive observational team-dynamics descriptors** (never as individual selection or grading gates), and (4) operational evaluation reports the 4-component vector $\mathbf{A}_{\text{vec}} = (M_{\text{mp}}, \Delta_{\text{transfer}}, \tau_{\text{recovery}}, C_{\text{brier}})$ rather than any unvalidated composite adaptability scalar.
 
 ---
 
@@ -300,9 +301,9 @@ flowchart LR
     Care <--->|"Firewalled"| Research
 ```
 
-1. **Care:** Confidential clinical and mental health counseling is privileged. Telemetry from personal support sessions can **never** be accessed by qualification boards or used to downgrade a participant.
-2. **Research:** Participation in physiological or cognitive studies is strictly voluntary. Declining research participation carries zero negative impact on standing.
-3. **Qualification:** Readiness for operational missions is evaluated strictly on objective, demonstrated competency, simulation fidelity, and verified physical safety invariants.
+1. **Care (`ENCLAVE_CARE`):** Confidential clinical and mental health counseling is privileged (`HIPAA` / `NASA-STD-3001` Vol. 1). Raw clinical telemetry can **never** be accessed by qualification boards (`403 DENIED_FIREWALL_BREACH`); only binary `FIT_FOR_DUTY` / `DUTY_RESTRICTED` flags cross to command.
+2. **Research (`ENCLAVE_RES` via Independent Honest Broker):** Participation in physiological or cognitive studies (`14 C.F.R. Part 1230` / `45 C.F.R. Part 46` / `GINA`) is strictly voluntary and keyed behind rotating pseudonymous tokens (`RES-TOKEN-XXXX`) held by an Independent Honest Broker outside the chain of command. `ENCLAVE_QUAL` cannot query *whether* a cadet consented, declined, or withdrew, enforces 90-day raw waveform minimization, and suppresses small cells ($k < 5$) in reports.
+3. **Qualification (`ENCLAVE_QUAL`) & Security (`ENCLAVE_SEC`):** Operational readiness (`FERPA` / `Privacy Act` SORN) is evaluated strictly on objective `MP` receipts and $\mathbf{A}_{\text{vec}}$ task performance, while aggregate crew vulnerability and red-team exploit logs (`MOD-02`) are isolated inside `ENCLAVE_SEC` (`NIST SP 800-171` `CUI` / `ITAR`).
 
 ---
 
@@ -326,14 +327,17 @@ To ensure scientific defensibility, this architecture is grounded in an empirica
 > ### **Hypothesis H5 — Complementary Crew Composition**
 > *"Expeditionary crews composed according to measured multidimensional capability coverage, critical functional redundancy, cognitive/behavioral complementarity, and adaptive leadership protocols will demonstrate statistically significant superiority in **unmodeled novel-task transfer**, **critical anomaly recovery**, and **longitudinal team cohesion** compared to matched control crews selected primarily on aggregate individual performance scores."*
 
-### Measurable Quantitative Endpoints:
-1. **Novel-Task Transfer Rate:** Time to achieve operational capability on an unbriefed, novel emergency task;
-2. **Capability Loss Recovery Time:** Elapsed time to reorganize and stabilize life support following the simulated loss of the primary specialist;
-3. **Information Entropy Loss:** Percentage of actionable data preserved across multidisciplinary communication chains;
-4. **Minority Counterevidence Retention Rate:** Percentage of valid anomalous observations preserved and integrated into diagnostic updates;
-5. **Team Decision Latency:** Time elapsed between anomaly detection and verified corrective action under latency;
-6. **Workload Variance:** Evenness of cognitive and physiological load distribution across crew members during crises;
-7. **Post-Challenge Recovery Kinetics:** Rate of neuroendocrine, autonomic, and sleep quality restoration following high-intensity simulations.
+### Preregistered Hierarchical Analysis (`SAP`) & Endpoint Tiering (`V6`):
+To eliminate multiplicity inflation and account for intra-crew clustering ($\text{DEFF} = 1 + (m-1)\rho_{\text{ICC}}$, crew size $m = 4$), `H5` is tested within the `Pilot 1` **Linear / Generalized Linear Mixed-Effects Model (`LMM / GLMM`, `REML` + Kenward-Roger `df` + cluster-wild-bootstrap)** across **$N = 32$ participants (`8` crews $\times$ $K = 12$ counterbalanced scenarios across `Node A` and `Node B`; auto-escalating to $N = 48$ / `12` crews if $\rho_{\text{ICC}} > 0.15$)**:
+* **Primary Go/No-Go Endpoints (Holm-Bonferroni `FWER ≤ 0.05`):** Only the **3 Locked Primary Endpoints** in `MASTER V6 § 3.8.B` count for Go/No-Go: (1) *Murphy-decomposed Brier calibration of locked pre-consensus `H1` forecasts*, (2) *Novel-task fault-isolation & transfer performance ($\Delta_{\text{transfer}}$, $\tau_{\text{recovery}}$) under 3–22 min comms delay*, and (3) *`OI-SHADOW` minority counterevidence retention & post-hoc causal audit accuracy*.
+* **Exploratory Secondary Endpoints (Benjamini-Hochberg `FDR ≤ 0.10`, Zero Go/No-Go Weight):**
+1. **Novel-Task Transfer Rate** *(Primary #2 component)*;
+2. **Capability Loss Recovery Time ($\tau_{\text{recovery}}$)** *(Primary #2 component)*;
+3. **Information Entropy Loss** *(Exploratory secondary)*;
+4. **Minority Counterevidence Retention Rate (`OI-SHADOW`)** *(Primary #3 component)*;
+5. **Team Decision Latency** *(Primary #2 component)*;
+6. **Workload Variance (`NASA-TLX`)** *(Exploratory secondary)*;
+7. **Post-Challenge Recovery Kinetics** *(Exploratory secondary inside `ENCLAVE_RES` only)*.
 
 ---
 
@@ -366,24 +370,21 @@ flowchart TD
 
 ---
 
-## 15. Summary & Implementation Phasing
+## 15. Summary & Five-Stage Evidence-Gated Phasing
 
 ```mermaid
-timeline
-    title USSA Architecture Phasing Timeline
-    Phase 1 : 2026 Q4 (Commission Review) : Formal Submission of SA-CONCEPT-001 & 002
-            : Dec 2026 Presidential Report : AMERICAN MILESTONE INC Federal Consultation (UEI MXEFU6TQJUB9 / CAGE 214X7)
-    Phase 2 : 2027 H1 (Analog Pilot 0) : Federated Analog Overlay (HERA/CHAPEA) vs Contrasting Field Node
-            : Dual-Node Validation : Baseline H5 Hypothesis Testing
-    Phase 3 : 2027 H2 (Faculty Ingestion) : Initial Federated Faculty & Practitioner Corps Appointments
-            : Clinical-Research Firewall Audit : Observer Intelligence Telemetry Mesh Deployment
-    Phase 4 : 2028+ (Operational Academy) : Multi-Node Nationwide Rollout : Full Crew System Qualification
+flowchart LR
+    S0["Stage 0 (Months 1-6): Benchtop & Sim Overlay ($0 CapEx)"] --> S1["Stage 1 (Months 7-18): Existing HERA/CHAPEA + Field MVO ($0 Build)"]
+    S1 --> S2["Stage 2 (Months 19-36): Portable Habitat Skids & USSA-TRD ($0 Ground-Up)"]
+    S2 --> S3["Stage 3 (Years 4-6): NEPA/MILCON-Gated Landers/Mojave Hub"]
+    S3 --> S4["Stage 4 (Years 6+): Cis-Lunar, Orbital & Surface Bridge"]
 ```
 
 ### Proposed Commission Consultation Representatives:
 - **Nicole Bess** — *Founder & Lead Invariant Architect, DAXDA AI, LLC* (`nicole@daxda.ai`)
+- **Kara Faith Sypen** — *Co-Lead & Principal Director, Observer Intelligence (`OI v2.2`)*
 - **Nicholas Hartman** — *Authorized Federal Representative & AOR, AMERICAN MILESTONE INC* (UEI: `MXEFU6TQJUB9` | CAGE: `214X7`)
-- **Principal Advisor, Operational Readiness, Biomedical Logistics & Applied Intelligence** — *Position Hire Pending (DAXDA.IA Triad)*
+- **Dr. Alexander Tsutskiridze (Tsutsidze), MD** — *Chief Medical Officer & Spaceflight Clinical Director (`NASA-STD-3001` DSMB)*
 - **Dexter** — *Autonomous Systems Architecture Lead, DAXDA.IA*
 
 ---

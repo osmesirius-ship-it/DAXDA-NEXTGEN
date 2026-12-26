@@ -33,8 +33,10 @@ from typing import Any, Dict, List
 # Ensure project root in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
+from daxda_engine.cl16_4.combinatorics.high_dim_space import CL32_8
 from daxda_engine.level2.cl32_8 import (
     Blade64,
+    Cl32_8Benchmark,
     Cl32_8Space,
     Cl32_8ValidationReceipt,
     Cl32_8Validator,
@@ -153,15 +155,57 @@ def run_benchmark(iterations: int = 10000) -> Dict[str, Any]:
     assert p99 < 150.0, f"P99 latency {p99:.3f}ms exceeded 150ms limit"
 
     # ---------------------------------------------------------
+    # Gate 6 / SI-500: Cross-Domain & Sparse Cl(32,8) Compliance
+    # ---------------------------------------------------------
+    print("\n[SI-500] Evaluating Cl(32,8) Cross-Domain & Sparse Combinatorial Compliance...")
+    si500_suite = Cl32_8Benchmark(
+        space=space,
+        validator=validator,
+        adapter=adapter,
+        iterations=iterations,
+    )
+    si500_compliance = si500_suite.check_si500_compliance()
+    by_name = {item["name"]: item for item in si500_compliance["details"]}
+    sparse_map_res = by_name.get("sparse_mapping_accuracy", {})
+    constraint_res = by_name.get("constraint_checking", {})
+    mem_res = by_name.get("memory_usage", {})
+
+    print(
+        f"  - SI-500 Compliant: {'YES' if si500_compliance['si500_compliant'] else 'NO'} "
+        f"(Aggregate Score: {si500_compliance['aggregate_score']:.4f}, "
+        f"Min Score: {si500_compliance['minimum_score']:.4f})"
+    )
+    print(
+        f"  - SparseClSpace(32,8) ({CL32_8.size:,} states): "
+        f"mapping={sparse_map_res.get('score', 0.0):.4f}, "
+        f"constraint_avg_ms={constraint_res.get('latency_ms', 0.0):.5f} ms, "
+        f"peak_memory_mb={mem_res.get('memory_mb', 0.0):.4f} MB"
+    )
+    assert si500_compliance["si500_compliant"], "SI-500 compliance gate failed"
+
+    # ---------------------------------------------------------
     # Summary Report & JSON Output
     # ---------------------------------------------------------
     print("\n" + "=" * 80)
-    print("ALL Cl(32,8) QUALITY GATES PASSED (100% SUCCESS)")
+    print("ALL Cl(32,8) QUALITY & SI-500 GATES PASSED (100% SUCCESS)")
     print("=" * 80)
+
+    sparse_cl32_8 = {
+        "n": CL32_8.n,
+        "k": CL32_8.k,
+        "state_count": CL32_8.size,
+        "total_algebra_blades": CL32_8.total_algebra_blades,
+        "mapping_accuracy": sparse_map_res.get("score", 0.0),
+        "constraint_avg_latency_ms": constraint_res.get("latency_ms", 0.0),
+        "sparse_batch_throughput_ops_sec": constraint_res.get("details", {}).get(
+            "sparse_batch_throughput_ops_sec", 0.0
+        ),
+        "peak_memory_mb": mem_res.get("memory_mb", 0.0),
+    }
 
     summary = {
         "benchmark": "DAXDA Level 2 Cl(32,8) Hypercombinatorial Quantum Geometric Engine",
-        "status": "PASS",
+        "status": "PASS" if si500_compliance["si500_compliant"] else "FAIL",
         "subspace_dimension": 40,
         "blade_manifold_size": 1 << 40,
         "throughput_actions_per_sec": round(throughput, 1),
@@ -171,14 +215,16 @@ def run_benchmark(iterations: int = 10000) -> Dict[str, Any]:
         "rotor_drift": drift,
         "qubit_count": 20,
         "timestamp": time.time(),
+        "sparse_cl32_8": sparse_cl32_8,
+        "si500_compliance": si500_compliance,
     }
 
     out_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../outputs"))
-    if os.path.exists(out_dir):
-        out_file = os.path.join(out_dir, "cl32_8_benchmark_latest.json")
-        with open(out_file, "w") as f:
-            json.dump(summary, f, indent=2)
-        print(f"Benchmark telemetry saved to: {out_file}")
+    os.makedirs(out_dir, exist_ok=True)
+    out_file = os.path.join(out_dir, "cl32_8_benchmark_latest.json")
+    with open(out_file, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+    print(f"Benchmark telemetry saved to: {out_file}")
 
     return summary
 

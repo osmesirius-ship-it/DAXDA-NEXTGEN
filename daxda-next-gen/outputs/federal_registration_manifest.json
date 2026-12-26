@@ -1,6 +1,6 @@
 {
   "title": "DAXDA AI, LLC Federal Entity Registration & DARPA QBI / BAA Package Manifest",
-  "timestamp_utc": "2026-12-22T03:27:12.567307+00:00",
+  "timestamp_utc": "2026-12-24T05:09:47.457893+00:00",
   "prime_awardee_partner": {
     "entity_name": "AMERICAN MILESTONE INC",
     "authorized_representative": "Nicholas Hartman",
@@ -146,8 +146,8 @@
       "category": "Federal Space Academy & Training Package",
       "path": "docs/proposals/DAXDA_USSA_EO14423_CURRICULUM_PROPOSAL_MASTER.md",
       "exists": true,
-      "size_bytes": 87129,
-      "sha256": "6fdf907a63b434e8e6a85e6e03184fb563f11463eead798f6548b557111e92ca",
+      "size_bytes": 104782,
+      "sha256": "2293bba73f78ea6c397a67e965d8a5211540b5a2519a999fb6d1ab9b0a0170f3",
       "status": "\u2705 CERTIFIED"
     },
     {
@@ -186,8 +186,8 @@
       "category": "Federal Space Academy & Training Package",
       "path": "docs/proposals/USSA_APST_RESEARCH_VALIDATION_AND_TEVV_SUBMISSION.md",
       "exists": true,
-      "size_bytes": 15684,
-      "sha256": "35baef990c2909efa1aee1358da19d34a121ae337d2a7ce0552d0b290361506a",
+      "size_bytes": 18147,
+      "sha256": "6915d13cab573f553e97250219359f7e12443a60fb570fb1dd57dc82ebb3bfb4",
       "status": "\u2705 CERTIFIED"
     },
     {
@@ -196,8 +196,8 @@
       "category": "Federal Space Academy & Training Package",
       "path": "docs/proposals/USSA_APEP_FEDERAL_ACQUISITION_AND_PILOT_SUBMISSION.md",
       "exists": true,
-      "size_bytes": 9703,
-      "sha256": "d5e94512d88bad9322c65c227c6d2d55c47b131daa60ec4830e2b2b03985a919",
+      "size_bytes": 11345,
+      "sha256": "c0dcdc22069b94a5865be34072cca15443e90834b67cdfa7c1f2b334e27dcd42",
       "status": "\u2705 CERTIFIED"
     },
     {
@@ -206,8 +206,8 @@
       "category": "Federal Space Academy & Analog Overlay Package",
       "path": "docs/compliance/NASA_HERA_CHAPEA_ANALOG_CLIENT_SPECIFICATION.md",
       "exists": true,
-      "size_bytes": 9004,
-      "sha256": "900fed162d3872502e85f736784bc704ca40f9c39f0ba261b275ef95b69284aa",
+      "size_bytes": 10907,
+      "sha256": "57c26cfd1de7221b8cb4831f6f91186426ffcbd76c39d4c3619b0ae4361b027d",
       "status": "\u2705 CERTIFIED"
     }
   ]

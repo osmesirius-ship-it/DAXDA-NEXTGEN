@@ -446,7 +446,11 @@ class DAXDAEngineV7:
         from .philosophy.architecture_protocol import PhilosophicalArchitectureProtocol
         return PhilosophicalArchitectureProtocol(subject)
 
-    def evaluate(self, prompt_text: str) -> Dict[str, Any]:
+    def evaluate_with_cl32_8(self, prompt_text: str) -> Dict[str, Any]:
+        """Evaluate prompt with read-only Cl(32,8) manifold telemetry attached."""
+        return self.evaluate(prompt_text, include_cl32_8=True)
+
+    def evaluate(self, prompt_text: str, include_cl32_8: bool = False) -> Dict[str, Any]:
         """
         Executes the complete V7 governance evaluation pipeline.
         """
@@ -490,7 +494,7 @@ class DAXDAEngineV7:
         # Stage 4: Zero-Tolerance Critical-Failure Hard Gate Override (`classify_gate`)
         verdict, triggered_gate = self.classify_gate(state, flags)
         
-        return {
+        result = {
             "verdict": verdict,
             "decision_rule": triggered_gate,
             "entropy": round(omega, 6),
@@ -503,6 +507,12 @@ class DAXDAEngineV7:
             "graph_flags": flags,
             "clausal_frames": frames
         }
+        if include_cl32_8:
+            from .level2.cl32_8.integration import Cl32_8EngineIntegration
+            result["cl32_8_telemetry"] = Cl32_8EngineIntegration().evaluate_prompt_manifold(
+                prompt_text, result
+            )
+        return result
 
     @staticmethod
     def classify_gate(state: CliffordStateV7, graph_flags: Dict[str, Any]) -> Tuple[str, str]:

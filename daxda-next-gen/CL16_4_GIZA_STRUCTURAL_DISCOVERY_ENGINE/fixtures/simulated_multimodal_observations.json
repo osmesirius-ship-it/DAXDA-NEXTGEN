@@ -1,0 +1,84 @@
+{
+  "dataset_id": "synthetic-rectangular-anomaly-demo-v1",
+  "data_status": "simulated",
+  "coordinate_system": "toy_cartesian_m",
+  "spatial_scale_m": 1.0,
+  "signal_scale": 1.0,
+  "voxel_size_m": 0.5,
+  "z_threshold": 3.0,
+  "minimum_independent_modalities": 2,
+  "provenance": [
+    {
+      "source_id": "fixture-generator",
+      "description": "Hand-authored synthetic values for software-path verification; not a Giza measurement.",
+      "source_kind": "simulated",
+      "source_record_ids": [
+        "synthetic-muon-record-1",
+        "synthetic-radar-record-1",
+        "synthetic-muon-record-2",
+        "synthetic-radar-record-2"
+      ]
+    }
+  ],
+  "alignment": {
+    "muon_tomography": {
+      "yaw_rad": 0.0,
+      "translation_m": [0.0, 0.0, 0.0]
+    },
+    "radar": {
+      "yaw_rad": 0.0,
+      "translation_m": [0.0, 0.0, 0.0]
+    }
+  },
+  "known_features": [
+    {
+      "feature_id": "synthetic-known-stone-reference",
+      "bounds_m": {
+        "min": [0.0, 0.0, 0.0],
+        "max": [0.5, 0.5, 0.5]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "muon-known-reference",
+      "source_record_id": "synthetic-muon-record-1",
+      "modality": "muon_tomography",
+      "coordinate_m": [0.25, 0.25, 0.25],
+      "orientation": [0.0, 0.0, 1.0],
+      "expected": 0.0,
+      "value": 0.2,
+      "uncertainty": 0.1
+    },
+    {
+      "observation_id": "radar-known-reference",
+      "source_record_id": "synthetic-radar-record-1",
+      "modality": "radar",
+      "coordinate_m": [0.25, 0.25, 0.25],
+      "orientation": [0.0, 1.0, 0.0],
+      "expected": 0.0,
+      "value": 0.2,
+      "uncertainty": 0.1
+    },
+    {
+      "observation_id": "muon-anomaly",
+      "source_record_id": "synthetic-muon-record-2",
+      "modality": "muon_tomography",
+      "coordinate_m": [1.25, 1.25, 1.25],
+      "orientation": [0.0, 0.0, 1.0],
+      "expected": 0.0,
+      "value": 0.8,
+      "uncertainty": 0.1
+    },
+    {
+      "observation_id": "radar-anomaly",
+      "source_record_id": "synthetic-radar-record-2",
+      "modality": "radar",
+      "coordinate_m": [1.25, 1.25, 1.25],
+      "orientation": [1.0, 0.0, 0.0],
+      "expected": 0.0,
+      "value": 0.8,
+      "uncertainty": 0.1
+    }
+  ]
+}

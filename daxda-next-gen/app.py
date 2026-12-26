@@ -5,9 +5,10 @@
 # OR a separately executed formal Commercial License Contract with Nicole Bess.
 # See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 
+from dataclasses import asdict
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from typing import Optional
+from typing import Any, Dict, Optional
 import sys
 import os
 
@@ -15,6 +16,11 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__))))
 
 from daxda_engine.cl16_4.recursive_self_improvement import run_recursive_self_improvement
+from daxda_engine.level2.cl32_8.guard_hooks import Cl32_8GuardHooks
+from daxda_engine.level2.cl32_8.self_improvement import (
+    run_cl32_8_recursive_self_improvement,
+)
+from daxda_guard.cl32_8_guard import Cl32_8GuardInterceptor
 
 app = FastAPI(
     title="DAXDA Next-Gen Cl(16,4) Engine",
@@ -47,12 +53,20 @@ def execute_cycle():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-from daxda_engine.waveforms import (
-    AcousticWaveformAnalyzer,
-    CrossModalTransformer,
-    GeometricWaveformBridge,
-    ImageWavefieldTransformer,
-)
+try:
+    from daxda_engine.waveforms import (
+        AcousticWaveformAnalyzer,
+        CrossModalTransformer,
+        GeometricWaveformBridge,
+        ImageWavefieldTransformer,
+    )
+    _WAVEFORMS_IMPORT_ERROR: Optional[str] = None
+except Exception as _wf_exc:
+    AcousticWaveformAnalyzer = None  # type: ignore[assignment]
+    CrossModalTransformer = None  # type: ignore[assignment]
+    GeometricWaveformBridge = None  # type: ignore[assignment]
+    ImageWavefieldTransformer = None  # type: ignore[assignment]
+    _WAVEFORMS_IMPORT_ERROR = str(_wf_exc)
 import base64
 import numpy as np
 
@@ -79,6 +93,8 @@ def waveform_status():
 
 @app.post("/waveforms/transform-audio")
 def transform_audio(req: AudioTransformRequest):
+    if _WAVEFORMS_IMPORT_ERROR is not None:
+        raise HTTPException(status_code=503, detail=f"Waveforms unavailable: {_WAVEFORMS_IMPORT_ERROR}")
     try:
         analyzer = AcousticWaveformAnalyzer(sample_rate=req.sample_rate)
         bridge = GeometricWaveformBridge(sample_rate=req.sample_rate)
@@ -109,6 +125,8 @@ def transform_audio(req: AudioTransformRequest):
 
 @app.post("/waveforms/transform-image")
 def transform_image(req: ImageTransformRequest):
+    if _WAVEFORMS_IMPORT_ERROR is not None:
+        raise HTTPException(status_code=503, detail=f"Waveforms unavailable: {_WAVEFORMS_IMPORT_ERROR}")
     try:
         cross_modal = CrossModalTransformer()
         img_trans = ImageWavefieldTransformer()
@@ -137,6 +155,8 @@ def transform_image(req: ImageTransformRequest):
 
 @app.post("/waveforms/cross-modal-resonate")
 def cross_modal_resonate(req: ResonanceRequest):
+    if _WAVEFORMS_IMPORT_ERROR is not None:
+        raise HTTPException(status_code=503, detail=f"Waveforms unavailable: {_WAVEFORMS_IMPORT_ERROR}")
     try:
         bridge = GeometricWaveformBridge()
         analyzer = AcousticWaveformAnalyzer()
@@ -164,6 +184,125 @@ def cross_modal_resonate(req: ResonanceRequest):
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+class Cl32_8ValidateRequest(BaseModel):
+    agent_id: str
+    decision: Any
+    context: Optional[Dict[str, Any]] = None
+    domain: str = "general"
+    input_text: Optional[str] = None
+
+
+class Cl32_8EngineResponse(BaseModel):
+    status: str
+    engine: str
+    blade_dimensions: int
+    sparse_configurations: int
+    cycle_timestamp: str
+    passed_proposals: int
+    blocked_proposals: int
+    cycle_duration_ms: float
+
+
+@app.get("/cl32_8/status")
+def cl32_8_status():
+    return {
+        "status": "ONLINE",
+        "engine": "Cl(32,8)",
+        "blade_manifold_size": 1 << 40,
+        "sparse_configurations": 10_518_300,
+        "authority_boundary": "non_authoritative_research_audit",
+    }
+
+
+@app.post("/cl32_8/validate")
+def cl32_8_validate(req: Cl32_8ValidateRequest):
+    try:
+        if req.input_text is not None:
+            evaluation = Cl32_8GuardInterceptor().evaluate_action(
+                domain=req.domain,
+                input_text=req.input_text,
+                agent_id=req.agent_id,
+                decision=req.decision,
+                context=req.context,
+            )
+            auth_receipt = evaluation["authority_receipt"]
+            cl32_8_res = evaluation["cl32_8_receipt"]
+            is_valid = bool(evaluation["publication_permitted"])
+            return {
+                "status": evaluation["status"],
+                "is_valid": is_valid,
+                "publication_permitted": is_valid,
+                "agent_id": req.agent_id,
+                "domain": req.domain,
+                "verdict": evaluation["verdict"],
+                "decision_rule": evaluation["decision_rule"],
+                "cl32_8_skipped_due_to_core_block": evaluation[
+                    "cl32_8_skipped_due_to_core_block"
+                ],
+                "failed_reasons": list(evaluation["failed_reasons"]),
+                "authority_receipt": (
+                    asdict(auth_receipt) if auth_receipt is not None else None
+                ),
+                "cl32_8_receipt": (
+                    cl32_8_res.to_dict() if cl32_8_res is not None else None
+                ),
+            }
+
+        res = Cl32_8GuardHooks().validate_with_hooks(
+            agent_id=req.agent_id,
+            decision=req.decision,
+            context=req.context,
+        )
+        is_valid = bool(res.is_valid)
+        return {
+            "status": "PASS" if is_valid else "BLOCK",
+            "is_valid": is_valid,
+            "publication_permitted": is_valid,
+            "agent_id": res.agent_id,
+            "domain": req.domain,
+            "verdict": "PASS" if is_valid else "FAIL_CLOSED",
+            "decision_rule": (
+                "CL32_8_HOOKS_PASS" if is_valid else "CL32_8_GUARD_BLOCK"
+            ),
+            "cl32_8_skipped_due_to_core_block": False,
+            "failed_reasons": list(res.failed_reasons),
+            "authority_receipt": None,
+            "cl32_8_receipt": res.to_dict(),
+        }
+    except Exception as e:
+        return {
+            "status": "BLOCK",
+            "is_valid": False,
+            "publication_permitted": False,
+            "agent_id": req.agent_id,
+            "domain": req.domain,
+            "verdict": "FAIL_CLOSED",
+            "decision_rule": "CL32_8_VALIDATION_ERROR",
+            "cl32_8_skipped_due_to_core_block": False,
+            "failed_reasons": [str(e)],
+            "authority_receipt": None,
+            "cl32_8_receipt": None,
+        }
+
+
+@app.post("/cl32_8/run-cycle", response_model=Cl32_8EngineResponse)
+def cl32_8_execute_cycle():
+    try:
+        report = run_cl32_8_recursive_self_improvement()
+        return {
+            "status": report["status"],
+            "engine": report["engine"],
+            "blade_dimensions": report["blade_dimensions"],
+            "sparse_configurations": report["sparse_configurations"],
+            "cycle_timestamp": report["cycle_timestamp"],
+            "passed_proposals": report["passed_proposals"],
+            "blocked_proposals": report["blocked_proposals"],
+            "cycle_duration_ms": report["cycle_duration_ms"],
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 if __name__ == "__main__":
     import uvicorn

@@ -11,9 +11,11 @@ DAXDA MCP Server
 Exposes DA13 governance tools so Claude can call them directly.
 
 Tools exposed:
-  - daxda_guard_check   : run DA13 governance gate on any text
-  - daxda_run_cycle     : execute the Cl(16,4) RSI cycle (FastAPI /run-cycle)
-  - daxda_full_query    : govern input → call Claude API → govern output
+  - daxda_guard_check      : run DA13 governance gate on any text
+  - daxda_run_cycle        : execute the Cl(16,4) RSI cycle (FastAPI /run-cycle)
+  - daxda_full_query       : govern input → call Claude API → govern output
+  - daxda_cl32_8_validate  : dual-stage DA13 + Cl(32,8) fail-closed decision validation
+  - daxda_cl32_8_run_cycle : execute the Cl(32,8) RSI cycle (HTTP or in-process)
 
 Usage:
   python mcp_server.py                # stdio transport (Claude Desktop / claude CLI)
@@ -132,6 +134,56 @@ TOOLS = [
             },
             "required": ["prompt"]
         }
+    },
+    {
+        "name": "daxda_cl32_8_validate",
+        "description": (
+            "Validate a 40D agent decision under the dual-stage Cl(32,8) governance pipeline: "
+            "(1) DAXDAGuardCore primary gate on text, then (2) Cl32_8GuardHooks fail-closed "
+            "40D Cl(32,8) geometric and 32D SparseClSpace(32,8) verification."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent_id": {
+                    "type": "string",
+                    "description": "Agent identifier.",
+                    "default": "mcp_agent"
+                },
+                "decision": {
+                    "description": "40D numeric decision vector or dict payload to validate fail-closed."
+                },
+                "text": {
+                    "type": "string",
+                    "description": "Optional action or prompt text evaluated first by DAXDAGuardCore.",
+                    "default": ""
+                },
+                "domain": {
+                    "type": "string",
+                    "description": "Governance domain tag.",
+                    "default": "general"
+                }
+            },
+            "required": ["decision"]
+        }
+    },
+    {
+        "name": "daxda_cl32_8_run_cycle",
+        "description": (
+            "Execute one Cl(32,8) Recursive Self-Improvement cycle. "
+            "Calls POST {base_url}/cl32_8/run-cycle when base_url is provided and httpx is installed; "
+            "otherwise executes run_cl32_8_recursive_self_improvement() locally in-process."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "base_url": {
+                    "type": "string",
+                    "description": "Optional DAXDA FastAPI base URL (e.g. 'http://localhost:8000')."
+                }
+            },
+            "required": []
+        }
     }
 ]
 
@@ -228,6 +280,90 @@ def _full_query(
     }
 
 
+def _cl32_8_validate(
+    decision: Any,
+    agent_id: str = "mcp_agent",
+    text: str = "",
+    domain: str = "general",
+) -> dict:
+    try:
+        import numpy as _np  # noqa: F401
+        if _np is None:
+            raise ImportError("numpy is unavailable")
+        from dataclasses import asdict
+        from daxda_guard.cl32_8_guard import Cl32_8GuardInterceptor
+    except Exception as e:
+        return {
+            "error": f"Cl(32,8) guard unavailable: {e}",
+            "publication_permitted": False,
+        }
+
+    resolved_agent_id = "mcp_agent" if agent_id is None else str(agent_id)
+    resolved_text = "" if text is None else str(text)
+    resolved_domain = "general" if domain is None else str(domain)
+
+    try:
+        evaluation = Cl32_8GuardInterceptor().evaluate_action(
+            domain=resolved_domain,
+            input_text=resolved_text,
+            agent_id=resolved_agent_id,
+            decision=decision,
+        )
+        auth_receipt = evaluation["authority_receipt"]
+        cl32_8_res = evaluation["cl32_8_receipt"]
+        is_valid = bool(evaluation["publication_permitted"])
+        return {
+            "status": evaluation["status"],
+            "is_valid": is_valid,
+            "publication_permitted": is_valid,
+            "agent_id": resolved_agent_id,
+            "domain": resolved_domain,
+            "verdict": evaluation["verdict"],
+            "decision_rule": evaluation["decision_rule"],
+            "cl32_8_skipped_due_to_core_block": evaluation[
+                "cl32_8_skipped_due_to_core_block"
+            ],
+            "failed_reasons": list(evaluation["failed_reasons"]),
+            "authority_receipt": (
+                asdict(auth_receipt) if auth_receipt is not None else None
+            ),
+            "cl32_8_receipt": (
+                cl32_8_res.to_dict() if cl32_8_res is not None else None
+            ),
+        }
+    except Exception as e:
+        return {
+            "error": str(e),
+            "status": "BLOCK",
+            "is_valid": False,
+            "publication_permitted": False,
+        }
+
+
+def _cl32_8_run_cycle(base_url: str = None) -> dict:
+    if base_url and httpx is not None:
+        try:
+            r = httpx.post(f"{base_url.rstrip('/')}/cl32_8/run-cycle", timeout=30)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            return {"error": str(e), "publication_permitted": False}
+
+    try:
+        import numpy as _np  # noqa: F401
+        if _np is None:
+            raise ImportError("numpy is unavailable")
+        from daxda_engine.level2.cl32_8.self_improvement import (
+            run_cl32_8_recursive_self_improvement,
+        )
+        return run_cl32_8_recursive_self_improvement()
+    except Exception as e:
+        return {
+            "error": f"Cl(32,8) RSI unavailable: {e}",
+            "publication_permitted": False,
+        }
+
+
 def call_tool(name: str, args: dict) -> Any:
     if name == "daxda_guard_check":
         return _guard_check(args["text"], args.get("domain", "general"))
@@ -240,6 +376,15 @@ def call_tool(name: str, args: dict) -> Any:
             args.get("model"),
             args.get("system", "")
         )
+    elif name == "daxda_cl32_8_validate":
+        return _cl32_8_validate(
+            args.get("decision"),
+            args.get("agent_id", "mcp_agent"),
+            args.get("text", ""),
+            args.get("domain", "general"),
+        )
+    elif name == "daxda_cl32_8_run_cycle":
+        return _cl32_8_run_cycle(args.get("base_url"))
     else:
         return {"error": f"Unknown tool: {name}"}
 

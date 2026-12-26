@@ -9,6 +9,8 @@
 DAXDA Guard: Air-Gapped Synchronous AI Security & Autonomous Fail-Closed Interceptor.
 """
 
+import importlib
+
 from .core import DAXDAGuardCore, Multivector, GovernanceReceipt
 from .decorator import enforce_governance
 from .actuator_boundary import (
@@ -86,3 +88,17 @@ __all__ = [
     "dual_pq_seal",
     "pqc_status_report",
 ]
+
+_LAZY_EXPORTS = {
+    "Cl32_8GuardInterceptor": (".cl32_8_guard", "Cl32_8GuardInterceptor"),
+    "Cl32_8GovernanceViolationError": (".cl32_8_guard", "Cl32_8GovernanceViolationError"),
+    "enforce_cl32_8_governance": (".cl32_8_guard", "enforce_cl32_8_governance"),
+}
+
+
+def __getattr__(name: str):
+    if name in _LAZY_EXPORTS:
+        module_name, attr_name = _LAZY_EXPORTS[name]
+        module = importlib.import_module(module_name, __name__)
+        return getattr(module, attr_name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

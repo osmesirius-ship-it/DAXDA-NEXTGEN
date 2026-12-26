@@ -20,6 +20,30 @@ from .combinatorics.cl_space import ClSpace
 from .validation.validator import HyperValidator
 from .validation.parallel import ParallelValidator
 from .validation.adaptive import AdaptiveConstraintManager
+from .combinatorics.high_dim_space import (
+    SparseClSpace,
+    SparseClConfig,
+    GeneralizedConstraintSystem,
+    SparseHyperValidator,
+    CL32_8,
+)
+from .validation.online_learner import (
+    OnlineConstraintLearner,
+    OnlineAdaptiveController,
+    ValidationFeedback,
+)
+from .validation.quantum_validator import (
+    QuantumHyperValidator,
+    GroverCombinatorialSearch,
+    QAOAConstraintSolver,
+)
+from .validation.distributed import DistributedClCluster, ClSpacePartitioner
+from .verification import (
+    CombinatorialPropertyVerifier,
+    ConstraintConsistencyProver,
+    FormalVerificationReport,
+    Lean4Runner,
+)
 from .recursive_self_improvement import run_recursive_self_improvement, RecursiveSelfImprovementEngine
 from .cirl_empowerment import (
     CIRLBeliefPosterior,
@@ -37,9 +61,26 @@ from .cirl_empowerment import (
 __version__ = "1.1.0"
 __all__ = [
     "ClSpace",
+    "SparseClSpace",
+    "SparseClConfig",
+    "GeneralizedConstraintSystem",
+    "SparseHyperValidator",
+    "CL32_8",
     "HyperValidator",
     "ParallelValidator",
     "AdaptiveConstraintManager",
+    "OnlineConstraintLearner",
+    "OnlineAdaptiveController",
+    "ValidationFeedback",
+    "QuantumHyperValidator",
+    "GroverCombinatorialSearch",
+    "QAOAConstraintSolver",
+    "DistributedClCluster",
+    "ClSpacePartitioner",
+    "CombinatorialPropertyVerifier",
+    "ConstraintConsistencyProver",
+    "FormalVerificationReport",
+    "Lean4Runner",
     "run_recursive_self_improvement",
     "RecursiveSelfImprovementEngine",
     "CIRLBeliefPosterior",

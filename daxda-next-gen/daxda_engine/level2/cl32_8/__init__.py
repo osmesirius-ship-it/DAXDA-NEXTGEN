@@ -9,6 +9,8 @@
 DAXDA Level 2 - Cl(32,8) Hypercombinatorial Quantum Geometric Engine Package
 """
 
+import importlib
+
 from .quantum_adapter import PauliOperatorString, QuantumCliffordAdapter
 from .space import Blade64, Cl32_8Space, Multivector40
 from .validator import Cl32_8ValidationReceipt, Cl32_8Validator
@@ -25,3 +27,22 @@ __all__ = [
     "Cl32_8EngineIntegration",
     "CL32_8_ENGINE_INTEGRATION",
 ]
+
+_LAZY_EXPORTS = {
+    "Cl32_8GuardResult": (".guard_hooks", "Cl32_8GuardResult"),
+    "Cl32_8GuardHooks": (".guard_hooks", "Cl32_8GuardHooks"),
+    "GUARD_HOOKS_CL32_8": (".guard_hooks", "GUARD_HOOKS_CL32_8"),
+    "Cl32_8RecursiveSelfImprovementEngine": (".self_improvement", "Cl32_8RecursiveSelfImprovementEngine"),
+    "run_cl32_8_recursive_self_improvement": (".self_improvement", "run_cl32_8_recursive_self_improvement"),
+    "Cl32_8BenchmarkResult": (".benchmark", "Cl32_8BenchmarkResult"),
+    "Cl32_8Benchmark": (".benchmark", "Cl32_8Benchmark"),
+    "CL32_8_BENCHMARK": (".benchmark", "CL32_8_BENCHMARK"),
+}
+
+
+def __getattr__(name: str):
+    if name in _LAZY_EXPORTS:
+        module_name, attr_name = _LAZY_EXPORTS[name]
+        module = importlib.import_module(module_name, __name__)
+        return getattr(module, attr_name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

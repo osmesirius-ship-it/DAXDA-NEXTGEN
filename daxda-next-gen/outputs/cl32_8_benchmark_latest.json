@@ -3,11 +3,137 @@
   "status": "PASS",
   "subspace_dimension": 40,
   "blade_manifold_size": 1099511627776,
-  "throughput_actions_per_sec": 112055.5,
-  "p50_latency_ms": 0.0027,
-  "p95_latency_ms": 0.0044,
-  "p99_latency_ms": 0.0059,
-  "rotor_drift": 7.30526750203353e-14,
+  "throughput_actions_per_sec": 119876.6,
+  "p50_latency_ms": 0.0033,
+  "p95_latency_ms": 0.0033,
+  "p99_latency_ms": 0.0033,
+  "rotor_drift": 1.5054624213917123e-13,
   "qubit_count": 20,
-  "timestamp": 1797724284.15083
+  "timestamp": 1798234847.536509,
+  "sparse_cl32_8": {
+    "n": 32,
+    "k": 8,
+    "state_count": 10518300,
+    "total_algebra_blades": 1099511627776,
+    "mapping_accuracy": 1.0,
+    "constraint_avg_latency_ms": 0.0032757660083007067,
+    "sparse_batch_throughput_ops_sec": 42086.535976116815,
+    "peak_memory_mb": 0.005068778991699219
+  },
+  "si500_compliance": {
+    "si500_compliant": true,
+    "all_passed": true,
+    "aggregate_score": 1.0,
+    "minimum_score": 1.0,
+    "details": [
+      {
+        "name": "constraint_checking",
+        "score": 1.0,
+        "latency_ms": 0.0032757660083007067,
+        "throughput": 305272.1096274965,
+        "memory_mb": 0.0,
+        "passed": true,
+        "details": {
+          "configs_checked": 1000,
+          "passed_checks": 1000,
+          "total_time_ms": 3.2757660083007067,
+          "avg_latency_ms": 0.0032757660083007067,
+          "sparse_batch_throughput_ops_sec": 42086.535976116815,
+          "sparse_batch_valid": 1000
+        }
+      },
+      {
+        "name": "memory_usage",
+        "score": 1.0,
+        "latency_ms": 0.29754255499574356,
+        "throughput": 3360.8637931280296,
+        "memory_mb": 0.005068778991699219,
+        "passed": true,
+        "details": {
+          "validations": 1000,
+          "peak_bytes": 5315,
+          "peak_mb": 0.005068778991699219,
+          "budget_mb": 50.0,
+          "total_algebra_blades": 1099511627776,
+          "sparse_configurations": 10518300
+        }
+      },
+      {
+        "name": "quantum_isomorphism",
+        "score": 1.0,
+        "latency_ms": 0.0013204749848227948,
+        "throughput": 757303.2518553906,
+        "memory_mb": 0.0,
+        "passed": true,
+        "details": {
+          "qubits": 20,
+          "generators": 40,
+          "checks_passed": 820,
+          "checks_total": 820,
+          "compilation_ms": 0.05281899939291179
+        }
+      },
+      {
+        "name": "rotor_drift",
+        "score": 1.0,
+        "latency_ms": 0.003882195000187494,
+        "throughput": 257586.23663976285,
+        "memory_mb": 0.0,
+        "passed": true,
+        "details": {
+          "rotations": 2000,
+          "drift": 1.5054624213917123e-13,
+          "threshold": 0.0001,
+          "elapsed_sec": 0.007764390000374988
+        }
+      },
+      {
+        "name": "sparse_mapping_accuracy",
+        "score": 1.0,
+        "latency_ms": 0.023263040056917816,
+        "throughput": 42986.64308505226,
+        "memory_mb": 0.0,
+        "passed": true,
+        "details": {
+          "space": "SparseClSpace(32,8)",
+          "state_count": 10518300,
+          "accuracy": 1.0,
+          "correct": 100,
+          "total": 100
+        }
+      },
+      {
+        "name": "throughput_10k",
+        "score": 1.0,
+        "latency_ms": 0.005401846501627006,
+        "throughput": 185121.88372972197,
+        "memory_mb": 0.0,
+        "passed": true,
+        "details": {
+          "total_vectors": 2000,
+          "valid_count": 2000,
+          "elapsed_sec": 0.010803693003254011,
+          "throughput_ops_sec": 185121.88372972197,
+          "target_ops_sec": 5000
+        }
+      },
+      {
+        "name": "validation_latency",
+        "score": 1.0,
+        "latency_ms": 0.09514999692328274,
+        "throughput": 40810.06181778502,
+        "memory_mb": 0.0,
+        "passed": true,
+        "details": {
+          "samples": 1000,
+          "avg_latency_ms": 0.02450376097112894,
+          "p50_latency_ms": 0.0204299867618829,
+          "p95_latency_ms": 0.04859900218434632,
+          "p99_latency_ms": 0.09514999692328274,
+          "min_latency_ms": 0.018574006389826536,
+          "max_latency_ms": 0.2031860058195889
+        }
+      }
+    ]
+  }
 }

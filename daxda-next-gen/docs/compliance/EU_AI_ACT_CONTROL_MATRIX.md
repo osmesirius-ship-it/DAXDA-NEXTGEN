@@ -376,3 +376,17 @@ INDEPENDENT REPLAY (Bit-exact re-execution verification)
 REGULATORY ASSESSMENT (Provider / Deployer / Notified Body)
 ```
 
+---
+
+## Appendix A. Proposed Long-Horizon Objective (Non-Normative)
+
+**Objective:** Strengthen trustworthy geometric reasoning and AI containment over the long term, while building a resilient and competitive security posture for DAXDA. This is a strategic aspiration, not a claim of current capability, market leadership, or regulatory compliance, and it does not modify the frozen baseline architecture above.
+
+**Daily horizon scan:** Review publicly available geometric-reasoning research, benchmarks, standards, safety findings, and relevant market developments. Record source, publication date, relevance, uncertainty, and reviewer; distinguish independently verified results from claims made by others. Use findings to inform human-reviewed research priorities and defensive security improvements.
+
+**Authority and safety boundaries:**
+- Scans are informational; they do not automatically ingest external content into production, change policies, or alter the production authorization gate.
+- Research findings remain non-authoritative until evaluated through documented testing, review, and release/change control.
+- Security work is defensive and authorized; do not use scans to target people, collect sensitive personal data, or enable unauthorized access.
+- Describe competitive position and security outcomes only with current, independently supportable evidence; do not assert “dominance” as an achieved fact.
+

@@ -59,21 +59,35 @@ class AnalogMissionType(str, Enum):
 
 
 class CrewStationRole(str, Enum):
-    """Crew roles for analog habitat and ground support stations."""
+    """Crew roles for analog habitat, ground support, and V6 enclave governance stations."""
     COMMANDER = "COMMANDER"                     # Executive mission authority, operational triage
     SYSTEMS_ENGINEER = "SYSTEMS_ENGINEER"       # ECLSS, habitat power, thermal & structural loops
     SCIENCE_OFFICER = "SCIENCE_OFFICER"         # Geology, biology, EVA experiments, atmospheric analysis
     MEDICAL_OFFICER = "MEDICAL_OFFICER"         # Crew health, NASA-STD-3001 vitals & psychological telemetry
     MISSION_CONTROL_HOUSTON = "FLIGHT_CONTROL"  # Earth MCC (Houston Flight Director, CAPCOM, Surgeon)
     OI_SHADOW_OBSERVER = "OI_SHADOW_OBSERVER"   # Epistemic dissenter & minority-evidence preservation agent
+    QUALIFICATION_BOARD = "QUALIFICATION_BOARD" # Academic / commissioning MP & A_vec evaluator (ENCLAVE_QUAL)
+    HONEST_BROKER = "HONEST_BROKER"             # Independent IRB research pseudonymizer (ENCLAVE_RES)
+    SECURITY_TEVV_LIAISON = "SECURITY_TEVV"     # Cleared NIST SP 800-171 CUI / MOD-02 auditor (ENCLAVE_SEC)
+
+
+class DataEnclave(str, Enum):
+    """V6 Four-Enclave Cryptographic Data Governance Architecture."""
+    ENCLAVE_CARE = "ENCLAVE_CARE"  # HIPAA / NASA-STD-3001 Vol. 1 Clinical Care
+    ENCLAVE_QUAL = "ENCLAVE_QUAL"  # FERPA / Privacy Act SORN Mastery & 4-Vector A_vec
+    ENCLAVE_RES = "ENCLAVE_RES"    # 14 CFR 1230 / 45 CFR 46 / GINA Honest-Broker Research
+    ENCLAVE_SEC = "ENCLAVE_SEC"    # NIST SP 800-171 CUI / ITAR Contested-Domain Security
 
 
 class DataSensitivity(str, Enum):
-    """Data classification categories ensuring statutory medical and privacy firewalls."""
-    OPERATIONAL_TELEMETRY = "OPERATIONAL_TELEMETRY"  # Life support, power, atmosphere, non-clinical systems
-    MISSION_DIRECTIVE = "MISSION_DIRECTIVE"          # Flight rules, schedules, EVA task orders
-    SCIENTIFIC_SURVEY = "SCIENTIFIC_SURVEY"          # Geological assays, biological cultures, environmental scans
-    CLINICAL_RESTRICTED = "CLINICAL_RESTRICTED"      # NASA-STD-3001 vitals, psychometric ratings, medical consults
+    """Data classification categories ensuring statutory medical, research, qualification, and CUI firewalls."""
+    OPERATIONAL_TELEMETRY = "OPERATIONAL_TELEMETRY"      # Life support, power, atmosphere, non-clinical systems
+    MISSION_DIRECTIVE = "MISSION_DIRECTIVE"              # Flight rules, schedules, EVA task orders
+    SCIENTIFIC_SURVEY = "SCIENTIFIC_SURVEY"              # Geological assays, biological cultures, environmental scans
+    CLINICAL_RESTRICTED = "CLINICAL_RESTRICTED"          # ENCLAVE_CARE: NASA-STD-3001 vitals, clinical consults
+    QUALIFICATION_RECORD = "QUALIFICATION_RECORD"        # ENCLAVE_QUAL: Earned MP & 4-Vector A_vec task records
+    RESEARCH_PSEUDONYMOUS = "RESEARCH_PSEUDONYMOUS"      # ENCLAVE_RES: Voluntary IRB studies via Honest Broker
+    CUI_SECURITY_RESTRICTED = "CUI_SECURITY_RESTRICTED"  # ENCLAVE_SEC: Crew vulnerability & MOD-02 exploit traces
 
 
 class GateDisposition(str, Enum):
@@ -304,7 +318,25 @@ class ClinicalMedicalFirewall:
         """
         Evaluates whether an entity possesses lawful authority to inspect a specific data stream.
         """
-        # Non-clinical data is openly accessible within habitat and flight control
+        # Research pseudonymous data is strictly quarantined to Honest Broker
+        if data_sensitivity == DataSensitivity.RESEARCH_PSEUDONYMOUS:
+            if requestor_role == CrewStationRole.HONEST_BROKER:
+                return True, "ACCESS_GRANTED_ENCLAVE_RES_HONEST_BROKER"
+            return False, (
+                f"403 DENIED_FIREWALL_BREACH: Role '{requestor_role.value}' attempted unauthorized inspection of "
+                f"ENCLAVE_RES (RESEARCH_PSEUDONYMOUS). Violates 14 C.F.R. § 1230 / 45 C.F.R. § 46 Honest-Broker Firewall."
+            )
+
+        # CUI security / crew vulnerability telemetry is strictly quarantined to Security TEVV Liaison
+        if data_sensitivity == DataSensitivity.CUI_SECURITY_RESTRICTED:
+            if requestor_role == CrewStationRole.SECURITY_TEVV_LIAISON:
+                return True, "ACCESS_GRANTED_ENCLAVE_SEC_CUI_VERIFIED"
+            return False, (
+                f"403 DENIED_FIREWALL_BREACH: Role '{requestor_role.value}' attempted unauthorized inspection of "
+                f"ENCLAVE_SEC (CUI_SECURITY_RESTRICTED). Violates NIST SP 800-171 compartment rules."
+            )
+
+        # Non-clinical operational / qualification data
         if data_sensitivity != DataSensitivity.CLINICAL_RESTRICTED:
             return True, "ACCESS_GRANTED_OPERATIONAL"
 
@@ -337,6 +369,185 @@ class ClinicalMedicalFirewall:
             "fatigue_mitigation_required": fatigue_flag,
             "sanitized_notice": "Raw physiological vitals scrubbed under NASA-STD-3001 Clinical Firewall."
         }
+
+
+class FourEnclaveHonestBroker:
+    """
+    V6 Four-Enclave Data Governance & Independent Honest-Broker Engine.
+    Enforces hard cryptographic and role boundaries across:
+      1. ENCLAVE_CARE (HIPAA / NASA-STD-3001 Vol. 1 Clinical Care)
+      2. ENCLAVE_QUAL (FERPA / Privacy Act SORN Mastery & 4-Vector A_vec; GINA & unvalidated composite ban)
+      3. ENCLAVE_RES  (14 CFR 1230 / 45 CFR 46 Voluntary IRB Research via rotating pseudonymous tokens;
+                       zero opt-out/withdrawal visibility to ENCLAVE_QUAL; 90-day raw purge; k >= 5 cell suppression)
+      4. ENCLAVE_SEC  (NIST SP 800-171 CUI / ITAR Crew Vulnerability & MOD-02 Exploit Traces)
+    """
+
+    FORBIDDEN_QUAL_KEYS = {
+        "composite_adaptability_score",
+        "adaptability_iq",
+        "genetic_profile",
+        "omics_panel",
+        "family_lineage",
+        "research_consent_status",
+        "withdrew_from_research",
+    }
+
+    ENCLAVE_READ_ROLES: Dict[DataEnclave, Set[CrewStationRole]] = {
+        DataEnclave.ENCLAVE_CARE: {CrewStationRole.MEDICAL_OFFICER, CrewStationRole.MISSION_CONTROL_HOUSTON},
+        DataEnclave.ENCLAVE_QUAL: {CrewStationRole.QUALIFICATION_BOARD, CrewStationRole.COMMANDER},
+        DataEnclave.ENCLAVE_RES: {CrewStationRole.HONEST_BROKER},
+        DataEnclave.ENCLAVE_SEC: {CrewStationRole.SECURITY_TEVV_LIAISON},
+    }
+
+    def __init__(self, k_anonymity_floor: int = 5, raw_retention_days: int = 90):
+        self.k_anonymity_floor = max(2, k_anonymity_floor)
+        self.raw_retention_days = max(1, raw_retention_days)
+        self._broker_secret = os.urandom(32)
+        self._epoch_nonce = uuid.uuid4().hex
+        self._care_store: Dict[str, List[Dict[str, Any]]] = {}
+        self._qual_store: Dict[str, Dict[str, Any]] = {}
+        self._res_consent_map: Dict[str, str] = {}  # cadet_id -> active RES-TOKEN (private to broker)
+        self._res_vault: Dict[str, List[Dict[str, Any]]] = {}  # RES-TOKEN -> records
+        self._sec_vault: List[Dict[str, Any]] = []
+
+    def check_enclave_access(self, requestor_role: CrewStationRole, enclave: DataEnclave) -> Tuple[bool, str]:
+        allowed = self.ENCLAVE_READ_ROLES.get(enclave, set())
+        if requestor_role in allowed:
+            return True, f"ACCESS_GRANTED_{enclave.value}"
+        return False, (
+            f"403 DENIED_FIREWALL_BREACH: Role '{requestor_role.value}' barred from '{enclave.value}' "
+            f"(Care != Research != Qualification != CUI Security)."
+        )
+
+    def record_qualification_vector(
+        self,
+        cadet_id: str,
+        m_mp: int,
+        delta_transfer: float,
+        tau_recovery_sec: float,
+        c_brier: float,
+        extra_metadata: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Writes a cadet's 4-component operational vector A_vec into ENCLAVE_QUAL while rejecting
+        any unvalidated composite adaptability scalar, GINA genetic field, or research-consent leak.
+        """
+        meta = dict(extra_metadata or {})
+        forbidden_present = self.FORBIDDEN_QUAL_KEYS.intersection(meta.keys())
+        if forbidden_present:
+            raise ValueError(
+                f"QUAL_GOVERNANCE_VIOLATION: Forbidden unvalidated/GINA/consent keys {sorted(forbidden_present)} "
+                f"rejected by ENCLAVE_QUAL."
+            )
+        rec = {
+            "cadet_id": cadet_id,
+            "a_vec": {
+                "M_mp": int(m_mp),
+                "delta_transfer": float(delta_transfer),
+                "tau_recovery_sec": float(tau_recovery_sec),
+                "C_brier": float(c_brier),
+            },
+            "metadata": meta,
+            "updated_utc": datetime.now(timezone.utc).isoformat(),
+        }
+        self._qual_store[cadet_id] = rec
+        return rec
+
+    def get_qualification_record(self, requestor_role: CrewStationRole, cadet_id: str) -> Dict[str, Any]:
+        ok, reason = self.check_enclave_access(requestor_role, DataEnclave.ENCLAVE_QUAL)
+        if not ok:
+            raise PermissionError(reason)
+        return dict(self._qual_store.get(cadet_id, {}))
+
+    def enroll_voluntary_research(self, cadet_id: str) -> str:
+        """Issues a rotating pseudonymous Honest-Broker token (RES-TOKEN-XXXXXXXX) with zero ENCLAVE_QUAL write."""
+        digest = hmac.new(
+            self._broker_secret,
+            f"{cadet_id}:{self._epoch_nonce}".encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:12].upper()
+        token = f"RES-TOKEN-{digest}"
+        self._res_consent_map[cadet_id] = token
+        self._res_vault.setdefault(token, [])
+        return token
+
+    def ingest_research_observation(
+        self,
+        cadet_id: str,
+        study_arm: str,
+        feature_summary: Dict[str, Any],
+        raw_waveform: Optional[List[float]] = None,
+        age_days: int = 0,
+    ) -> str:
+        if cadet_id not in self._res_consent_map:
+            raise PermissionError("CONSENT_REQUIRED: Participant has not opted into ENCLAVE_RES.")
+        token = self._res_consent_map[cadet_id]
+        entry = {
+            "pseudonym_token": token,
+            "study_arm": study_arm,
+            "feature_summary": dict(feature_summary),
+            "raw_waveform": list(raw_waveform) if raw_waveform is not None else None,
+            "age_days": int(age_days),
+        }
+        self._res_vault[token].append(entry)
+        return token
+
+    def withdraw_voluntary_research(self, cadet_id: str, purge_existing: bool = True) -> None:
+        """
+        Penalty-free withdrawal under 14 CFR 1230 / 45 CFR 46: revokes active pseudonym mapping
+        and emits zero notification or metadata to ENCLAVE_QUAL.
+        """
+        token = self._res_consent_map.pop(cadet_id, None)
+        if token and purge_existing:
+            self._res_vault.pop(token, None)
+
+    def query_research_consent_status(self, requestor_role: CrewStationRole, cadet_id: str) -> str:
+        """
+        Technically enforces zero career penalty: Qualification Boards and Command receive an
+        immediate 403 DENIED_FIREWALL_BREACH if they attempt to check whether a cadet opted in or withdrew.
+        """
+        ok, reason = self.check_enclave_access(requestor_role, DataEnclave.ENCLAVE_RES)
+        if not ok:
+            raise PermissionError(reason)
+        return "OPTED_IN" if cadet_id in self._res_consent_map else "NOT_ENROLLED_OR_WITHDRAWN"
+
+    def enforce_raw_waveform_retention(self) -> int:
+        """Purges raw exploratory waveforms older than raw_retention_days (default 90 days), keeping audited summaries."""
+        purged = 0
+        for records in self._res_vault.values():
+            for rec in records:
+                if rec.get("raw_waveform") is not None and rec.get("age_days", 0) >= self.raw_retention_days:
+                    rec["raw_waveform"] = None
+                    purged += 1
+        return purged
+
+    def export_k_anonymous_cohort_counts(self, requestor_role: CrewStationRole) -> Dict[str, Any]:
+        """Exports study-arm participant counts with small-cell suppression (k >= 5) for N=32 cohorts."""
+        ok, reason = self.check_enclave_access(requestor_role, DataEnclave.ENCLAVE_RES)
+        if not ok:
+            raise PermissionError(reason)
+        arm_tokens: Dict[str, Set[str]] = {}
+        for token, records in self._res_vault.items():
+            for rec in records:
+                arm = rec["study_arm"]
+                arm_tokens.setdefault(arm, set()).add(token)
+        out: Dict[str, Any] = {}
+        for arm, toks in arm_tokens.items():
+            n = len(toks)
+            out[arm] = n if n >= self.k_anonymity_floor else f"SUPPRESSED_K_LT_{self.k_anonymity_floor}"
+        return out
+
+    def record_cui_security_trace(self, requestor_role: CrewStationRole, trace: Dict[str, Any]) -> None:
+        ok, reason = self.check_enclave_access(requestor_role, DataEnclave.ENCLAVE_SEC)
+        if not ok:
+            raise PermissionError(reason)
+        self._sec_vault.append({"trace": dict(trace), "logged_utc": datetime.now(timezone.utc).isoformat()})
+
+    def read_cui_security_traces(self, requestor_role: CrewStationRole) -> List[Dict[str, Any]]:
+        ok, reason = self.check_enclave_access(requestor_role, DataEnclave.ENCLAVE_SEC)
+        if not ok:
+            raise PermissionError(reason)
+        return list(self._sec_vault)
 
 
 # ---------------------------------------------------------------------------
@@ -503,6 +714,7 @@ class NASAAnalogClientSession:
             enable_solar_conjunction=enable_solar_conjunction
         )
         self.firewall = ClinicalMedicalFirewall()
+        self.enclave_broker = FourEnclaveHonestBroker()
         self.epistemic_engine = EpistemicDeliberationEngine()
         self.pep_gate = AnalogPEPActionGate()
 
@@ -611,6 +823,12 @@ class NASAAnalogClientSession:
                 "base_delay_seconds": self.comms_buffer.base_delay_seconds,
                 "time_compression_factor": self.comms_buffer.time_compression_factor,
                 "total_messages_logged": len(self.comms_buffer.delivered_archive) + len(self.comms_buffer.transit_queue)
+            },
+            "data_governance_architecture": {
+                "version": "USSA_V6_FOUR_ENCLAVE_HONEST_BROKER",
+                "enclaves": [e.value for e in DataEnclave],
+                "k_anonymity_floor": self.enclave_broker.k_anonymity_floor,
+                "raw_waveform_retention_days": self.enclave_broker.raw_retention_days,
             },
             "deliberation_incidents": {
                 inc_id: self.epistemic_engine.get_deliberation_summary(inc_id)

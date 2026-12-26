@@ -124,10 +124,10 @@ def cmd_status(args):
     # 3. Space Academy Curriculum
     curr_path = DOCS_DIR / "proposals" / "DAXDA_USSA_EO14423_CURRICULUM_PROPOSAL_MASTER.md"
     if curr_path.exists():
-        print(f"\n  {BOLD}🎓  US Space Academy Point-Based Curriculum (EO 14423):{RESET} {GREEN}READY{RESET}")
-        print(f"     • Degree Tracks: {CYAN}1,800 MP Bachelor of Science / 900 MP Master of Science{RESET}")
-        print(f"     • Core Modules: {CYAN}USSA-100 through USSA-403 (14 Master Courses with Hands-On Labs){RESET}")
-        print(f"     • Verification: {GREEN}TEVV Matrix & APST/APEP Staged Transition Pathways{RESET}")
+        print(f"\n  {BOLD}🎓  US Space Academy Point-Based Curriculum (EO 14423 · MASTER-V6):{RESET} {GREEN}READY{RESET}")
+        print(f"     • Degree & Trades Tracks: {CYAN}1,800 MP B.S. / 900 MP M.S. / 900 MP USSA-TRD Skilled Trades{RESET}")
+        print(f"     • Core & Specialization Modules: {CYAN}15 Core Courses (USSA-100..403 incl. USSA-104) + ADV-01..07{RESET}")
+        print(f"     • V6 Architecture: {GREEN}AMTS Mentor Firewall · 4-Vector A_vec · AB/BA Nodes · 4-Enclave Broker · LMM SAP · Stage 0-4 Habitats{RESET}")
 
     # 4. Mathematical Verification
     duvast_path = ROOT_WORKSPACE / "DUVAST_01" / "run_duvast.py"
@@ -195,48 +195,51 @@ def cmd_curriculum(args):
         return 1
 
     courses = [
-        {"code": "USSA-100", "year": 1, "mp": 100, "title": "Unified Theory of Space Travel & Communication (UTSTAC - Nicole Bess)",
-         "desc": "Theoretical foundation and origin of DAXDA.IA created by Nicole Bess. Relativistic deep-space latency (0–22 min), causal light-cone boundaries, observation-actuation decoupling, and 16-layer fail-closed containment.",
-         "lab": "Cadets simulate an interplanetary store-and-forward relay across relativistic time delays (Earth-Moon-Mars), implementing Bess UTSTAC invariant rules to maintain causal determinism and enforce fail-closed actuation lockout under signal degradation."},
+        {"code": "USSA-100", "year": 1, "mp": 100, "title": "Unified Theory of Space Travel & Communication (UTSTAC Part I - Nicole Bess)",
+         "desc": "Relativistic deep-space latency (0–22 min), causal light-cone boundaries, observation-actuation decoupling, persistent Waypoint decay W(t), and 16-layer fail-closed containment (Ohio Glenn/AFIT Spoke).",
+         "lab": "Cadets simulate an interplanetary store-and-forward relay across Earth-Moon-Mars light lag, verifying causal DAG consistency and decaying Waypoint trust floors."},
+        {"code": "USSA-104", "year": 1, "mp": 100, "title": "Unified Theory of Space Navigation & Resonance Mechanics (UTSTAC Part II - Nicole Bess)",
+         "desc": "Coherent multi-receiver wave phase-locking (NCI/CPC), inverse-square 1/d^2 link-budget alignment (FAF), and risk/uncertainty-penalized navigation decisions D(a,t) (Ohio Glenn/AFIT Spoke).",
+         "lab": "Cadets tune phased-array optical/RF receivers across Lunar, Mars, and Docking scenarios and score trajectories by subtracting risk and uncertainty penalties."},
         {"code": "USSA-101", "year": 1, "mp": 100, "title": "Ontological Grounding & Latent Removal (Hartman ISR)",
          "desc": "Anchoring operational telemetry to irreducible ground invariant SR0 = (s0, D, C). Strips floating signifiers and guarantees zero hallucinated telemetry.",
          "lab": "Cadets configure live telemetry ingestors and run daxda_guard/scanner.py against poisoned feeds to isolate ungrounded latent tokens."},
         {"code": "USSA-102", "year": 1, "mp": 150, "title": "Mission AI Security Practicum (MOD-E1..E5)",
-         "desc": "Defending autonomous agent runtimes against prompt injections, AST escapes, and dimensional unit mismatches (preventing Mars Climate Orbiter disasters).",
+         "desc": "Defending autonomous agent runtimes against prompt injections, AST escapes, and dimensional unit mismatches (Colorado Springs USAFA/USSF Spoke).",
          "lab": "Cadets inject adversarial polyglot payloads into agent toolchains, verify AST sandbox containment, and enforce SI DimensionVectors."},
-        {"code": "USSA-103", "year": 1, "mp": 150, "title": "Recursive Specification & Verification Architecture (MOD-00)",
-         "desc": "Translating natural language mission requirements into executable, machine-verifiable operational invariant contracts.",
-         "lab": "Cadets build automated verification test harnesses and assert cryptographic SHA-256 state transitions before system deployment."},
+        {"code": "USSA-103", "year": 1, "mp": 150, "title": "Recursive Specification & Verification Architecture (MOD-00 · AMTS Gate 1)",
+         "desc": "Translating natural-language mission requirements into machine-verifiable invariant contracts + AMTS Gate 1 Locked H_dev Trajectory Review.",
+         "lab": "Cadets build automated verification test harnesses, assert SHA-256 state transitions, and lock their Year-1 AMTS Developmental Hypothesis Card."},
         {"code": "USSA-201", "year": 2, "mp": 200, "title": "Clifford Geometric Governance (MOD-01)",
          "desc": "Mapping non-commutative attitude dynamics and multi-spacecraft kinematics onto Cl(7,0) and Cl(16,4) geometric rotor algebras.",
          "lab": "Cadets program 128-blade rotor transformations with numerical drift bounded below 1e-14, ensuring gimbal-lock-free attitude control."},
-        {"code": "USSA-202", "year": 2, "mp": 150, "title": "Anomalous Containment & 100-Scenario Escape Defense (MOD-02)",
-         "desc": "Hands-on mastery of 10 anomalous AI failure modes across 100 live-fire cyber-physical attack scenarios.",
-         "lab": "Cadets manage simulated Layer-8 hardware interlocks, executing 300s incident correlations and surviving 1,000,000+ fail-closed cycles."},
+        {"code": "USSA-202", "year": 2, "mp": 150, "title": "Anomalous Containment & 100-Scenario Escape Defense (MOD-02 · AMTS Gate 2)",
+         "desc": "Hands-on mastery of 10 anomalous AI failure modes across 100 live-fire cyber-physical attack scenarios + AMTS Gate 2 Stress Trajectory Review.",
+         "lab": "Cadets manage simulated Layer-8 hardware interlocks, executing 300s incident correlations under blinded evaluator scoring."},
         {"code": "USSA-203", "year": 2, "mp": 100, "title": "Pre-Compilation Matter Governance & Hardware Interlocks (MOD-08A)",
-         "desc": "Auditing digital-twin micromachine blueprints for physical safety, laser/ultrasonic containment, and Ed25519 FABRICATE token issuance.",
-         "lab": "Cadets inspect additive manufacturing G-code for thermal and resonant runaway vectors, asserting hardware safety before fabrication."},
+         "desc": "Auditing digital-twin micromachine blueprints for SI-unit closure, ANSI Z136.1 laser/OSHA ultrasonic safety, and Ed25519 FABRICATE tokens (Huntsville/KSC).",
+         "lab": "Cadets inspect digital designs with daxda_matter_compiler_gate.py, asserting hardware interlock bounds prior to fabrication."},
         {"code": "USSA-301", "year": 3, "mp": 200, "title": "DA13 Distributed GPU Validation Grid (MOD-03)",
-         "desc": "Heterogeneous multi-node compute scheduling with Byzantine fault tolerance and cryptographic proof-of-execution receipts.",
+         "desc": "Heterogeneous multi-node compute scheduling with Byzantine fault tolerance and sub-millisecond failover (Huntsville MSFC/Redstone Spoke).",
          "lab": "Cadets coordinate distributed cluster telemetry across disconnected compute nodes, isolating Sybil workers with consensus voting."},
         {"code": "USSA-302", "year": 3, "mp": 175, "title": "Deep-Space Asynchronous Causality (MOD-04)",
-         "desc": "Managing decentralized, causal-consistent state replication under 0 to 22 minute asymmetric light delays and solar conjunction blackouts.",
-         "lab": "Cadets simulate Earth-Mars communication windows, configuring store-and-forward buffers and prospective hypothesis locks."},
-        {"code": "USSA-303", "year": 3, "mp": 150, "title": "Cognitive Security & MMPIBench Auditing (MOD-05)",
-         "desc": "Auditing autonomous decision architectures for psychological integrity, cognitive drift, and adversarial deception resistance.",
-         "lab": "Cadets execute adversarial cognitive stress batteries against autonomous co-pilots, verifying uncompromised reasoning."},
-        {"code": "USSA-304", "year": 3, "mp": 125, "title": "Carbon Arbitrage & On-Demand Habitat Fabrication (MOD-06)",
-         "desc": "In-situ resource utilization (ISRU) governance, closed-loop life support balancing, and autonomous structural 3D printing.",
-         "lab": "Cadets balance oxygen-carbon cycles under catastrophic seal breaches using invariant matter-accounting algorithms."},
-        {"code": "USSA-401", "year": 4, "mp": 125, "title": "Austere Ops, Biomedical MEMS Logistics & NASA-STD-3001 (MOD-07A)",
-         "desc": "Zero-trust clinical medical firewalls separating research, care, and crew flight qualification during extended analog isolation.",
-         "lab": "Cadets test fail-closed clinical barriers, preventing flight surgeons from leaking private biometric records to flight evaluators."},
-        {"code": "USSA-402", "year": 4, "mp": 125, "title": "OI v2.2 Blackout Drills & Volumetric Displays (MOD-07B)",
-         "desc": "Operating during total terrestrial loss-of-signal (LOS) using local holographic and haptic situational awareness feeds.",
-         "lab": "Cadets command an isolated lunar habitat module through a 48-hour continuous communications blackout using local OI consensus."},
-        {"code": "USSA-403", "year": 4, "mp": 150, "title": "Tier-2 Specialization Capstone & T0-T7 Qualification",
-         "desc": "High-stakes multi-system defense capstone certifying cadets across all T0 through T7 operational readiness gates.",
-         "lab": "Cadets defend a full-scale orbital infrastructure simulation against simultaneous cyber, physical, and communication attacks."}
+         "desc": "Managing decentralized, causal-consistent state replication under 3 to 22 minute asymmetric light delays and solar conjunction blackouts (Node B Field).",
+         "lab": "Cadets reconstruct scrambled Mars-relay timelines, catch light-cone clock drift, and log honest dual hypotheses across blackout gaps."},
+        {"code": "USSA-303", "year": 3, "mp": 150, "title": "Cognitive Security, Brier & Cluster-Adjusted Experimental Design (MOD-05 · AMTS Gate 3A)",
+         "desc": "Auditing AI agents for sycophancy/drift while applying cluster-adjusted mixed-effects (LMM/ICC) statistics and Murphy Brier forecast decomposition.",
+         "lab": "Cadets run authority-pressure & unplugged-sensor audits and verify intra-crew ICC design effects (N=32 / 8 crews x 12 scenarios)."},
+        {"code": "USSA-304", "year": 3, "mp": 125, "title": "Carbon Arbitrage, Closed-Loop Habitats & Stage-2 Modular Skids (MOD-06 · AMTS Gate 3B)",
+         "desc": "Quantitative closed-loop water, O2, and solar microgrid modeling paired with Stage-2 relocatable ISO 'Habitat-in-a-Box' skids ($0 ground-up build).",
+         "lab": "Cadets balance habitat resource budgets and dust-storm load-shedding plans alongside USSA-TRD skilled-trades interfaces."},
+        {"code": "USSA-401", "year": 4, "mp": 125, "title": "Austere Ops, NASA-STD-3001 & 4-Enclave Honest-Broker Data Governance (MOD-07A)",
+         "desc": "Cryptographic 4-Enclave separation (ENCLAVE_CARE, ENCLAVE_QUAL, ENCLAVE_RES rotating pseudonyms, ENCLAVE_SEC CUI) at Houston JSC Node A.",
+         "lab": "Cadets run scarce-supply triage and verify 403 firewall blocks proving voluntary research withdrawal is invisible to qualification boards."},
+        {"code": "USSA-402", "year": 4, "mp": 125, "title": "OI v2.2 Blackout Drills, Williams AB/BA Crossover & Volumetric Displays (MOD-07B)",
+         "desc": "Delayed-support habitat command drills across counterbalanced Node A (JSC HERA/CHAPEA) & Node B (Field) with H1 locking and OI-SHADOW dissent.",
+         "lab": "Cadets command an isolated habitat module through a 22-min blackout, preserving 3-to-1 minority hazard warnings and scoring Brier calibration."},
+        {"code": "USSA-403", "year": 4, "mp": 150, "title": "Tier-2 Specialization Capstone (ADV-01..07), 4-Vector A_vec Transfer & AMTS Gate 4",
+         "desc": "Specialization capstone (incl. ADV-06 Matter/Haptics & ADV-07 Spaceflight Medical Research) evaluated on 4-Vector A_vec with zero composite scalar gates.",
+         "lab": "Cadets transfer their specialization system into an unseen contrasting analog scenario and complete AMTS Gate 4 Mentor/Investigator transition."}
     ]
 
     selected_year = args.year

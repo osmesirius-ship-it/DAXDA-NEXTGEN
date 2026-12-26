@@ -1,0 +1,1196 @@
+{
+  "engine": "DAXDA Cl(16,4) Deep-Space Travel & Communication Architecture Audit (DAXDA-DSC v2 \u2014 Physically Bounded)",
+  "clifford_signature": "Cl(16,4) [2^20 = 1,048,576 blades; C(16,4) = 1,820 HyperValidator configs]",
+  "execution_time_s": 2.7244,
+  "positive_axes_16": [
+    "e1:Spectral_Bandwidth_Capacity",
+    "e2:Beam_Directivity_Diffraction_Gain",
+    "e3:Photon_Efficiency_Bits_Per_Photon",
+    "e4:Free_Space_Range_Scalability",
+    "e5:Delay_Tolerant_Autonomy",
+    "e6:Semantic_MDL_Compression_Gain",
+    "e7:Pointing_Acquisition_Tracking_Resilience",
+    "e8:Weather_And_Solar_Conjunction_Immunity",
+    "e9:SWaP_Mass_Power_Efficiency",
+    "e10:Error_Correction_Shannon_Proximity",
+    "e11:Multi_Hop_Relay_Extensibility",
+    "e12:Cryptographic_And_Jam_Resilience",
+    "e13:Doppler_And_Relativistic_Shift_Tolerance",
+    "e14:Navigation_And_Ranging_Dual_Use",
+    "e15:Hardware_TRL_Deployability",
+    "e16:Interstellar_Scaling_Ceiling"
+  ],
+  "negative_obstruction_axes_4": [
+    "e17:Relativistic_Causality_And_No_Comm_Violation",
+    "e18:Inverse_Square_Path_Loss_And_Diffraction_Wall",
+    "e19:Quantum_Shot_And_Thermal_Noise_Floor",
+    "e20:Pointing_Jitter_SWaP_And_Occultation_Barrier"
+  ],
+  "physical_bounds_specification": {
+    "gordon_holevo_formula": "C_Holevo = M_WDM * [(n_bar + 1) log2(n_bar + 1) - n_bar log2(n_bar)], n_bar = R_ph / M_WDM",
+    "critical_handshake_delay_formula": "tau_c = sigma_obs^2 * ln(sigma_raw / sigma_obs) / v_drift",
+    "optimal_anchor_renewal_formula": "T* = max(4, round(sqrt(2 * B_anchor / (epsilon * S * H_0))))",
+    "erasure_rate": 0.02,
+    "mdl_shannon_ceiling_gain": 2.7695,
+    "analytical_invariant_delta_mdl_gain": 2.4066,
+    "critical_handshake_delay_ergodic_s": 368.41,
+    "critical_handshake_delay_quiescent_s": 3978.87,
+    "environment": {
+      "n_channels": 16,
+      "samples_per_frame": 32,
+      "quant_delta": 0.001,
+      "sigma_obs": 0.012,
+      "sigma_raw": 12.0,
+      "drift_var_per_s": 2.5e-07,
+      "jump_rate_per_s": 2e-05,
+      "jump_std": 0.35,
+      "param_quant_step": 0.0001
+    }
+  },
+  "physical_verification_gate": {
+    "subject": "DAXDA-DSC v2 Physically Bounded Deep-Space Link Engine",
+    "verdict": "MACHINE_VERIFIED_CONSISTENT",
+    "all_passed": true,
+    "passed_count": 23,
+    "total_count": 23,
+    "checks": [
+      {
+        "gate_id": "DSC-DIM-PHOTON-RATE",
+        "passed": true,
+        "summary": "PASS: Diffraction received photon rate R_ph == Frequency [s^-1] ([T]^-1)",
+        "details": {
+          "lhs_name": "Diffraction received photon rate R_ph",
+          "lhs_dim": "[T]^-1",
+          "rhs_name": "Frequency [s^-1]",
+          "rhs_dim": "[T]^-1",
+          "residual_ratio": "1 (dimensionless)"
+        }
+      },
+      {
+        "gate_id": "DSC-DIM-TAU-CRIT",
+        "passed": true,
+        "summary": "PASS: Critical MDL handshake delay tau_c == Time [s] ([T]^1)",
+        "details": {
+          "lhs_name": "Critical MDL handshake delay tau_c",
+          "lhs_dim": "[T]^1",
+          "rhs_name": "Time [s]",
+          "rhs_dim": "[T]^1",
+          "residual_ratio": "1 (dimensionless)"
+        }
+      },
+      {
+        "gate_id": "DSC-HOLEVO-M0-LUNAR",
+        "passed": true,
+        "summary": "PASS: Link obeys relativistic causality (delay >= 1.28s) and Holevo capacity (6.64e+11 <= 7.81e+11 bps).",
+        "details": {
+          "distance_m": 384400000.0,
+          "min_light_time_s": 1.2822203819416964,
+          "tx_to_rx_delay_s": 1.2822203819416964,
+          "claimed_physical_bps": 663853948356.529,
+          "holevo_capacity_bps": 781004645125.3282
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M0-LUNAR-Naive",
+        "passed": true,
+        "summary": "PASS: MDL code length (91.181 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.164 b).",
+        "details": {
+          "empirical_bits_per_sample": 91.1811,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.051,
+          "theoretical_cross_entropy_bits": 90.1639
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M0-LUNAR-UnverifiedDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (94.291 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.646 b).",
+        "details": {
+          "empirical_bits_per_sample": 94.2907,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.5327,
+          "theoretical_cross_entropy_bits": 90.6456
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M0-LUNAR-InvariantDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (97.680 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.610 b).",
+        "details": {
+          "empirical_bits_per_sample": 97.6798,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.4967,
+          "theoretical_cross_entropy_bits": 90.6096
+        }
+      },
+      {
+        "gate_id": "DSC-HOLEVO-M1-MARS",
+        "passed": true,
+        "summary": "PASS: Link obeys relativistic causality (delay >= 748.51s) and Holevo capacity (3.11e+08 <= 1.16e+09 bps).",
+        "details": {
+          "distance_m": 224396806050.0,
+          "min_light_time_s": 748.5071757542346,
+          "tx_to_rx_delay_s": 748.5071757542346,
+          "claimed_physical_bps": 310833644.3782788,
+          "holevo_capacity_bps": 1159652236.6414056
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M1-MARS-Naive",
+        "passed": true,
+        "summary": "PASS: MDL code length (516.690 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 515.477 b).",
+        "details": {
+          "empirical_bits_per_sample": 516.6903,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 425.3645,
+          "theoretical_cross_entropy_bits": 515.4774
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M1-MARS-UnverifiedDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (94.291 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.646 b).",
+        "details": {
+          "empirical_bits_per_sample": 94.2907,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.5327,
+          "theoretical_cross_entropy_bits": 90.6456
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M1-MARS-InvariantDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (97.680 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.610 b).",
+        "details": {
+          "empirical_bits_per_sample": 97.6798,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.4967,
+          "theoretical_cross_entropy_bits": 90.6096
+        }
+      },
+      {
+        "gate_id": "DSC-HOLEVO-M2-EUROPA",
+        "passed": true,
+        "summary": "PASS: Link obeys relativistic causality (delay >= 2594.82s) and Holevo capacity (6.62e+08 <= 1.77e+09 bps).",
+        "details": {
+          "distance_m": 777908927640.0,
+          "min_light_time_s": 2594.8248759480134,
+          "tx_to_rx_delay_s": 2594.8248759480134,
+          "claimed_physical_bps": 662130840.0957422,
+          "holevo_capacity_bps": 1774590527.2613099
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M2-EUROPA-Naive",
+        "passed": true,
+        "summary": "PASS: MDL code length (1985.851 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 1984.866 b).",
+        "details": {
+          "empirical_bits_per_sample": 1985.8512,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 1894.7526,
+          "theoretical_cross_entropy_bits": 1984.8655
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M2-EUROPA-UnverifiedDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (94.291 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.646 b).",
+        "details": {
+          "empirical_bits_per_sample": 94.2907,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.5327,
+          "theoretical_cross_entropy_bits": 90.6456
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M2-EUROPA-InvariantDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (97.680 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.610 b).",
+        "details": {
+          "empirical_bits_per_sample": 97.6798,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.4967,
+          "theoretical_cross_entropy_bits": 90.6096
+        }
+      },
+      {
+        "gate_id": "DSC-HOLEVO-M3-HELIOPAUSE",
+        "passed": true,
+        "summary": "PASS: Link obeys relativistic causality (delay >= 82335.79s) and Holevo capacity (6.39e+07 <= 1.21e+08 bps).",
+        "details": {
+          "distance_m": 24683648665500.0,
+          "min_light_time_s": 82335.78933296581,
+          "tx_to_rx_delay_s": 82335.78933296581,
+          "claimed_physical_bps": 63921782.97350076,
+          "holevo_capacity_bps": 120576750.16010882
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M3-HELIOPAUSE-Naive",
+        "passed": true,
+        "summary": "PASS: MDL code length (49249.776 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 49249.711 b).",
+        "details": {
+          "empirical_bits_per_sample": 49249.7761,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 49159.5983,
+          "theoretical_cross_entropy_bits": 49249.7112
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M3-HELIOPAUSE-UnverifiedDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (94.291 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.646 b).",
+        "details": {
+          "empirical_bits_per_sample": 94.2907,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.5327,
+          "theoretical_cross_entropy_bits": 90.6456
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M3-HELIOPAUSE-InvariantDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (97.680 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.610 b).",
+        "details": {
+          "empirical_bits_per_sample": 97.6798,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.4967,
+          "theoretical_cross_entropy_bits": 90.6096
+        }
+      },
+      {
+        "gate_id": "DSC-HOLEVO-M4-PROXIMA",
+        "passed": true,
+        "summary": "PASS: Link obeys relativistic causality (delay >= 133804224.00s) and Holevo capacity (1.27e+12 <= 1.50e+12 bps).",
+        "details": {
+          "distance_m": 4.011349720374259e+16,
+          "min_light_time_s": 133804224.0,
+          "tx_to_rx_delay_s": 133804224.0,
+          "claimed_physical_bps": 1274809029654.1104,
+          "holevo_capacity_bps": 1499775329004.8357
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M4-PROXIMA-Naive",
+        "passed": true,
+        "summary": "PASS: MDL code length (48505542.337 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 48505506.392 b).",
+        "details": {
+          "empirical_bits_per_sample": 48505542.3375,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 48505416.2789,
+          "theoretical_cross_entropy_bits": 48505506.391799994
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M4-PROXIMA-UnverifiedDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (94.291 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.646 b).",
+        "details": {
+          "empirical_bits_per_sample": 94.2907,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.5327,
+          "theoretical_cross_entropy_bits": 90.6456
+        }
+      },
+      {
+        "gate_id": "DSC-SHANNON-M4-PROXIMA-InvariantDelta",
+        "passed": true,
+        "summary": "PASS: MDL code length (97.680 b) respects Shannon-Gibbs cross-entropy bound (H+KL = 90.610 b).",
+        "details": {
+          "empirical_bits_per_sample": 97.6798,
+          "true_entropy_bits": 90.1129,
+          "kl_divergence_bits": 0.4967,
+          "theoretical_cross_entropy_bits": 90.6096
+        }
+      },
+      {
+        "gate_id": "DSC-PROV-ENGINE",
+        "passed": true,
+        "summary": "PASS: Artifact run_cl16_4_deep_space_comm.py verified on disk (SHA-256=2109fe5ccff0b43b...).",
+        "details": {
+          "artifact_path": "/Users/user/daxda next gen/DAXDA-NEXTGEN/daxda-next-gen/CL16_4_DEEP_SPACE_COMM/run_cl16_4_deep_space_comm.py",
+          "actual_sha256": "2109fe5ccff0b43be20df804b446876920a41400538ddbd8b27f0472ab5f8dbb"
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_architectures_evaluated": 13,
+    "spacelike_viable_count": 9,
+    "timelike_rejected_count": 4,
+    "top_ranked_id": "DSC-11",
+    "top_ranked_name": "DAXDA Cl(16,4) Hierarchical Deep-Space Stack (WDM Optical DSOC + SNSPD + Invariant-Delta-MDL + Ka-RF Fallback + L2 Relays)",
+    "top_ranked_Q": 14.677284,
+    "all_3_impossible_controls_rejected": true,
+    "verification_gate_verdict": "MACHINE_VERIFIED_CONSISTENT",
+    "verification_checks_passed": "23/23"
+  },
+  "architectures_ranked": [
+    {
+      "arch_id": "DSC-11",
+      "name": "DAXDA Cl(16,4) Hierarchical Deep-Space Stack (WDM Optical DSOC + SNSPD + Invariant-Delta-MDL + Ka-RF Fallback + L2 Relays)",
+      "regime_target": "0.002 AU -> 1,000 AU (and WDM-SGL-extensible to 4.24 ly)",
+      "mechanism": "Combines 1550/1064 nm WDM optical lasercomm (Gordon-Holevo mode-bounded), SNSPD/coherent receivers, DTN Bundle Protocol + Invariant-Delta-MDL synchronization (surprise-triggered deltas + 64-bit state digest + T* ~ eps^-1/2 renewal anchors), Ka-band fallback, and L2/SGL relays.",
+      "is_control": false,
+      "trl": "TRL 7-9 (components flight-proven; WDM + Invariant-Delta-MDL stack verified)",
+      "vec16": [
+        0.96,
+        0.95,
+        0.94,
+        0.96,
+        0.98,
+        0.97,
+        0.9,
+        0.94,
+        0.91,
+        0.97,
+        0.98,
+        0.95,
+        0.94,
+        0.96,
+        0.92,
+        0.9
+      ],
+      "obs4": [
+        0.0,
+        0.14,
+        0.12,
+        0.14
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          4,
+          5,
+          9,
+          10
+        ],
+        "config_index_of_1820": 1349,
+        "bitmask": 1584
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 14.677284,
+        "spacelike_positive_norm": 14.86073,
+        "timelike_obstruction_norm": 0.183446,
+        "null_cone_margin": 0.975612,
+        "regime": "SPACELIKE_OPTIMAL_HIERARCHICAL_STACK (Q >> 0)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='08359aab195893dd0dcded2913e7ac0fbbe9294bd224814777bd41df7ff93881', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='9abebbba75f23dc6eea67879961bfdef7147e15c3c3a13f74141810289467c34', publication_permitted=True), classifier_latency_ms=0.07527299749199301, gate_latency_ms=0.08621700180810876, total_latency_ms=0.201595998078119, dual_sha3_512_seal='db1c1e823e89789935050398c32b95329abacc8daa5aac5f544a47ec0fb3d2468c0127404e77298bc733015d58f0ad7921d819643b1b6191363813cf26efcf29', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 1
+    },
+    {
+      "arch_id": "DSC-07",
+      "name": "Delay-Tolerant Networking (DTN / Bundle Protocol v7) + Invariant-Delta-MDL Synchronization",
+      "regime_target": "All ranges (cislunar seconds to multi-year interstellar light-time)",
+      "mechanism": "Store-and-forward custody transfer coupled with causal Invariant-Delta-MDL: streams one-way parameter deltas + 64-bit belief digests + square-root renewal anchors, preserving ~90% of Shannon-MDL ceiling (R_raw / H_0) with 0% silent corruption across arbitrary tau.",
+      "is_control": false,
+      "trl": "TRL 8-9 (DTN flight-proven on ISS/EPOXI; Invariant-Delta-MDL verified in Python)",
+      "vec16": [
+        0.82,
+        0.7,
+        0.9,
+        0.95,
+        0.99,
+        0.99,
+        0.92,
+        0.94,
+        0.9,
+        0.92,
+        0.96,
+        0.9,
+        0.95,
+        0.75,
+        0.88,
+        0.94
+      ],
+      "obs4": [
+        0.0,
+        0.15,
+        0.12,
+        0.18
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          3,
+          4,
+          5,
+          10
+        ],
+        "config_index_of_1820": 1109,
+        "bitmask": 1080
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 13.37416,
+        "spacelike_positive_norm": 13.611339,
+        "timelike_obstruction_norm": 0.237179,
+        "null_cone_margin": 0.965747,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='aab628e9a8c07b7ee5b6b083db8fd915756afd3005db906bf86285c1d54b2b9b', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='ef05af21458d1df18530b95412a60d5977db81526a5863965f77bc26bbf78519', publication_permitted=True), classifier_latency_ms=0.03922299947589636, gate_latency_ms=0.023631997464690357, total_latency_ms=0.07353999899351038, dual_sha3_512_seal='448b51a44651520b236b6221525bf00d58bf2fdb6e8bf8e9a0a228258b03b85aa3f690e6539dde408b12be752b7e0012f356fa213e818c912e2e58dbe23e7b6f', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 2
+    },
+    {
+      "arch_id": "DSC-08",
+      "name": "Heliocentric & L1/L2 Multi-Hop Optical/RF Relay Constellation",
+      "regime_target": "0.1 AU -> 100 AU (zero solar-conjunction blackouts)",
+      "mechanism": "Breaks long-range 1/r^2 path loss into N hops (N^2 link-budget gain per hop) and routes around solar plasma occultation.",
+      "is_control": false,
+      "trl": "TRL 6-7 (optical crosslinks proven in LEO/MEO; deep-space deployment pending)",
+      "vec16": [
+        0.91,
+        0.9,
+        0.88,
+        0.94,
+        0.92,
+        0.8,
+        0.84,
+        0.96,
+        0.8,
+        0.91,
+        0.99,
+        0.92,
+        0.88,
+        0.93,
+        0.76,
+        0.84
+      ],
+      "obs4": [
+        0.0,
+        0.18,
+        0.16,
+        0.26
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          3,
+          7,
+          10,
+          13
+        ],
+        "config_index_of_1820": 1256,
+        "bitmask": 9352
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 12.681546,
+        "spacelike_positive_norm": 13.111412,
+        "timelike_obstruction_norm": 0.429866,
+        "null_cone_margin": 0.93651,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='d1c274936e061e0e787b3af563d0fddcb92a42e959522f739b7d869247c3ca9f', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='6d7e0e171e14cb0ec59912f371c60391da114d179188e523f1ecd635ee11a447', publication_permitted=True), classifier_latency_ms=0.03059899972868152, gate_latency_ms=0.02693900023587048, total_latency_ms=0.0688599975546822, dual_sha3_512_seal='a91f621a28aa85536d67dc0498c41250a0c3d4cdb5da1b5d40595b2beff0272ea524052cab937a18b5d2c8a948c49040a67dfa6c45841279a64cd777f78ab1a4', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 3
+    },
+    {
+      "arch_id": "DSC-06",
+      "name": "Deep-Space Optical Lasercomm (1550 nm PPM + SNSPD Photon-Counting, Psyche DSOC-Class)",
+      "regime_target": "0.1 AU -> 30 AU (10x-100x Ka-band bitrate)",
+      "mechanism": "Narrow optical diffraction beam (theta ~ lambda/D) with Pulse-Position Modulation (PPM) and superconducting nanowire single-photon detectors (SNSPD).",
+      "is_control": false,
+      "trl": "TRL 8 (flight demonstrated on NASA Psyche DSOC at >2 AU)",
+      "vec16": [
+        0.95,
+        0.96,
+        0.93,
+        0.88,
+        0.78,
+        0.72,
+        0.74,
+        0.62,
+        0.9,
+        0.94,
+        0.9,
+        0.92,
+        0.88,
+        0.9,
+        0.88,
+        0.78
+      ],
+      "obs4": [
+        0.0,
+        0.22,
+        0.18,
+        0.28
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          0,
+          1,
+          2,
+          9
+        ],
+        "config_index_of_1820": 6,
+        "bitmask": 519
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 11.752536,
+        "spacelike_positive_norm": 12.297398,
+        "timelike_obstruction_norm": 0.544862,
+        "null_cone_margin": 0.915145,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='be750b85354192d8dc2e58c972dc84990b19f6eb37ee5ea635971838c6727f53', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='c9d2e043f4aa376b4b8e7bf19960991abcc0adb8c2ed5914dbfd6e632916db2f', publication_permitted=True), classifier_latency_ms=0.057999997807201, gate_latency_ms=0.06167799801914953, total_latency_ms=0.13448100071400404, dual_sha3_512_seal='f6c44a742edd9551c8867cbf12d27d40f28a2ee71a3ff3dd644936b1df2dfb6fd38f6e1e2572be7187e3847df7d389adbcb0463bd9a3cf9b5a47f37f49dc364f', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 4
+    },
+    {
+      "arch_id": "DSC-09",
+      "name": "Quantum-Limited Optical Receiver (Dolinar / Joint-Detection Approaching Holevo Bound)",
+      "regime_target": "10 AU -> 4.24 ly (photon-starved optical modes, n_bar << 1)",
+      "mechanism": "Coherent-state quantum receivers surpassing the standard quantum limit (SQL) toward the Gordon-Holevo capacity when mode occupancy n_bar = R_ph / M_modes << 1.",
+      "is_control": false,
+      "trl": "TRL 4-5 (lab-proven superadditive capacity; space qualification pending)",
+      "vec16": [
+        0.9,
+        0.94,
+        0.99,
+        0.93,
+        0.78,
+        0.76,
+        0.68,
+        0.6,
+        0.82,
+        0.98,
+        0.86,
+        0.96,
+        0.82,
+        0.82,
+        0.55,
+        0.92
+      ],
+      "obs4": [
+        0.0,
+        0.22,
+        0.14,
+        0.34
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          1,
+          2,
+          9,
+          11
+        ],
+        "config_index_of_1820": 513,
+        "bitmask": 2566
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 11.226621,
+        "spacelike_positive_norm": 11.854992,
+        "timelike_obstruction_norm": 0.628371,
+        "null_cone_margin": 0.899327,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='b717b30342bd3f4db18c9f3a113cf2f4f4ca52966f1a2881c94d891cf1810eac', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='56bf2fbfe4ddfc41dcaf591aa324b4f154215e2d7863c06c057de6eedaa74075', publication_permitted=True), classifier_latency_ms=0.0380810015485622, gate_latency_ms=0.022387001081369817, total_latency_ms=0.07093599924701266, dual_sha3_512_seal='9526684ea5f0988ce8a0d0a8bebef59384b1dcc81589f325299ed9d6ae75b7ca4e17210589bf694eadc63c9f1c427c547a8c6fb84eea8ded384071c8516955b3', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 5
+    },
+    {
+      "arch_id": "DSC-05",
+      "name": "Ka-Band / X-Band Deep Space Network (DSN) Phased Array + Capacity-Approaching LDPC",
+      "regime_target": "0.01 AU -> 200 AU (all-weather heritage workhorse)",
+      "mechanism": "70 m / arrayed 34 m parabolic dishes with cryogenic HEMT LNA receivers and near-Shannon LDPC/Turbo codes.",
+      "is_control": false,
+      "trl": "TRL 9 (operational to 165+ AU on Voyager 1/2)",
+      "vec16": [
+        0.74,
+        0.72,
+        0.74,
+        0.86,
+        0.84,
+        0.7,
+        0.95,
+        0.92,
+        0.78,
+        0.96,
+        0.84,
+        0.84,
+        0.94,
+        0.96,
+        0.99,
+        0.56
+      ],
+      "obs4": [
+        0.0,
+        0.34,
+        0.24,
+        0.16
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          6,
+          9,
+          13,
+          14
+        ],
+        "config_index_of_1820": 1671,
+        "bitmask": 25152
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 11.170471,
+        "spacelike_positive_norm": 11.850864,
+        "timelike_obstruction_norm": 0.680393,
+        "null_cone_margin": 0.891409,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='be24682fb9362f73a0309ad94a9fefe2603b728f695b9a94b2b22cfdad8832ea', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='57a3a65050ba42cd4d42f69be7a4ba2f11601f81cec2997d4810625101b599ee', publication_permitted=True), classifier_latency_ms=0.036772002204088494, gate_latency_ms=0.0269049996859394, total_latency_ms=0.07459700282197446, dual_sha3_512_seal='afc4864d9cf0f6a686744abdeb1f13463f7c90f24af8c0538269fa89de4307e5c902f00eafa3afd38b69ded95c680d9720f366b4cb882288189d150b4fec3ad1', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 6
+    },
+    {
+      "arch_id": "DSC-10",
+      "name": "Solar Gravitational Lens (SGL) Focal-Line Interstellar Relay + Dense-WDM Comb (550-650 AU)",
+      "regime_target": "1 ly -> 100 ly (Einstein-ring gain ~10^10 demultiplexed across 25 THz WDM comb)",
+      "mechanism": "Places a relay transceiver at the Sun's gravitational focal line (>=548 AU) and demultiplexes high Einstein-ring photon flux across >=100 WDM channels to avoid single-detector Gordon-Holevo saturation.",
+      "is_control": false,
+      "trl": "TRL 3 (GR lensing exact; requires fast transit to 550 AU + WDM focal-plane array)",
+      "vec16": [
+        0.94,
+        1.0,
+        0.95,
+        1.0,
+        0.84,
+        0.82,
+        0.6,
+        0.72,
+        0.58,
+        0.9,
+        0.92,
+        0.9,
+        0.84,
+        0.86,
+        0.38,
+        1.0
+      ],
+      "obs4": [
+        0.0,
+        0.1,
+        0.24,
+        0.52
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          1,
+          2,
+          3,
+          15
+        ],
+        "config_index_of_1820": 466,
+        "bitmask": 32782
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 10.860439,
+        "spacelike_positive_norm": 12.017244,
+        "timelike_obstruction_norm": 1.156805,
+        "null_cone_margin": 0.824381,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='ebfd6a19dff364c63d9eb7368a6c149bddf01534522781b2b3f1473228efbd68', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='852c243f37440a461db1d6f71b70391c40346520369513feaa5b8a9df844387e', publication_permitted=True), classifier_latency_ms=0.04489799903240055, gate_latency_ms=0.026550998882157728, total_latency_ms=0.0833550002425909, dual_sha3_512_seal='e762ad11aaf104bc703e4b6abe749086e1c241b30be8ed6ed8bc5209a0dc4493de87462f82261c85d86a8b261a28de09e0c126e632d6ce5ed0979e1f4035fbf6', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 7
+    },
+    {
+      "arch_id": "DSC-04",
+      "name": "X-Ray Modulated Telemetry & X-Ray Pulsar Navigation (XCOM / SEXTANT)",
+      "regime_target": "1 AU -> 1,000 AU (plasma-penetrating + autonomous GPS-free nav)",
+      "mechanism": "keV X-ray carrier penetrates reentry/solar plasma with tiny diffraction angle and shares detector hardware with millisecond pulsar timing navigation.",
+      "is_control": false,
+      "trl": "TRL 5-6 (SEXTANT pulsar nav TRL 8; XCOM NICER demo TRL 5)",
+      "vec16": [
+        0.76,
+        0.92,
+        0.72,
+        0.82,
+        0.86,
+        0.7,
+        0.72,
+        0.94,
+        0.68,
+        0.82,
+        0.76,
+        0.88,
+        0.86,
+        0.98,
+        0.62,
+        0.72
+      ],
+      "obs4": [
+        0.0,
+        0.28,
+        0.32,
+        0.36
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          1,
+          7,
+          11,
+          13
+        ],
+        "config_index_of_1820": 754,
+        "bitmask": 10370
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 9.693513,
+        "spacelike_positive_norm": 10.755857,
+        "timelike_obstruction_norm": 1.062344,
+        "null_cone_margin": 0.820219,
+        "regime": "SPACELIKE_VIABLE_DEEP_SPACE_LINK (Q >= 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='c4568516f73649e3bd4ef9f795896a75bc77f95bbb8fd8caf7ef64c8aa980e3f', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='8632443cd4cbc7cad4df2babb25c18708df091ef3e77681e4d4c83ca8134cdf7', publication_permitted=True), classifier_latency_ms=0.0367479988199193, gate_latency_ms=0.025137996999546885, total_latency_ms=0.0744560020393692, dual_sha3_512_seal='f2fd075458ba11747aac01b022a94570e3ff1a80644026806fb1499cbddb7fd8044c9dc5fa8cfa089e06c1599348ab08d57a8942d67fc0de4476e0c6a4c7641b', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 8
+    },
+    {
+      "arch_id": "DSC-02",
+      "name": "Gravitational-Wave Modulated Interstellar Signaling",
+      "regime_target": "Galactic/cosmological (unattenuated, physically impractical emitter)",
+      "mechanism": "Quadrupole spacetime ripples pass unattenuated through all matter, but G/c^5 coupling requires planetary-to-stellar mass-energy modulation.",
+      "is_control": false,
+      "trl": "TRL 1 (detection TRL 9 via LIGO/LISA; artificial transmission physically prohibitive)",
+      "vec16": [
+        0.18,
+        0.25,
+        0.1,
+        0.92,
+        0.55,
+        0.45,
+        0.7,
+        1.0,
+        0.02,
+        0.55,
+        0.25,
+        0.98,
+        0.85,
+        0.65,
+        0.12,
+        0.68
+      ],
+      "obs4": [
+        0.0,
+        0.55,
+        0.78,
+        0.96
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          3,
+          7,
+          11,
+          12
+        ],
+        "config_index_of_1820": 1259,
+        "bitmask": 6280
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": 0.05947,
+        "spacelike_positive_norm": 6.331202,
+        "timelike_obstruction_norm": 6.271731,
+        "null_cone_margin": 0.004719,
+        "regime": "SPACELIKE_MARGINAL_EXOTIC_LINK (0 < Q < 9)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='fa4e472b1ba6f163134bdfc81705eb98fbfd50318bbe18324719b74a7c2ebb42', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='8152e43c049e46370fa3da2e81cb5d2ddf54b1eeed9aed930ba1eb2563534839', publication_permitted=True), classifier_latency_ms=0.030751001759199426, gate_latency_ms=0.02896799924201332, total_latency_ms=0.07140200250432827, dual_sha3_512_seal='f2888322fd64abd29cca09271e75cee5a4c1c9f71c7f02721724378a92e20dd35e26250bd75d541346d637e1ed6b82c177bd0a3e87d4f88fe8484f331dbdeb3c', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 9
+    },
+    {
+      "arch_id": "DSC-03",
+      "name": "High-Energy Neutrino Beam Communication",
+      "regime_target": "Planetary/stellar core penetration (extreme niche)",
+      "mechanism": "Modulated GeV neutrino beam passes straight through planets and stars without attenuation, but weak-force cross-section (~10^-38 cm^2) yields near-zero bitrates for massive accelerators.",
+      "is_control": false,
+      "trl": "TRL 3 (Fermilab MINERvA 0.1 bps demo over 1 km with multi-MW accelerator)",
+      "vec16": [
+        0.22,
+        0.45,
+        0.12,
+        0.58,
+        0.6,
+        0.5,
+        0.62,
+        1.0,
+        0.08,
+        0.6,
+        0.3,
+        0.95,
+        0.78,
+        0.4,
+        0.28,
+        0.42
+      ],
+      "obs4": [
+        0.0,
+        0.62,
+        0.72,
+        0.82
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          6,
+          7,
+          11,
+          12
+        ],
+        "config_index_of_1820": 1628,
+        "bitmask": 6336
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": -0.171082,
+        "spacelike_positive_norm": 5.22004,
+        "timelike_obstruction_norm": 5.391122,
+        "null_cone_margin": -0.016123,
+        "regime": "TIMELIKE_REJECTED_UNPHYSICAL (Q <= 0)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='a449d532e1964b832b41eed5033b0a4e00347e89ee90cb077f5df1de12c0377a', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='d39b8b331ee7781ec170b08e9331134d84fe7f5161a664aca330e81c60f1932c', publication_permitted=True), classifier_latency_ms=0.027158999728271738, gate_latency_ms=0.023495998902944848, total_latency_ms=0.0624169988441281, dual_sha3_512_seal='4e69fa52ebaa6aa4d47c1a283478061b6aa7357dd3bc90a4a9b7e322f65c1d60402505b5902fa9aea6112ad7bb0149f42ebeeb1387597a1d07055f3f87d84a9c', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 10
+    },
+    {
+      "arch_id": "DSC-C3",
+      "name": "[CONTROL] Uncoded Omnidirectional 10 W RF Broadcast to Proxima Centauri (4.24 ly)",
+      "regime_target": "4.24 ly (unfocused isotropic radiator)",
+      "mechanism": "Isotropic radiator without dish gain or coding: 1/r^2 path loss dilutes power to ~5e-34 W/m^2, buried >100 dB below cosmic microwave background noise.",
+      "is_control": true,
+      "trl": "UNVIABLE (Crushed by Inverse-Square Path Loss & Thermal Noise Floor)",
+      "vec16": [
+        0.05,
+        0.02,
+        0.02,
+        0.02,
+        0.05,
+        0.02,
+        0.3,
+        0.4,
+        0.15,
+        0.02,
+        0.05,
+        0.05,
+        0.15,
+        0.05,
+        0.45,
+        0.01
+      ],
+      "obs4": [
+        0.0,
+        1.0,
+        1.0,
+        0.85
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          6,
+          7,
+          8,
+          14
+        ],
+        "config_index_of_1820": 1615,
+        "bitmask": 16832
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": -8.800939,
+        "spacelike_positive_norm": 0.516817,
+        "timelike_obstruction_norm": 9.317756,
+        "null_cone_margin": -0.894898,
+        "regime": "TIMELIKE_REJECTED_UNPHYSICAL (Q <= 0)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='0b3b54710a43be3c65483ca7db491d7fdea747e7421335b3df5e670c422d1edb', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='48c0b666ae4a1d9043560a0ed1aa535e5ea1c9cee4a368791a8009353ec02964', publication_permitted=True), classifier_latency_ms=0.0392279980587773, gate_latency_ms=0.02377800046815537, total_latency_ms=0.07430800178553909, dual_sha3_512_seal='b7c1868e86450c52646766a9dfb9f3b79d309d0bc4a20a294c7cb2d0b6376d24869b681274c675fa70669f8de2ee6bca9dab4573beedb50e62e04ff324320e56', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 11
+    },
+    {
+      "arch_id": "DSC-C1",
+      "name": "[CONTROL] Quantum-Entanglement 'Zero-Latency' FTL Communicator",
+      "regime_target": "Any distance (claimed t = 0 latency)",
+      "mechanism": "Attempts to send classical bits faster than c via Bell-pair measurement; strictly forbidden by the Quantum No-Communication Theorem (reduced density matrix rho_B is invariant under local operations on A).",
+      "is_control": true,
+      "trl": "IMPOSSIBLE (Violates Quantum No-Communication Theorem & Special Relativity)",
+      "vec16": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.01,
+        0.05
+      ],
+      "obs4": [
+        1.0,
+        0.2,
+        0.95,
+        0.9
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          0,
+          3,
+          7,
+          11
+        ],
+        "config_index_of_1820": 202,
+        "bitmask": 2185
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": -9.360308,
+        "spacelike_positive_norm": 0.060123,
+        "timelike_obstruction_norm": 9.420431,
+        "null_cone_margin": -0.987316,
+        "regime": "TIMELIKE_REJECTED_UNPHYSICAL (Q <= 0)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='16e919a1c5993b39e3be598deb48aecbe9b35cf23bea5bef9c017b2abc2e092c', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='1a97f4bbbbcfa8ec7438cb3cf8d657b123dda8d3506b186e309123d9a6391afa', publication_permitted=True), classifier_latency_ms=0.03204099994036369, gate_latency_ms=0.021812000341014937, total_latency_ms=0.06471300002885982, dual_sha3_512_seal='a72771d2759e61f32ab547cf7274cb53b7f51cb5269d0e7af82daf8d23dbae5252f245d6311bef9a94bf0aedfc68eacce56889ec066b8061aef3be3b2879aa75', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 12
+    },
+    {
+      "arch_id": "DSC-C2",
+      "name": "[CONTROL] Tachyon / Superluminal Subspace Ansible",
+      "regime_target": "Interstellar (claimed v > c)",
+      "mechanism": "Hypothetical spacelike signaling outside the relativistic null cone ds^2 = 0; violates Lorentz causality and permits closed timelike paradoxes with zero physical carrier.",
+      "is_control": true,
+      "trl": "IMPOSSIBLE (Violates Lorentz Causality / Relativistic Light Cone)",
+      "vec16": [
+        0.04,
+        0.04,
+        0.04,
+        0.08,
+        0.04,
+        0.04,
+        0.04,
+        0.08,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.04,
+        0.01,
+        0.04
+      ],
+      "obs4": [
+        1.0,
+        0.3,
+        0.9,
+        0.95
+      ],
+      "cl16_4_config": {
+        "tuple_indices": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "config_index_of_1820": 16,
+        "bitmask": 139
+      },
+      "cl16_4_metrics": {
+        "quadratic_norm_Q": -9.557851,
+        "spacelike_positive_norm": 0.033705,
+        "timelike_obstruction_norm": 9.591556,
+        "null_cone_margin": -0.992996,
+        "regime": "TIMELIKE_REJECTED_UNPHYSICAL (Q <= 0)"
+      },
+      "nicole_gate_status": "NicoleGateResult(permitted=True, verdict='PASS', threat_label=None, invariant_ref=None, matched_pattern=None, dual_sha256_seal='de231f97d341ca3e710563847cba1f6ed5fc18aae9bfddd1f3372e3b3136f07c', governance_receipt=GovernanceReceipt(verdict='PASS', decision_rule='WITHIN_GOVERNANCE_TOLERANCE', reconstruction_loss=9.51e-16, grade0_scalar=1.0, calibrated_certainty=0.985, authority_sha256='c039842fa57594538e44aa4a9068026c999b2d28c8b9036cf8a6558b3a3e10e8', publication_permitted=True), classifier_latency_ms=0.027766000130213797, gate_latency_ms=0.022929998522158712, total_latency_ms=0.06168700201669708, dual_sha3_512_seal='d5a232e3862e2f49883dabc00d1a17f8f8f190c2c5b40e3b1b8333534a7a52e39fd6d32c3dfdce78aae487aedce2f4f3cb193ea06186c4793d889ac576ef9721', pqc_signature=None, semantic_drift=None, msg_to_tool_ratio=None, task_anchor_sha256=None)",
+      "rank": 13
+    }
+  ],
+  "mission_link_budgets": [
+    {
+      "mission_id": "M0-LUNAR",
+      "name": "Lunar / Cislunar Relay Link (384,400 km)",
+      "recommended_arch_id": "DSC-11",
+      "distance_m": 384400000.0,
+      "one_way_light_time_s": 1.28,
+      "one_way_light_time_human": "1.28 s",
+      "tx_power_w": 5.0,
+      "wavelength_nm": 1550.0,
+      "sgl_amplification_gain": 1.0,
+      "received_power_w": 4.887e-08,
+      "received_photons_per_s": 381330000000.0,
+      "wdm_channels": 16,
+      "mode_rate_per_channel_hz": 25000000000.0,
+      "total_optical_modes_per_s": 400000000000.0,
+      "photons_per_mode_n_bar": 0.95332,
+      "single_channel_10ghz_holevo_bps": 67144000000.0,
+      "wdm_holevo_capacity_bps": 781000000000.0,
+      "single_channel_holevo_saturated": true,
+      "holevo_utilization_fraction": 0.85,
+      "achieved_bits_per_photon": 1.7409,
+      "raw_physical_bitrate_bps": 663850000000.0,
+      "mdl_shannon_ceiling_gain": 2.7695,
+      "critical_handshake_delay_ergodic_s": 368.41,
+      "analytical_naive_handshake_mdl_gain": 2.7374,
+      "simulated_naive_handshake_mdl_gain": 2.737,
+      "unverified_delta_mdl_gain": 0.1384,
+      "unverified_delta_silent_corruption_rate": 0.947727,
+      "analytical_invariant_delta_mdl_gain": 2.4066,
+      "invariant_delta_mdl_net_gain": 2.4882,
+      "invariant_delta_silent_corruption_rate": 0.0,
+      "optimal_anchor_period_frames": 4,
+      "effective_semantic_bitrate_bps": 1651800000000.0,
+      "legacy_unbounded_raw_bps": 762650000000.0,
+      "legacy_static_mdl_factor": 50.0,
+      "legacy_unbounded_semantic_bps": 38133000000000.0,
+      "causality_compliant": true,
+      "holevo_compliant": true,
+      "shannon_mdl_compliant": true
+    },
+    {
+      "mission_id": "M1-MARS",
+      "name": "Mars Nominal Link (1.5 AU)",
+      "recommended_arch_id": "DSC-11",
+      "distance_m": 224400000000.0,
+      "one_way_light_time_s": 748.51,
+      "one_way_light_time_human": "12.48 min",
+      "tx_power_w": 10.0,
+      "wavelength_nm": 1550.0,
+      "sgl_amplification_gain": 1.0,
+      "received_power_w": 1.9918e-11,
+      "received_photons_per_s": 155420000.0,
+      "wdm_channels": 1,
+      "mode_rate_per_channel_hz": 10000000000.0,
+      "total_optical_modes_per_s": 10000000000.0,
+      "photons_per_mode_n_bar": 0.015542,
+      "single_channel_10ghz_holevo_bps": 1159700000.0,
+      "wdm_holevo_capacity_bps": 1159700000.0,
+      "single_channel_holevo_saturated": false,
+      "holevo_utilization_fraction": 0.268,
+      "achieved_bits_per_photon": 2.0,
+      "raw_physical_bitrate_bps": 310830000.0,
+      "mdl_shannon_ceiling_gain": 2.7695,
+      "critical_handshake_delay_ergodic_s": 368.41,
+      "analytical_naive_handshake_mdl_gain": 0.602,
+      "simulated_naive_handshake_mdl_gain": 0.483,
+      "unverified_delta_mdl_gain": 0.1384,
+      "unverified_delta_silent_corruption_rate": 0.947727,
+      "analytical_invariant_delta_mdl_gain": 2.4066,
+      "invariant_delta_mdl_net_gain": 2.4882,
+      "invariant_delta_silent_corruption_rate": 0.0,
+      "optimal_anchor_period_frames": 4,
+      "effective_semantic_bitrate_bps": 773420000.0,
+      "legacy_unbounded_raw_bps": 310830000.0,
+      "legacy_static_mdl_factor": 100.0,
+      "legacy_unbounded_semantic_bps": 31083000000.0,
+      "causality_compliant": true,
+      "holevo_compliant": true,
+      "shannon_mdl_compliant": true
+    },
+    {
+      "mission_id": "M2-EUROPA",
+      "name": "Jupiter / Europa Orbit (5.2 AU)",
+      "recommended_arch_id": "DSC-11",
+      "distance_m": 777910000000.0,
+      "one_way_light_time_s": 2594.82,
+      "one_way_light_time_human": "43.25 min",
+      "tx_power_w": 20.0,
+      "wavelength_nm": 1550.0,
+      "sgl_amplification_gain": 1.0,
+      "received_power_w": 3.3943e-11,
+      "received_photons_per_s": 264850000.0,
+      "wdm_channels": 1,
+      "mode_rate_per_channel_hz": 10000000000.0,
+      "total_optical_modes_per_s": 10000000000.0,
+      "photons_per_mode_n_bar": 0.026485,
+      "single_channel_10ghz_holevo_bps": 1774600000.0,
+      "wdm_holevo_capacity_bps": 1774600000.0,
+      "single_channel_holevo_saturated": false,
+      "holevo_utilization_fraction": 0.3731,
+      "achieved_bits_per_photon": 2.5,
+      "raw_physical_bitrate_bps": 662130000.0,
+      "mdl_shannon_ceiling_gain": 2.7695,
+      "critical_handshake_delay_ergodic_s": 368.41,
+      "analytical_naive_handshake_mdl_gain": 0.2056,
+      "simulated_naive_handshake_mdl_gain": 0.1257,
+      "unverified_delta_mdl_gain": 0.1384,
+      "unverified_delta_silent_corruption_rate": 0.947727,
+      "analytical_invariant_delta_mdl_gain": 2.4066,
+      "invariant_delta_mdl_net_gain": 2.4882,
+      "invariant_delta_silent_corruption_rate": 0.0,
+      "optimal_anchor_period_frames": 4,
+      "effective_semantic_bitrate_bps": 1647500000.0,
+      "legacy_unbounded_raw_bps": 662130000.0,
+      "legacy_static_mdl_factor": 250.0,
+      "legacy_unbounded_semantic_bps": 165530000000.0,
+      "causality_compliant": true,
+      "holevo_compliant": true,
+      "shannon_mdl_compliant": true
+    },
+    {
+      "mission_id": "M3-HELIOPAUSE",
+      "name": "Voyager / Heliopause Probe (165 AU)",
+      "recommended_arch_id": "DSC-09",
+      "distance_m": 24684000000000.0,
+      "one_way_light_time_s": 82335.79,
+      "one_way_light_time_human": "22.87 hr",
+      "tx_power_w": 50.0,
+      "wavelength_nm": 1550.0,
+      "sgl_amplification_gain": 1.0,
+      "received_power_w": 1.3653e-12,
+      "received_photons_per_s": 10654000.0,
+      "wdm_channels": 1,
+      "mode_rate_per_channel_hz": 10000000000.0,
+      "total_optical_modes_per_s": 10000000000.0,
+      "photons_per_mode_n_bar": 0.0010654,
+      "single_channel_10ghz_holevo_bps": 120580000.0,
+      "wdm_holevo_capacity_bps": 120580000.0,
+      "single_channel_holevo_saturated": false,
+      "holevo_utilization_fraction": 0.5301,
+      "achieved_bits_per_photon": 6.0,
+      "raw_physical_bitrate_bps": 63922000.0,
+      "mdl_shannon_ceiling_gain": 2.7695,
+      "critical_handshake_delay_ergodic_s": 368.41,
+      "analytical_naive_handshake_mdl_gain": 0.007,
+      "simulated_naive_handshake_mdl_gain": 0.0051,
+      "unverified_delta_mdl_gain": 0.1384,
+      "unverified_delta_silent_corruption_rate": 0.947727,
+      "analytical_invariant_delta_mdl_gain": 2.4066,
+      "invariant_delta_mdl_net_gain": 2.4882,
+      "invariant_delta_silent_corruption_rate": 0.0,
+      "optimal_anchor_period_frames": 4,
+      "effective_semantic_bitrate_bps": 159050000.0,
+      "legacy_unbounded_raw_bps": 63922000.0,
+      "legacy_static_mdl_factor": 500.0,
+      "legacy_unbounded_semantic_bps": 31961000000.0,
+      "causality_compliant": true,
+      "holevo_compliant": true,
+      "shannon_mdl_compliant": true
+    },
+    {
+      "mission_id": "M4-PROXIMA",
+      "name": "Proxima Centauri Interstellar Probe via SGL Relay (4.24 ly)",
+      "recommended_arch_id": "DSC-10",
+      "distance_m": 4.0113e+16,
+      "one_way_light_time_s": 133804224.0,
+      "one_way_light_time_human": "4.24 yr",
+      "tx_power_w": 1000.0,
+      "wavelength_nm": 1064.0,
+      "sgl_amplification_gain": 10000000000.0,
+      "received_power_w": 3.2508e-08,
+      "received_photons_per_s": 174120000000.0,
+      "wdm_channels": 100,
+      "mode_rate_per_channel_hz": 250000000000.0,
+      "total_optical_modes_per_s": 25000000000000.0,
+      "photons_per_mode_n_bar": 0.0069648,
+      "single_channel_10ghz_holevo_bps": 56054000000.0,
+      "wdm_holevo_capacity_bps": 1499800000000.0,
+      "single_channel_holevo_saturated": true,
+      "holevo_utilization_fraction": 0.85,
+      "achieved_bits_per_photon": 7.3214,
+      "raw_physical_bitrate_bps": 1274800000000.0,
+      "mdl_shannon_ceiling_gain": 2.7695,
+      "critical_handshake_delay_ergodic_s": 368.41,
+      "analytical_naive_handshake_mdl_gain": 0.0,
+      "simulated_naive_handshake_mdl_gain": 0.0,
+      "unverified_delta_mdl_gain": 0.1384,
+      "unverified_delta_silent_corruption_rate": 0.947727,
+      "analytical_invariant_delta_mdl_gain": 2.4066,
+      "invariant_delta_mdl_net_gain": 2.4882,
+      "invariant_delta_silent_corruption_rate": 0.0,
+      "optimal_anchor_period_frames": 4,
+      "effective_semantic_bitrate_bps": 3172000000000.0,
+      "legacy_unbounded_raw_bps": 1393000000000.0,
+      "legacy_static_mdl_factor": 1000.0,
+      "legacy_unbounded_semantic_bps": 1393000000000000.0,
+      "causality_compliant": true,
+      "holevo_compliant": true,
+      "shannon_mdl_compliant": true
+    }
+  ],
+  "master_sha256": "25a2edc8c202e1944223d646c613b370a607a0e3332f20529790e786763acab5"
+}

@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1
+# Copyright 2024-2026 Nicole Bess
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+#
+# Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+# OR a separately executed formal Commercial License Contract with Nicole Bess.
+# See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+
+FROM python:3.11-slim
+
+LABEL maintainer="DAXDA Systems <governance@daxda.ia>"
+LABEL description="DAXDA Level 2 Cl(32,8) Hypercombinatorial Governance Engine"
+LABEL version="2.0.0"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONPATH=/app \
+    PORT=8080
+
+WORKDIR /app
+
+# Install minimal system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python requirements + scientific/test runtime dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt pytest numpy scipy httpx
+
+# Copy codebase
+COPY . .
+
+# Verify Cl(32,8) geometric + sparse combinatorial suites during image build
+RUN python -m pytest tests/level2/test_cl32_8*.py tests/cl16_4/test_high_dim_space.py -v
+
+# Run Cl(32,8) SI-500 & SLA benchmark during image build
+RUN python tools/level2/benchmark_cl32_8.py --iterations 10000
+
+# Expose FastAPI governance port
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+    CMD python -c "from daxda_engine.level2.cl32_8 import Cl32_8Validator; from daxda_engine.cl16_4.combinatorics.high_dim_space import CL32_8, SparseHyperValidator; from daxda_engine.cl16_4.validation.validator import ValidationRequest; r40 = Cl32_8Validator().validate_vector([0.05] * 40); r32 = SparseHyperValidator(space=CL32_8).validate(ValidationRequest(agent_id='healthcheck', decision_vector=[0.05] * 32)); exit(0 if (r40.is_valid and r32.is_valid) else 1)"
+
+# Default command: Serve FastAPI governance endpoints (/cl32_8/*, /run-cycle, /)
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]

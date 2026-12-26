@@ -9,14 +9,15 @@ See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
 
 # SA-CONCEPT-001 — Adaptive Operations & Research Academy
 
-**Document Identifier:** `USSA-ARCH-SA-CONCEPT-001-V1`  
-**Governing Authority:** United States Space Academy (Executive Order 14423)  
+**Document Identifier:** `USSA-ARCH-SA-CONCEPT-001-V2` *(Aligned to `DAXDA-USSA-EO14423-CURRICULUM-MASTER-V6`)*  
+**Governing Authority:** United States Space Academy (*Executive Order 14423*, August 28, 2026)  
 **Prime Federal Awardee:** AMERICAN MILESTONE INC (SAM.gov UEI: `MXEFU6TQJUB9` | DLA CAGE: `214X7`; Authorized Representative: Nicholas Hartman)  
 **Lead Invariant Architect:** Nicole Bess (DAXDA AI, LLC)  
-**Operational, Biomedical Logistics & Observer Intelligence Seat:** Position Hire Pending (Principal Advisor, Operational Readiness, Biomedical Logistics & Applied Intelligence + Federal Space Medicine / IRB Liaison)  
+**Operational Readiness & Observer Intelligence Co-Lead:** Kara Faith Sypen (`OI v2.2` Primary Architect)  
+**Chief Medical Officer & DSMB Chair:** Dr. Alexander Tsutskiridze (Tsutsidze), MD (`NASA-STD-3001` Clinical Oversight)  
 **Autonomous Systems Architecture:** Dexter  
-**Status:** Working Concept Architecture (Incorporating Evidence Review `GPT/NASA-R1`)  
-**Epistemic Notice:** Federal-facing claims must distinguish established science, proposed program design, and frontier hypotheses. Capital builds are deferred in favor of existing NASA/partner analog facility overlay.
+**Status:** Working Concept Architecture (`V2` — Incorporating `GPT/NASA-R1`, `GEM-R1`, `GROK-R1.1` & `V6` Six-Domain Architecture)  
+**Epistemic Notice:** Federal-facing claims strictly distinguish established science (`[T2]`), implemented software verification (`[SW]`), proposed program design (`[Plan]`), and deferred frontier hypotheses. New ground-up capital builds are gated behind Stages 0–2 existing-facility and portable-skid validation.
 
 ---
 
@@ -54,16 +55,30 @@ Assess demonstrated capability rather than coursework alone.
 
 > **Principle:** Qualification should be multidimensional, dynamic, and revisable rather than a permanent, fixed ranking of participants.
 
+### Four-Vector Operational Adaptability Construct (`A_vec`) & Scoring Safeguard
+To prevent unvalidated composite scoring, operational adaptability is decomposed into a **4-component vector** anchored to `NASA-STD-3001` Vols. 1–2 and **NASA BHP Standard Measures**:
+$$\mathbf{A}_{\text{vec}} = \Big(\; M_{\text{mp}},\; \Delta_{\text{transfer}},\; \tau_{\text{recovery}},\; C_{\text{brier}} \;\Big)$$
+1. **$M_{\text{mp}}$ (Domain Mastery):** Verified Mastery Points earned through automated unit/interlock checks and `Form A/B/C` work products.
+2. **$\Delta_{\text{transfer}}$ (Cross-Environment Transfer Retention):** Task-accuracy and fault-isolation latency delta between familiar lab drills (`T0–T3`) and an unmodeled contrasting analog node under 3–22 min light-time delay (`T4–T7`).
+3. **$\tau_{\text{recovery}}$ (Perturbation & Role-Loss Recovery):** Stabilization velocity and error-free role redistribution after an injected fault or simulated specialist incapacitation (`SA-CONCEPT-002`).
+4. **$C_{\text{brier}}$ (Epistemic Calibration & Belief Revision):** Murphy-decomposed Brier calibration score and directional belief-update velocity when locked pre-consensus predictions (`H1`) encounter disconfirming sensor telemetry.
+
+*Psychometric Gate:* Collapsing $\mathbf{A}_{\text{vec}}$ into a single scalar "adaptability score" for selection, grading, or commissioning is **strictly prohibited** prior to independent psychometric validation demonstrating internal consistency ($\omega \ge 0.80$), test-retest reliability ($\text{ICC} \ge 0.75$), construct validity, and incremental predictive validity ($\Delta R^2$, $p < 0.05$) over NASA BHP baselines. The 8 candidate domains organize *individual developmental coursework*, whereas `SA-CONCEPT-002`'s 14 dimensions serve as a *crew-level `N+1` coverage matrix*.
+
 ---
 
-## 2. Adaptive Mentor & Trajectory System
+## 2. Adaptive Mentor & Trajectory System (`AMTS`)
 
-Participants may be matched over time with coaches, mentors, or mentor constellations based on observed strengths, developmental goals, challenge-response patterns, and emerging specialization.
+Participants are matched across Years 1–4 with a **Tri-Role Mentor Constellation** separating coaching from summative qualification:
+1. **Technical Domain Coach** (*Resident Faculty / Module Lead*);
+2. **Expeditionary Practitioner Fellow** (*Veteran Operator, Flight Controller, or Master Trades Lead*);
+3. **Independent Blinded Evaluator** (*TEVV Examination Corps* — **Hard Firewall:** no active mentor/coach for a cadet during a rotation may sit on that cadet's grading or commissioning panel for that module).
 
-### Trajectory Cycle:
-$$\text{Performance Evidence} \longrightarrow \text{Capability Profile} \longrightarrow \text{Next-Development Hypothesis} \longrightarrow \text{Coach / Mentor Match} \longrightarrow \text{Targeted Challenge} \longrightarrow \text{Outcome Measurement} \longrightarrow \text{Trajectory Revision}$$
+### Trajectory Cycle & Four Curriculum Checkpoints (`H_dev`):
+$$\text{Performance Evidence} \longrightarrow \text{Vector Profile } \mathbf{A}_{\text{vec}} \longrightarrow \text{Locked } H_{\text{dev}} \longrightarrow \text{Constellation Match} \longrightarrow \text{Targeted Challenge} \longrightarrow \text{Blinded Outcome} \longrightarrow \text{Trajectory Revision}$$
 
-*Epistemic Safeguard:* The coach's judgment must not become the participant's permanent identity; actual empirical evidence, participant self-assessment, multiple independent evaluators, and contradictory observations remain preserved.
+* **Four Mandatory Checkpoints:** Cryptographically timestamped Developmental Hypothesis Cards (`H_dev`) are locked and adjudicated at **Gate 1 (`USSA-103`, Year 1)**, **Gate 2 (`USSA-202`, Year 2)**, **Gate 3 (`USSA-303` / `USSA-304`, Year 3)**, and **Gate 4 (`USSA-403`, Year 4 Mentor/Investigator Transition)**.
+* **Temporal Decay & Dose Equalization:** Subjective coaching impressions decay exponentially via $W(t) = W_0 e^{-\lambda \Delta t}$ ($\lambda = 0.25/\text{semester}$) so early impressions never become permanent identity labels; cadet self-assessments and dissenting evaluations persist in `OI-SHADOW`. During comparative pilots, mentor contact hours are capped and equalized identically across experimental and active-control arms.
 
 ---
 
@@ -98,22 +113,25 @@ $$\text{Age} \times \text{Genetics} \times \text{Shared Upbringing} \times \text
 
 ---
 
-## 5. Distributed Analog Node Network
+## 5. Distributed Analog Node Network & Crossover Protocol
 
-Establish multiple deliberately contrasting but safe Earth analog nodes. Differences may include climate, altitude, daylight cycle, infrastructure, resource availability, language/cultural environment, geography, population density, agriculture, and isolation.
+Every distributed training or analog node is parameterized across a **5-Axis Environmental Contrast Matrix**: (1) *Comms Delay Envelope* (`0s`, `0–5m` lunar, `3–22m` Mars + conjunction), (2) *Thermal & Terrain Regime*, (3) *Resource Closure* (grid-tied vs. metered closed-loop water/O₂/solar microgrid), (4) *Confinement & Social Isolation*, and (5) *Automation Tier* (full digital `OI` vs. degraded manual fallback).
 
-Participants can be counterbalanced or randomized across nodes so that individual, background, environment, team-composition, and training effects can be estimated independently.
+### Williams Crossover Counterbalancing (`AB / BA`):
+$$\text{Baseline Hub (Ohio Glenn/AFIT)} \longrightarrow \begin{cases} \text{Sequence 1: Node A (JSC HERA/CHAPEA)} \longrightarrow \text{Node B (Arid/High-Altitude Field)} \\ \text{Sequence 2: Node B (Arid/High-Altitude Field)} \longrightarrow \text{Node A (JSC HERA/CHAPEA)} \end{cases} \longrightarrow \text{Novel Transfer Gate}$$
 
-### Example Rotational Design:
-$$\text{Home / Baseline} \longrightarrow \text{Contrasting Node A} \longrightarrow \text{Contrasting Node B} \longrightarrow \text{Novel Transfer Environment}$$
+Crews rotate in balanced `AB / BA` Williams crossover blocks using identical container hashes, frozen evaluator rubrics, and calibrated anomaly difficulty so *node effects*, *practice/order effects*, *crew effects*, and *protocol effects* are statistically separable. Federated spoke coursework allocates Year 1–2 computational labs to `Ohio (Glenn/AFIT)`, contested-domain containment to `Colorado Springs (USAFA/USSF)`, hardware interlocks/distributed grids/trades rotations to `Huntsville (MSFC)` and `Space Coast (KSC)`, and Year 4 medical/blackout drills to `Houston (JSC HERA/CHAPEA)`.
 
 ---
 
-## 6. Protected / Vertical Analog Academy Nodes & Overlay Infrastructure
+## 6. Five-Stage Evidence-Gated Capital Habitat Roadmap & Overlay Infrastructure
 
-> **Federal-Facing Infrastructure Strategy (GPT/NASA-R1 Alignment):** NASA already operates mature analog and human-performance facilities (`HERA`, `CHAPEA`, `NEEMO`). To maximize federal feasibility, **new capital facility construction is deferred**. The Space Academy research and qualification framework is designed primarily as an **evaluation overlay, comparative protocol, and software/curriculum layer operating directly on top of existing or lightly modified analog facilities**.
-> 
-> The Cleveland vertical-node building-as-curriculum concept remains a valuable future implementation option for an urban distributed node, but is not a prerequisite for initial pilot execution.
+> **Federal-Facing Capital Habitat Roadmap (`EO 14423 § 3(d)` & Anti-Deficiency Act Aligned):** Rather than proposing immediate parallel ground-up construction, habitat infrastructure scales through five strictly evidence- and appropriations-gated stages:
+> 1. **Stage 0 — Benchtop & Sim-Bay Overlay (`$0` CapEx, Months 1–6):** Containerized `DAXDA` + `OI v2.2` validation (`Pilot 0`).
+> 2. **Stage 1 — Existing-Analog Overlay MVO (`$0` Construction, Months 7–18):** Non-invasive protocol overlay on **NASA JSC `HERA` / `CHAPEA`** + 1 contrasting partner field station (`Pilot 1`, `$485k` SAA/OTA ops tranche). *Gate:* Holm-adjusted $p < 0.05$ on $\ge 2/3$ locked endpoints.
+> 3. **Stage 2 — Relocatable ISO "Habitat-in-a-Box" Skids & Adaptive-Reuse Lease (`$0` Ground-Up Build, Months 19–36):** Portable closed-loop ECLSS, greywater, and solar-microgrid skids deployed at federated spokes (plus optional leased urban vertical-node testbed such as the Cleveland adaptive-reuse concept) commissioned hands-on by `USSA-304` and `USSA-TRD` cadets under `MOD-08A` interlocks (`Pilot 2`, `$2.45M` tranche). *Gate:* Multi-cohort `DiD` transfer gain + enacted Congressional charter/appropriations.
+> 4. **Stage 3 — Flagship Planetary Analog Campus (Years 4–6, Appropriations/NEPA-Gated):** Phased modular buildout on federal/BLM land (**Landers / Mojave Corridor `≥ 300` acres**) under `FAR Part 36` and Unified Facilities Criteria.
+> 5. **Stage 4 — Cis-Lunar, Orbital & Surface Qualification Bridge (Years 6+):** Human-rated mission transition (`NPR 8705.2`).
 
 When operating in bounded or vertical analog habitats, the facility itself functions as curriculum and experimental infrastructure:
 
@@ -296,8 +314,12 @@ Under HHS Common Rule guidance (`45 C.F.R. Part 46` / `14 C.F.R. Part 1230`), st
 3. **Genetic & Biometric Privacy:** Complete firewalling of genomic and physiological telemetry against non-research exploitation (`GINA` compliance);
 4. **Human Worth Invariant:** Prohibition on ranking ethnicity, culture, or genetic background as measures of human capability or worth;
 5. **Participant Agency:** Absolute, penalty-free right to withdraw from research protocols at any time;
-6. **Data Minimization:** Cryptographic compartmentalization and zero-knowledge storage of sensitive participant telemetry;
-7. **Preregistration Mandatory:** Formal preregistration of consequential hypotheses prior to experimental execution;
+6. **Four-Enclave Honest-Broker Data Governance:** Cryptographic segregation across:
+   * `ENCLAVE_CARE` (`HIPAA` / `NASA-STD-3001` Vol. 1 — CMO/Flight Surgeon only; emits binary `FIT_FOR_DUTY` / `DUTY_RESTRICTED`);
+   * `ENCLAVE_QUAL` (`FERPA` `20 U.S.C. § 1232g` / `Privacy Act` `5 U.S.C. § 552a` SORN — earned `MP` & objective `A_vec` task logs);
+   * `ENCLAVE_RES` (`14 C.F.R. Part 1230` / `45 C.F.R. Part 46` / `GINA` — **Independent Honest Broker** rotating pseudonyms `RES-TOKEN-XXXX`; `ENCLAVE_QUAL` has zero query visibility into research opt-in/withdrawal status, plus 90-day raw waveform minimization and $k \ge 5$ small-cohort cell suppression);
+   * `ENCLAVE_SEC` (`NIST SP 800-171` `CUI` / `ITAR` — aggregate crew vulnerability & `MOD-02` red-team telemetry containment);
+7. **Preregistration & Hierarchical Mixed-Effects `SAP` Mandatory:** Formal OSF/Commission SHA-256 preregistration of Linear/Generalized Linear Mixed-Effects Models (`LMM/GLMM`) accounting for intra-crew clustering ($\text{DEFF} = 1 + (m-1)\rho_{\text{ICC}}$, $m=4$) across $N = 32$ (`8` crews $\times$ $K = 12$ counterbalanced scenarios; auto-escalating to $N = 48$ / `12` crews if Pilot-0 measures $\rho_{\text{ICC}} > 0.15$), Holm-Bonferroni `FWER ≤ 0.05` across the 3 locked primary endpoints, Murphy Brier score decomposition, and 25% frozen anchor scenarios (`DiD`) separating selection, practice, and drift across successive cohorts;
 8. **Independent External Replication:** Compulsory multi-site replication required before any extraordinary finding is declared valid.
 
 ---

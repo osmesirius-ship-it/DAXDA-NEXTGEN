@@ -1,0 +1,39 @@
+# Copyright 2024-2026 Nicole Bess
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-NicoleBess-Commercial
+#
+# Dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)
+# OR a separately executed formal Commercial License Contract with Nicole Bess.
+# See LICENSE and COMMERCIAL_LICENSE_CONTRACT_TEMPLATE.md for full terms.
+
+version: '3.8'
+
+services:
+  cl32_8_engine:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cl32_8
+    image: daxda/cl32_8-governance-engine:2.0.0
+    container_name: daxda-cl32_8-engine
+    ports:
+      - "8080:8080"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - PORT=8080
+      - DAXDA_THREAT_LEVEL=medium
+    volumes:
+      - ../outputs:/app/outputs
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from daxda_engine.level2.cl32_8 import Cl32_8Validator; from daxda_engine.cl16_4.combinatorics.high_dim_space import CL32_8, SparseHyperValidator; from daxda_engine.cl16_4.validation.validator import ValidationRequest; r40 = Cl32_8Validator().validate_vector([0.05] * 40); r32 = SparseHyperValidator(space=CL32_8).validate(ValidationRequest(agent_id='healthcheck', decision_vector=[0.05] * 32)); exit(0 if (r40.is_valid and r32.is_valid) else 1)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]

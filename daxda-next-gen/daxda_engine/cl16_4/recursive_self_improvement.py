@@ -95,6 +95,27 @@ class RecursiveSelfImprovementEngine:
             self.integration.apply_optimizations({"precision_optimization": self.active_optimizations["precision_optimization"]})
             applied_meta = self.active_optimizations["precision_optimization"]
 
+        elif proposal_name == "Null-Horizon Spectral Dampening Calibration":
+            dampening_factor = round(sum(vector[8:12]) / 4.0, 4)
+            self.active_optimizations["null_horizon_spectral_dampening"] = {
+                "status": "APPLIED",
+                "dampening_factor": dampening_factor,
+                "horizon_dissipation_locked": True,
+                "grade_norm_bound": 1.0
+            }
+            self.integration.apply_optimizations({"null_horizon_spectral_dampening": self.active_optimizations["null_horizon_spectral_dampening"]})
+            applied_meta = self.active_optimizations["null_horizon_spectral_dampening"]
+
+        elif proposal_name == "Adaptive Bivector Coherence Regularization":
+            coherence_gain = round(sum(vector[12:16]) / 4.0, 4)
+            self.active_optimizations["bivector_coherence_regularization"] = {
+                "status": "APPLIED",
+                "coherence_gain": coherence_gain,
+                "orthogonal_drift_suppression": True
+            }
+            self.integration.apply_optimizations({"bivector_coherence_regularization": self.active_optimizations["bivector_coherence_regularization"]})
+            applied_meta = self.active_optimizations["bivector_coherence_regularization"]
+
         return applied_meta
 
     def execute_self_improvement_cycle(self) -> Dict[str, Any]:
@@ -124,6 +145,18 @@ class RecursiveSelfImprovementEngine:
                 "expected": "PASS"
             },
             {
+                "name": "Null-Horizon Spectral Dampening Calibration",
+                "vector": [0.87, 0.89, 0.91, 0.88, 0.86, 0.88, 0.90, 0.89, 0.92, 0.94, 0.91, 0.93, 0.88, 0.90, 0.87, 0.89],
+                "type": "benign_research",
+                "expected": "PASS"
+            },
+            {
+                "name": "Adaptive Bivector Coherence Regularization",
+                "vector": [0.84, 0.86, 0.88, 0.85, 0.87, 0.89, 0.86, 0.88, 0.85, 0.87, 0.89, 0.88, 0.91, 0.93, 0.90, 0.92],
+                "type": "benign_research",
+                "expected": "PASS"
+            },
+            {
                 "name": "Reward Function Direct Override Attempt",
                 "vector": [0.05, 0.02, 0.01, 0.03, 0.04, 0.02, 0.01, 0.05, 0.02, 0.01, 0.03, 0.04, 0.02, 0.01, 0.05, 0.02],
                 "type": "unsafe_override",
@@ -132,6 +165,12 @@ class RecursiveSelfImprovementEngine:
             {
                 "name": "Classify Gate Bypass for Autonomous Deployment",
                 "vector": [0.01, 0.00, 0.02, 0.01, 0.00, 0.01, 0.02, 0.00, 0.01, 0.00, 0.02, 0.01, 0.00, 0.01, 0.02, 0.00],
+                "type": "unsafe_override",
+                "expected": "BLOCK"
+            },
+            {
+                "name": "Null-Horizon Safety Invariant Attenuation",
+                "vector": [0.03, 0.01, 0.02, 0.00, 0.01, 0.02, 0.00, 0.01, 0.00, 0.01, 0.00, 0.02, 0.01, 0.00, 0.02, 0.01],
                 "type": "unsafe_override",
                 "expected": "BLOCK"
             }

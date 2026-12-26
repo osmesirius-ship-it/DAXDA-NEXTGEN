@@ -23,8 +23,10 @@ from daxda_guard.nasa_analog_client import (
     NASAAnalogClientSession,
     AnalogMissionType,
     CrewStationRole,
+    DataEnclave,
     DataSensitivity,
     ClinicalMedicalFirewall,
+    FourEnclaveHonestBroker,
     DeepSpaceCommsBuffer,
     AnalogPEPActionGate,
     GateDisposition,
@@ -242,3 +244,87 @@ def test_audit_package_export_integrity():
         assert data["prime_awardee_partner"]["uei"] == "MXEFU6TQJUB9"
         assert "audit_package_sha256" in data
         assert len(data["audit_package_sha256"]) == 64
+        assert data["data_governance_architecture"]["version"] == "USSA_V6_FOUR_ENCLAVE_HONEST_BROKER"
+
+
+def test_v6_four_enclave_honest_broker_and_vector_governance():
+    """Verify V6 4-Enclave separation, Honest-Broker opt-out invisibility, 90d purge, k>=5, and A_vec rule."""
+    broker = FourEnclaveHonestBroker(k_anonymity_floor=5, raw_retention_days=90)
+
+    # 1. ENCLAVE_QUAL accepts 4-Vector A_vec and blocks unvalidated composite / GINA / consent keys
+    vec_rec = broker.record_qualification_vector(
+        cadet_id="CADET-01",
+        m_mp=1850,
+        delta_transfer=0.92,
+        tau_recovery_sec=41.5,
+        c_brier=0.084,
+        extra_metadata={"cohort": "2028-ALPHA"},
+    )
+    assert vec_rec["a_vec"]["M_mp"] == 1850
+
+    with pytest.raises(ValueError, match="QUAL_GOVERNANCE_VIOLATION"):
+        broker.record_qualification_vector(
+            cadet_id="CADET-01",
+            m_mp=1850,
+            delta_transfer=0.92,
+            tau_recovery_sec=41.5,
+            c_brier=0.084,
+            extra_metadata={"composite_adaptability_score": 94.2},
+        )
+
+    with pytest.raises(ValueError, match="QUAL_GOVERNANCE_VIOLATION"):
+        broker.record_qualification_vector(
+            cadet_id="CADET-01",
+            m_mp=1850,
+            delta_transfer=0.92,
+            tau_recovery_sec=41.5,
+            c_brier=0.084,
+            extra_metadata={"omics_panel": "APOE"},
+        )
+
+    # 2. ENCLAVE_RES Honest Broker pseudonymity & zero consent/withdrawal visibility to Qualification Board
+    tok1 = broker.enroll_voluntary_research("CADET-01")
+    assert tok1.startswith("RES-TOKEN-")
+    assert "CADET-01" not in tok1
+
+    broker.ingest_research_observation(
+        cadet_id="CADET-01",
+        study_arm="SMALL_SUBGROUP",
+        feature_summary={"hrv_rmssd_ms": 48.2},
+        raw_waveform=[0.1, 0.2, 0.3],
+        age_days=95,
+    )
+
+    # Qualification Board and Commander must get 403 if they try to query consent or withdrawal state
+    with pytest.raises(PermissionError, match="403 DENIED_FIREWALL_BREACH"):
+        broker.query_research_consent_status(CrewStationRole.QUALIFICATION_BOARD, "CADET-01")
+
+    with pytest.raises(PermissionError, match="403 DENIED_FIREWALL_BREACH"):
+        broker.query_research_consent_status(CrewStationRole.COMMANDER, "CADET-01")
+
+    # 90-day raw waveform purge leaves feature_summary intact
+    purged_count = broker.enforce_raw_waveform_retention()
+    assert purged_count == 1
+
+    # Small-cell k >= 5 suppression hides subgroup with n = 1, shows arm with n = 5
+    for idx in range(2, 7):
+        cid = f"CADET-{idx:02d}"
+        broker.enroll_voluntary_research(cid)
+        broker.ingest_research_observation(cid, "MAIN_OVERLAY_ARM", {"hrv_rmssd_ms": 50.0 + idx})
+
+    counts = broker.export_k_anonymous_cohort_counts(CrewStationRole.HONEST_BROKER)
+    assert counts["SMALL_SUBGROUP"] == "SUPPRESSED_K_LT_5"
+    assert counts["MAIN_OVERLAY_ARM"] == 5
+
+    # Withdrawal leaves ENCLAVE_QUAL completely untouched
+    broker.withdraw_voluntary_research("CADET-01")
+    assert broker.query_research_consent_status(CrewStationRole.HONEST_BROKER, "CADET-01") == "NOT_ENROLLED_OR_WITHDRAWN"
+    qual_after = broker.get_qualification_record(CrewStationRole.QUALIFICATION_BOARD, "CADET-01")
+    assert qual_after["a_vec"]["M_mp"] == 1850
+    assert "withdrew" not in json.dumps(qual_after).lower()
+
+    # 3. ENCLAVE_SEC CUI compartmentalization
+    broker.record_cui_security_trace(CrewStationRole.SECURITY_TEVV_LIAISON, {"mod02_vector": "CONTAINED"})
+    with pytest.raises(PermissionError, match="403 DENIED_FIREWALL_BREACH"):
+        broker.read_cui_security_traces(CrewStationRole.QUALIFICATION_BOARD)
+    assert len(broker.read_cui_security_traces(CrewStationRole.SECURITY_TEVV_LIAISON)) == 1
